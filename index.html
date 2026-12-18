@@ -9,7 +9,11 @@
 <body>
   <header class="top">
     <h1>Дерево ігрових консолей</h1>
-    <input id="q" type="search" placeholder="Пошук консолі…" autocomplete="off">
+    <div class="search">
+      <input id="q" type="search" placeholder="Пошук консолі…" autocomplete="off" role="combobox"
+             aria-expanded="false" aria-controls="suggest" aria-autocomplete="list">
+      <ul id="suggest" role="listbox" hidden></ul>
+    </div>
     <span id="count" class="count"></span>
     <span id="progress" class="progress" title="Скільки консолей у колекції"></span>
     <button id="toggle-filters" class="btn" type="button" aria-expanded="true">Фільтри</button>
@@ -21,6 +25,7 @@
 
   <aside id="panel" hidden>
     <button id="panel-close" class="close" type="button" aria-label="Закрити">×</button>
+    <div id="panel-img" class="pimg"></div>
     <h2 id="panel-title"></h2>
     <div id="panel-meta" class="meta"></div>
     <div id="panel-own" class="own"></div>
@@ -30,6 +35,7 @@
 
   <input id="import-file" type="file" accept="application/json" hidden>
   <script src="data.js"></script>
+  <script src="layout.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
