@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Дерево ігрових консолей</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Дерево ігрових консолей</h1>
+    <input id="q" type="search" placeholder="Пошук консолі…" autocomplete="off">
+    <span id="count" class="count"></span>
+    <span id="progress" class="progress" title="Скільки консолей у колекції"></span>
+    <button id="toggle-filters" class="btn" type="button" aria-expanded="true">Фільтри</button>
+  </header>
+
+  <section id="filters" class="filters"></section>
+
+  <main id="viewport"><div id="stage"></div></main>
+
+  <aside id="panel" hidden>
+    <button id="panel-close" class="close" type="button" aria-label="Закрити">×</button>
+    <h2 id="panel-title"></h2>
+    <div id="panel-meta" class="meta"></div>
+    <div id="panel-own" class="own"></div>
+    <p id="panel-desc"></p>
+    <div id="panel-body"></div>
+  </aside>
+
+  <input id="import-file" type="file" accept="application/json" hidden>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

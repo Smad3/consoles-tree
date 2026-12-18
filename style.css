@@ -1,0 +1,97 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  display: flex; flex-direction: column; height: 100dvh;
+  background: #0b1020; color: #e5e7eb;
+  font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* верхня панель */
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 14px; border-bottom: 1px solid #222b4a; }
+.top h1 { margin: 0; font-size: 17px; }
+#q { flex: 1 1 180px; min-width: 140px; max-width: 320px; padding: 6px 10px; border-radius: 8px; border: 1px solid #2a3350; background: #121933; color: inherit; font: inherit; }
+.count, .progress { font-size: 12px; color: #8b95b0; }
+.progress { color: #86efac; }
+.btn { padding: 6px 12px; border-radius: 8px; border: 1px solid #2a3350; background: #151b2e; color: inherit; cursor: pointer; font: inherit; }
+.btn:hover { background: #1c2440; }
+
+/* фільтри */
+.filters { display: flex; flex-wrap: wrap; gap: 12px 28px; padding: 10px 14px; border-bottom: 1px solid #222b4a; background: #0e1428; max-height: 40vh; overflow: auto; }
+.filters.closed { display: none; }
+.grp { display: flex; flex-direction: column; gap: 6px; }
+.grp h4 { margin: 0; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: #8b95b0; }
+.row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.chip { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 99px; border: 1px solid #2a3350; background: transparent; color: #9aa4bf; font: inherit; font-size: 12px; cursor: pointer; }
+.chip.on { background: #1b2344; color: #fff; border-color: #4b5a8f; }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+.range { display: flex; align-items: center; gap: 8px; font-size: 12px; color: #9aa4bf; }
+.range input { width: 120px; }
+.small { font-size: 12px; padding: 4px 10px; }
+.grp details summary { cursor: pointer; font-size: 12px; color: #9aa4bf; margin-bottom: 6px; }
+
+/* полотно */
+#viewport { flex: 1; overflow: auto; position: relative; }
+#stage { position: relative; }
+.head { position: sticky; top: 0; z-index: 6; display: flex; background: #0b1020; border-bottom: 1px solid #222b4a; }
+.corner { flex: 0 0 62px; position: sticky; left: 0; z-index: 7; background: #0b1020; }
+.lane-h { flex: 0 0 176px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 6px; font-size: 12px; font-weight: 600; border-bottom: 3px solid; }
+.gutter { position: sticky; left: 0; height: 0; width: 62px; z-index: 5; }
+.gutter-bg { position: absolute; left: 0; top: 0; width: 62px; background: #0b1020; border-right: 1px solid #222b4a; }
+.ylab { position: absolute; left: 0; width: 54px; text-align: right; font-size: 11px; color: #5d6889; transform: translateY(-50%); }
+.ylab.five { color: #8b95b0; }
+.ylab.dec { color: #e5e7eb; font-weight: 700; font-size: 12px; }
+.canvas { position: absolute; left: 0; z-index: 1; }
+.canvas > svg { position: absolute; left: 0; top: 0; }
+
+/* вузли */
+.node {
+  position: absolute; z-index: 2; overflow: hidden; text-align: left; font: inherit; color: #e5e7eb; cursor: pointer;
+  padding: 5px 8px; background: #151b2e; border: 1px solid #2a3350; border-left: 4px solid var(--c); border-radius: 10px;
+  transition: opacity .15s, box-shadow .15s, background .15s;
+}
+.node:hover { background: #1c2440; }
+.node.sel { box-shadow: 0 0 0 2px #fff, 0 0 18px var(--c); }
+.node.fdim { opacity: .18; filter: grayscale(.8); }
+.node.sdim { opacity: .25; }
+.n-name { display: block; font-size: 12.5px; font-weight: 600; line-height: 1.15; max-height: 2.3em; overflow: hidden; padding-right: 16px; }
+.n-meta { display: block; margin-top: 2px; font-size: 10.5px; color: #8b95b0; }
+.n-badge { position: absolute; right: 5px; top: 4px; font-size: 12px; line-height: 1; }
+.node.own { background: #12261c; border-color: #1f5a3a; }
+.node.own:hover { background: #17331f; }
+.node.want .n-badge::after { content: "★"; color: #fbbf24; }
+.node.own .n-badge::after { content: "✓"; color: #4ade80; font-weight: 700; }
+
+/* лінії та рамки */
+.edge { fill: none; pointer-events: none; transition: opacity .15s; }
+.e-succ { stroke: #e2e8f0; stroke-width: 2; marker-end: url(#m-succ); }
+.e-orig { stroke: #c084fc; stroke-width: 2; stroke-dasharray: 2 5; stroke-linecap: round; marker-end: url(#m-orig); }
+.e-comp { stroke: #f87171; stroke-width: 1.4; stroke-dasharray: 6 5; opacity: .35; }
+.edge.hl { stroke-width: 3; opacity: 1; }
+.edge.dim { opacity: .06; }
+.frame { transition: opacity .15s; }
+.frame rect { fill-opacity: .06; stroke-width: 1.6; }
+.frame text { font-size: 10.5px; font-weight: 600; }
+.frame.hl rect { fill-opacity: .16; }
+.frame.dim { opacity: .12; }
+
+/* панель деталей */
+#panel { position: fixed; right: 0; top: 0; bottom: 0; width: 340px; max-width: 100%; z-index: 20; overflow: auto; padding: 18px 16px 24px; background: #10172e; border-left: 1px solid #2a3350; box-shadow: -8px 0 24px rgba(0,0,0,.35); }
+#panel[hidden] { display: none; }
+#panel h2 { margin: 0 28px 4px 0; font-size: 18px; }
+#panel .meta { font-size: 12px; color: #8b95b0; margin-bottom: 10px; }
+#panel h3 { margin: 14px 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: #8b95b0; }
+#panel ul { margin: 0; padding-left: 18px; }
+#panel li { margin: 3px 0; }
+#panel a { color: #93c5fd; text-decoration: none; cursor: pointer; }
+#panel a:hover { text-decoration: underline; }
+.close { position: absolute; right: 10px; top: 8px; width: 30px; height: 30px; border: 0; border-radius: 8px; background: transparent; color: #9aa4bf; font-size: 22px; cursor: pointer; }
+.close:hover { background: #1c2440; color: #fff; }
+.own { display: flex; gap: 6px; margin-bottom: 10px; }
+.own .chip { padding: 5px 12px; }
+.own .chip.on.own-y { background: #14532d; border-color: #22c55e; color: #fff; }
+.own .chip.on.own-w { background: #713f12; border-color: #fbbf24; color: #fff; }
+
+@media (max-width: 700px) {
+  #panel { top: auto; width: 100%; max-height: 50vh; border-left: 0; border-top: 1px solid #2a3350; }
+  .top h1 { font-size: 15px; }
+}
