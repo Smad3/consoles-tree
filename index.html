@@ -16,8 +16,11 @@
     </div>
     <span id="count" class="count"></span>
     <span id="progress" class="progress" title="Скільки консолей у колекції"></span>
+    <button id="legend-btn" class="btn" type="button" aria-expanded="false" aria-controls="legend" title="Легенда">?</button>
     <button id="toggle-filters" class="btn" type="button" aria-expanded="true">Фільтри</button>
   </header>
+
+  <div id="legend" hidden></div>
 
   <section id="filters" class="filters"></section>
 
@@ -35,6 +38,7 @@
 
   <input id="import-file" type="file" accept="application/json" hidden>
   <script src="data.js"></script>
+  <script src="icons.js"></script>
   <script src="layout.js"></script>
   <script src="app.js"></script>
 </body>

@@ -4,12 +4,43 @@
   'use strict';
 
   const FRAME_LABEL = 14; // висота під підпис над рамкою
-  const MINGAP = 26;      // мінімальний вертикальний зазор між консолями однієї колонки
+  const MINGAP = 28;      // мінімальний вертикальний зазор між консолями однієї колонки
 
   const DIMS = {
     desktop: { NW: 152, NH: 52, LW: 184, GUT: 62, TOPPAD: 40, ROW: 78, PPY: 80 },
     mobile:  { NW: 100, NH: 46, LW: 116, GUT: 38, TOPPAD: 34, ROW: 72, PPY: 66 }
   };
+
+
+  /* Відступи рамок за рівнями. Рамка, що повністю містить іншу, завжди більша за неї;
+     рамки, які ділять консоль, мають різні відступи, тож їхні краї не зливаються. */
+  function framePads(frames) {
+    const sets = frames.map(f => new Set(f.members));
+    const sub = (a, b) => a.size < b.size && Array.from(a).every(x => b.has(x));
+    const share = (a, b) => Array.from(a).some(x => b.has(x));
+    const h = {};
+    const height = i => {
+      if (h[i] !== undefined) return h[i];
+      let m = -1;
+      frames.forEach((g, j) => { if (j !== i && sub(sets[j], sets[i])) m = Math.max(m, height(j)); });
+      return (h[i] = m + 1);
+    };
+    frames.forEach((g, i) => height(i));
+    const level = {};
+    frames.map((g, i) => i).sort((a, b) => h[a] - h[b]).forEach(i => {
+      let lv = 0;
+      frames.forEach((g, j) => { if (level[j] !== undefined && sub(sets[j], sets[i])) lv = Math.max(lv, level[j] + 1); });
+      let moved = true;
+      while (moved) {
+        moved = false;
+        frames.forEach((g, j) => { if (j !== i && level[j] === lv && share(sets[i], sets[j])) { lv++; moved = true; } });
+      }
+      level[i] = lv;
+    });
+    const pads = {};
+    frames.forEach((f, i) => { pads[f.id] = 5 + 4 * level[i]; });
+    return pads;
+  }
 
   function groupOfLane(D, laneId) {
     const l = D.LANES.find(x => x.id === laneId);
@@ -122,6 +153,7 @@
 
     return {
       d, lanes, pos, marks, groups, years,
+      pads: framePads(D.FRAMES || []),
       W: d.GUT + lanes.length * d.LW + 16,
       H: maxY + d.NH / 2 + 40
     };
@@ -129,12 +161,12 @@
 
   /* Прямокутник рамки сумісності для видимих учасників.
      Рамка показується, якщо видно «джерело» (members[0]) і хоча б один інший учасник. */
-  function frameRect(f, pos) {
+  function frameRect(f, pos, pads) {
     if (!pos[f.members[0]]) return null;
     const ms = f.members.filter(m => pos[m]);
     if (ms.length < 2) return null;
     const rs = ms.map(m => pos[m]);
-    const pad = f.pad || 8;
+    const pad = (pads && pads[f.id]) || f.pad || 8;
     const minX = Math.min.apply(null, rs.map(p => p.x - p.w / 2));
     const maxX = Math.max.apply(null, rs.map(p => p.x + p.w / 2));
     const minY = Math.min.apply(null, rs.map(p => p.y - p.h / 2));
@@ -143,7 +175,7 @@
     return { x: minX - pad, y, w: maxX - minX + 2 * pad, h: maxY + pad - y };
   }
 
-  const api = { layout, frameRect, DIMS, FRAME_LABEL, groupOfLane };
+  const api = { layout, frameRect, framePads, DIMS, FRAME_LABEL, groupOfLane };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.Layout = api;
 })(typeof window !== 'undefined' ? window : this);

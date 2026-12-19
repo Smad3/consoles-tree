@@ -5,14 +5,15 @@
 
 const MAKERS = {
   nintendo:  { name: 'Nintendo',    color: '#ef4444' },
-  sony:      { name: 'Sony',        color: '#6366f1' },
+  sony:      { name: 'Sony',        color: '#6366f1', icon: 'sony' },
   microsoft: { name: 'Microsoft',   color: '#22c55e' },
-  sega:      { name: 'Sega',        color: '#06b6d4' },
-  atari:     { name: 'Atari',       color: '#f59e0b' },
-  valve:     { name: 'Valve',       color: '#38bdf8' },
+  sega:      { name: 'Sega',        color: '#06b6d4', icon: 'sega' },
+  atari:     { name: 'Atari',       color: '#f59e0b', icon: 'atari' },
+  valve:     { name: 'Valve',       color: '#38bdf8', icon: 'valve' },
   pc:        { name: 'Інші ПК',     color: '#94a3b8' },
   other:     { name: 'Інші',        color: '#d4d4d8' }
-  /* Щоб показати логотип у заголовку колонки, додайте поле logo: 'img/logos/sony.svg' */
+  /* icon — slug із simple-icons (їх генерує icons.js: node tools/build-icons.js).
+     Для власного логотипу-картинки додайте logo: 'img/logos/назва.svg' */
 };
 
 // Групи = заголовки брендів. Якщо в групи кілька колонок (домашні + портативні),
@@ -43,6 +44,12 @@ const LANES = [
 ];
 
 const TYPES = { home: 'Домашня', handheld: 'Портативна', hybrid: 'Гібрид' };
+
+/* Назви носіїв для легенди (ключі = FRAMES[].media) */
+const MEDIA_NAMES = {
+  cd: 'CD-ROM', dvd: 'DVD', bluray: 'Blu-ray', umd: 'UMD (диск PSP)', minidisc: 'Міні-диск (GameCube)',
+  cart: 'Картридж', gbcart: 'Картридж Game Boy', card: 'Ігрова картка (DS, Switch)'
+};
 
 /* Власні фото консолей: покладіть файл у папку img/ і додайте рядок, наприклад
    ps2: 'img/ps2.webp'. Без фото показується умовний силует за типом консолі. */
@@ -97,7 +104,7 @@ const CONSOLES = [
     price: '$140 (США)',
     desc: 'Сумісна з 2600 без адаптерів. Вийшла пізно й не змогла наздогнати NES.',
     variants: [['7800 (обмежений випуск)', '1984', 'перший запуск до продажу Atari'], ['7800 ProSystem', '1986', 'основний випуск']] },
-  { id: 'tg16', name: 'TurboGrafx-16 / PC Engine', short: 'TurboGrafx-16', company: 'NEC / Hudson', lane: 'other', year: 1987, month: 10, type: 'home', gen: 4,
+  { id: 'tg16', icon: 'nec', name: 'TurboGrafx-16 / PC Engine', short: 'TurboGrafx-16', company: 'NEC / Hudson', lane: 'other', year: 1987, month: 10, type: 'home', gen: 4,
     aka: ['PC Engine'], price: '$199 (США)',
     desc: 'Перша консоль з CD-ROM-приставкою (1988). В Японії була серйозним конкурентом Famicom.',
     variants: [['PC Engine', '1987', 'Японія, компактна біла'], ['PC Engine Duo', '1991', 'вбудований CD-ROM'], ['PC Engine GT / TurboExpress', '1990', 'портативна версія']] },
@@ -137,7 +144,7 @@ const CONSOLES = [
     aka: ['Сатурн', 'Сега'], price: '$399 (США) · ¥44 800 (Японія)',
     desc: 'Багатопроцесорна архітектура ускладнювала розробку. Сильна в Японії.',
     variants: [['Saturn (Model 1)', '1994', 'оригінал'], ['Hi-Saturn / V-Saturn', '1995', 'версії від Hitachi та JVC (Японія)'], ['Saturn Model 2', '1996', 'здешевлена']] },
-  { id: 'ps1', name: 'PlayStation', short: 'PlayStation', company: 'Sony', lane: 'sony', year: 1994, month: 12, type: 'home', gen: 5,
+  { id: 'ps1', icon: 'playstation', name: 'PlayStation', short: 'PlayStation', company: 'Sony', lane: 'sony', year: 1994, month: 12, type: 'home', gen: 5,
     aka: ['PS1', 'PSX', 'PS one', 'Плейстейшн', 'Сони'], price: '$299 (США) · ¥39 800 (Японія)', ebay: 'PlayStation 1 console',
     desc: 'Перехід на CD-диски в масовому сегменті. Зробила Sony лідером ринку.',
     variants: [['SCPH-1000', '1994', 'перша модель (Японія)'], ['Net Yaroze', '1996', 'для розробників-любителів'], ['PS one', '2000', 'компактна'], ['PlayStation Classic', '2018', 'міні-консоль із 20 іграми']] },
@@ -156,7 +163,7 @@ const CONSOLES = [
     aka: ['Дрімкаст', 'Сега'], price: '$199 (США)',
     desc: 'Остання консоль Sega. Перша з вбудованим модемом для онлайн-ігор.',
     variants: [['Dreamcast', '1998', 'Японія'], ['Dreamcast', '1999', 'США та Європа'], ['VMU', '1998', 'карта пам’яті з екраном']] },
-  { id: 'ps2', name: 'PlayStation 2', short: 'PlayStation 2', company: 'Sony', lane: 'sony', year: 2000, month: 3, type: 'home', gen: 6,
+  { id: 'ps2', icon: 'playstation2', name: 'PlayStation 2', short: 'PlayStation 2', company: 'Sony', lane: 'sony', year: 2000, month: 3, type: 'home', gen: 6,
     aka: ['PS2', 'Плейстейшн 2'], price: '$299 (США) · ¥39 800 (Японія)',
     desc: 'Найпродаваніша консоль в історії (понад 150 млн). Відтворювала DVD.',
     variants: [['Original («Fat»)', '2000', 'оригінал'], ['PSX (DVR)', '2003', 'записувач DVD, Японія'], ['Slimline', '2004', 'тонка модель'], ['PS2 Slim (SCPH-90000)', '2007', 'остання ревізія']] },
@@ -176,7 +183,7 @@ const CONSOLES = [
     aka: ['NDS'], price: '$149,99 (США)',
     desc: 'Два екрани й сенсорний екран. Одна з найуспішніших портативних консолей.',
     variants: [['Nintendo DS', '2004', 'оригінал'], ['DS Lite', '2006', 'компактна'], ['DSi', '2008', 'камери та DSiWare'], ['DSi XL', '2009', 'більші екрани']] },
-  { id: 'psp', name: 'PlayStation Portable', short: 'PSP', company: 'Sony', lane: 'sonyh', year: 2004, month: 12, type: 'handheld', gen: 7,
+  { id: 'psp', icon: 'playstationportable', name: 'PlayStation Portable', short: 'PSP', company: 'Sony', lane: 'sonyh', year: 2004, month: 12, type: 'handheld', gen: 7,
     aka: ['PSP'], price: '$249,99 (США)',
     desc: 'Мультимедійна портативна консоль на дисках UMD.',
     variants: [['PSP-1000', '2004', 'оригінал'], ['PSP-2000 Slim & Lite', '2007', 'тонша'], ['PSP-3000', '2008', 'кращий екран'], ['PSP Go', '2009', 'без UMD, висувна'], ['PSP-E1000', '2011', 'бюджетна, без Wi-Fi']] },
@@ -184,7 +191,7 @@ const CONSOLES = [
     aka: ['X360', 'Ікс-бокс'], price: '$299 (Core) / $399 (Premium)',
     desc: 'Початок епохи HD-консолей і Xbox Live Arcade.',
     variants: [['Core / Premium', '2005', 'оригінальні версії'], ['Elite', '2007', 'HDMI та 120 ГБ'], ['Xbox 360 S', '2010', 'компактна, вбудований Wi-Fi'], ['Xbox 360 E', '2013', 'остаточний редизайн']] },
-  { id: 'ps3', name: 'PlayStation 3', short: 'PlayStation 3', company: 'Sony', lane: 'sony', year: 2006, month: 11, type: 'home', gen: 7,
+  { id: 'ps3', icon: 'playstation3', name: 'PlayStation 3', short: 'PlayStation 3', company: 'Sony', lane: 'sony', year: 2006, month: 11, type: 'home', gen: 7,
     aka: ['PS3', 'Плейстейшн 3'], price: '$499 / $599 (США)',
     desc: 'Blu-ray і процесор Cell. Дорога на старті й складна для розробки.',
     variants: [['«Fat» 20/60 ГБ', '2006', 'ранні моделі запускають ігри PS2'], ['Slim', '2009', 'без сумісності з PS2'], ['Super Slim', '2012', 'найкомпактніша']] },
@@ -196,7 +203,7 @@ const CONSOLES = [
     aka: ['3DS'], price: '$249,99 (США)',
     desc: 'Стереоскопічне 3D без окулярів і зворотна сумісність із DS.',
     variants: [['Nintendo 3DS', '2011', 'оригінал'], ['3DS XL', '2012', 'більші екрани'], ['2DS', '2013', 'без 3D, плоский корпус'], ['New 3DS / New 3DS XL', '2014', 'другий стік, швидший процесор'], ['New 2DS XL', '2017', 'розкладна, без 3D']] },
-  { id: 'vita', name: 'PlayStation Vita', short: 'PS Vita', company: 'Sony', lane: 'sonyh', year: 2011, month: 12, type: 'handheld', gen: 8,
+  { id: 'vita', icon: 'playstationvita', name: 'PlayStation Vita', short: 'PS Vita', company: 'Sony', lane: 'sonyh', year: 2011, month: 12, type: 'handheld', gen: 8,
     aka: ['PS Vita', 'Віта'], price: '$249,99 (Wi-Fi) / $299,99 (3G)',
     desc: 'Потужна портативна консоль із OLED-екраном (перша модель) і сенсорною панеллю ззаду.',
     variants: [['PCH-1000', '2011', 'OLED-екран'], ['PCH-2000', '2013', 'тонша, LCD-екран'], ['PlayStation TV', '2013', 'мікроконсоль для телевізора']] },
@@ -204,7 +211,7 @@ const CONSOLES = [
     aka: ['Вії Ю'], price: '$299 / $349 (США)',
     desc: 'Планшетний контролер GamePad. Запускала ігри Wii.',
     variants: [['Basic', '2012', '8 ГБ, біла'], ['Deluxe / Premium', '2012', '32 ГБ, чорна']] },
-  { id: 'ps4', name: 'PlayStation 4', short: 'PlayStation 4', company: 'Sony', lane: 'sony', year: 2013, month: 11, type: 'home', gen: 8,
+  { id: 'ps4', icon: 'playstation4', name: 'PlayStation 4', short: 'PlayStation 4', company: 'Sony', lane: 'sony', year: 2013, month: 11, type: 'home', gen: 8,
     aka: ['PS4', 'Плейстейшн 4'], price: '$399 (США)',
     desc: 'Консоль на архітектурі x86, лідер свого покоління.',
     variants: [['Original', '2013', 'оригінал'], ['Slim', '2016', 'тонша'], ['Pro', '2016', 'підтримка 4K']] },
@@ -212,7 +219,7 @@ const CONSOLES = [
     aka: ['XB1', 'Ікс-бокс'], price: '$499 (США, з Kinect)',
     desc: 'Вийшла разом із Kinect. Пізніше акцент змістився на Game Pass і зворотну сумісність.',
     variants: [['Xbox One', '2013', 'оригінал із Kinect'], ['Xbox One S', '2016', 'компактна, 4K-відео'], ['Xbox One X', '2017', 'найпотужніша, нативний 4K']] },
-  { id: 'steammachine', name: 'Steam Machines', short: 'Steam Machines', company: 'Valve', lane: 'valve', year: 2015, month: 11, type: 'home', gen: 8,
+  { id: 'steammachine', icon: 'steam', name: 'Steam Machines', short: 'Steam Machines', company: 'Valve', lane: 'valve', year: 2015, month: 11, type: 'home', gen: 8,
     price: '≈ $449 і вище залежно від виробника',
     desc: 'Лінійка ПК-консолей від різних виробників на SteamOS. Комерційно не вдалася, але підготувала ґрунт для Steam Deck.',
     variants: [['Alienware Steam Machine', '2015', 'від $449'], ['Steam Controller', '2015', 'контролер із сенсорними трекпадами'], ['Steam Link', '2015', 'стримінг ігор на телевізор']] },
@@ -224,23 +231,23 @@ const CONSOLES = [
     aka: ['Series X', 'Series S', 'Ікс-бокс'], price: '$499 (X) / $299 (S)',
     desc: 'Потужна «X» і дешевша «S». Широка зворотна сумісність із попередніми Xbox.',
     variants: [['Series X', '2020', 'з дисководом'], ['Series S', '2020', 'цифрова, без диска']] },
-  { id: 'ps5', name: 'PlayStation 5', short: 'PlayStation 5', company: 'Sony', lane: 'sony', year: 2020, month: 11, type: 'home', gen: 9,
+  { id: 'ps5', icon: 'playstation5', name: 'PlayStation 5', short: 'PlayStation 5', company: 'Sony', lane: 'sony', year: 2020, month: 11, type: 'home', gen: 9,
     aka: ['PS5', 'Плейстейшн 5'], price: '$499 / $399 Digital (США)',
     desc: 'SSD, швидке завантаження та контролер DualSense.',
     variants: [['Standard', '2020', 'з дисководом'], ['Digital Edition', '2020', 'без дисковода'], ['PS5 Slim', '2023', 'тонша, знімний дисковод'], ['PS5 Pro', '2024', 'потужніша, $699,99']] },
-  { id: 'steamdeck', name: 'Steam Deck', company: 'Valve', lane: 'valve', year: 2022, month: 2, type: 'handheld', gen: 9,
+  { id: 'steamdeck', icon: 'steamdeck', name: 'Steam Deck', company: 'Valve', lane: 'valve', year: 2022, month: 2, type: 'handheld', gen: 9,
     price: '$399 / $529 / $649 (США)',
     desc: 'Портативний ПК від Valve на SteamOS із доступом до бібліотеки Steam.',
     variants: [['Steam Deck (LCD)', '2022', '64, 256 та 512 ГБ'], ['Steam Deck OLED', '2023', 'OLED-екран, більша батарея']] },
-  { id: 'rog', name: 'ASUS ROG Ally', short: 'ROG Ally', company: 'ASUS', lane: 'pc', year: 2023, month: 6, type: 'handheld', gen: 9,
+  { id: 'rog', icon: 'asus', name: 'ASUS ROG Ally', short: 'ROG Ally', company: 'ASUS', lane: 'pc', year: 2023, month: 6, type: 'handheld', gen: 9,
     price: '$699,99 (США)',
     desc: 'Портативний ПК на Windows із процесором AMD Ryzen Z1.',
     variants: [['ROG Ally (Z1 Extreme)', '2023', 'оригінал'], ['ROG Ally (Z1)', '2024', 'бюджетна'], ['ROG Ally X', '2024', 'більша батарея, $799,99']] },
-  { id: 'legion', name: 'Lenovo Legion Go', short: 'Legion Go', company: 'Lenovo', lane: 'pc', year: 2023, month: 10, type: 'handheld', gen: 9,
+  { id: 'legion', icon: 'lenovo', name: 'Lenovo Legion Go', short: 'Legion Go', company: 'Lenovo', lane: 'pc', year: 2023, month: 10, type: 'handheld', gen: 9,
     price: '$699,99 (США)',
     desc: 'Портативний ПК на Windows зі знімними контролерами та великим екраном.',
     variants: [['Legion Go', '2023', 'знімні контролери'], ['Legion Go S', '2025', 'компактніша, Windows або SteamOS']] },
-  { id: 'claw', name: 'MSI Claw', company: 'MSI', lane: 'pc', year: 2024, month: 3, type: 'handheld', gen: 9,
+  { id: 'claw', icon: 'msi', name: 'MSI Claw', company: 'MSI', lane: 'pc', year: 2024, month: 3, type: 'handheld', gen: 9,
     price: '≈ $700–800 (США)',
     desc: 'Портативний ПК на Windows із процесором Intel Core Ultra.',
     variants: [['Claw A1M', '2024', 'Intel Core Ultra'], ['Claw 8 AI+', '2025', 'більший екран, Intel Lunar Lake']] },
@@ -290,35 +297,35 @@ const COMP = [
    media — тип носія, іконка якого стоїть у підписі:
    cd, dvd, bluray, umd, minidisc, cart (картридж), gbcart (картридж Game Boy), card (картка / міні-картридж).
    Рамка — прямокутник, тому між учасниками в колонках не має бути чужих консолей
-   (це перевіряє test.js). */
+   (це перевіряє test.js). Відступи рамок layout.js розраховує сам, щоб вкладені рамки не зливалися. */
 const FRAMES = [
-  { id: 'ps1', label: 'PS1', title: 'Ігри PS1', media: 'cd', color: '#818cf8', pad: 12, members: ['ps1', 'ps2', 'ps3', 'psp', 'vita'],
+  { id: 'ps1', label: 'PS1', title: 'Ігри PS1', media: 'cd', color: '#818cf8', members: ['ps1', 'ps2', 'ps3', 'psp', 'vita'],
     notes: { psp: 'цифрові версії з PS Store', vita: 'цифрові версії з PS Store' } },
-  { id: 'ps2', label: 'PS2', title: 'Ігри PS2', media: 'dvd', color: '#c084fc', pad: 9, members: ['ps2', 'ps3'],
+  { id: 'ps2', label: 'PS2', title: 'Ігри PS2', media: 'dvd', color: '#c084fc', members: ['ps2', 'ps3'],
     notes: { ps3: 'лише ранні моделі' } },
-  { id: 'psp', label: 'PSP', title: 'Ігри PSP', media: 'umd', color: '#f472b6', pad: 6, members: ['psp', 'vita'],
+  { id: 'psp', label: 'PSP', title: 'Ігри PSP', media: 'umd', color: '#f472b6', members: ['psp', 'vita'],
     notes: { vita: 'лише цифрові ігри' } },
-  { id: 'ps4', label: 'PS4', title: 'Ігри PS4', media: 'bluray', color: '#60a5fa', pad: 8, members: ['ps4', 'ps5'],
+  { id: 'ps4', label: 'PS4', title: 'Ігри PS4', media: 'bluray', color: '#60a5fa', members: ['ps4', 'ps5'],
     notes: { ps5: 'майже всі ігри' } },
-  { id: 'xbox', label: 'Xbox', title: 'Ігри Xbox', media: 'dvd', color: '#4ade80', pad: 12, members: ['xbox', 'x360', 'xone', 'xsx'],
+  { id: 'xbox', label: 'Xbox', title: 'Ігри Xbox', media: 'dvd', color: '#4ade80', members: ['xbox', 'x360', 'xone', 'xsx'],
     notes: { x360: 'вибрані ігри', xone: 'вибрані ігри', xsx: 'вибрані ігри' } },
-  { id: 'x360', label: 'Xbox 360', title: 'Ігри Xbox 360', media: 'dvd', color: '#a3e635', pad: 9, members: ['x360', 'xone', 'xsx'],
+  { id: 'x360', label: 'Xbox 360', title: 'Ігри Xbox 360', media: 'dvd', color: '#a3e635', members: ['x360', 'xone', 'xsx'],
     notes: { xone: 'вибрані ігри', xsx: 'вибрані ігри' } },
-  { id: 'xone', label: 'Xbox One', title: 'Ігри Xbox One', media: 'bluray', color: '#2dd4bf', pad: 4, members: ['xone', 'xsx'], notes: {} },
-  { id: 'gb', label: 'Game Boy', title: 'Ігри Game Boy', media: 'gbcart', color: '#fbbf24', pad: 12, members: ['gb', 'gbc', 'gba'], notes: {} },
-  { id: 'gbc', label: 'GBC', title: 'Ігри Game Boy Color', media: 'gbcart', color: '#fb923c', pad: 8, members: ['gbc', 'gba'], notes: {} },
-  { id: 'gba', label: 'GBA', title: 'Ігри Game Boy Advance', media: 'gbcart', color: '#f87171', pad: 11, members: ['gba', 'ds'],
+  { id: 'xone', label: 'Xbox One', title: 'Ігри Xbox One', media: 'bluray', color: '#2dd4bf', members: ['xone', 'xsx'], notes: {} },
+  { id: 'gb', label: 'Game Boy', title: 'Ігри Game Boy', media: 'gbcart', color: '#fbbf24', members: ['gb', 'gbc', 'gba'], notes: {} },
+  { id: 'gbc', label: 'GBC', title: 'Ігри Game Boy Color', media: 'gbcart', color: '#fb923c', members: ['gbc', 'gba'], notes: {} },
+  { id: 'gba', label: 'GBA', title: 'Ігри Game Boy Advance', media: 'gbcart', color: '#f87171', members: ['gba', 'ds'],
     notes: { ds: 'лише DS і DS Lite (через слот для картриджів GBA)' } },
-  { id: 'ds', label: 'DS', title: 'Ігри DS', media: 'card', color: '#e879f9', pad: 5, members: ['ds', '3ds'], notes: {} },
-  { id: 'gc', label: 'GameCube', title: 'Ігри GameCube', media: 'minidisc', color: '#a78bfa', pad: 12, members: ['gc', 'wii'],
+  { id: 'ds', label: 'DS', title: 'Ігри DS', media: 'card', color: '#e879f9', members: ['ds', '3ds'], notes: {} },
+  { id: 'gc', label: 'GameCube', title: 'Ігри GameCube', media: 'minidisc', color: '#a78bfa', members: ['gc', 'wii'],
     notes: { wii: 'лише ранні моделі з портами GameCube' } },
-  { id: 'wii', label: 'Wii', title: 'Ігри Wii', media: 'dvd', color: '#38bdf8', pad: 6, members: ['wii', 'wiiu'],
+  { id: 'wii', label: 'Wii', title: 'Ігри Wii', media: 'dvd', color: '#38bdf8', members: ['wii', 'wiiu'],
     notes: { wiiu: 'через режим Wii' } },
-  { id: 'switch', label: 'Switch', title: 'Ігри Switch', media: 'card', color: '#fb7185', pad: 8, members: ['switch', 'switch2'], notes: {} },
-  { id: 'atari', label: 'Atari 2600', title: 'Ігри Atari 2600', media: 'cart', color: '#f59e0b', pad: 10, members: ['a2600', 'a5200', 'a7800'],
+  { id: 'switch', label: 'Switch', title: 'Ігри Switch', media: 'card', color: '#fb7185', members: ['switch', 'switch2'], notes: {} },
+  { id: 'atari', label: 'Atari 2600', title: 'Ігри Atari 2600', media: 'cart', color: '#f59e0b', members: ['a2600', 'a5200', 'a7800'],
     notes: { a5200: 'через адаптер' } },
-  { id: 'sms', label: 'Master System', title: 'Ігри Master System', media: 'cart', color: '#22d3ee', pad: 12, members: ['sms', 'genesis', 'gg'],
+  { id: 'sms', label: 'Master System', title: 'Ігри Master System', media: 'cart', color: '#22d3ee', members: ['sms', 'genesis', 'gg'],
     notes: { genesis: 'через Power Base Converter', gg: 'через Master Gear Converter' } },
-  { id: 'sg', label: 'SG-1000', title: 'Ігри SG-1000', media: 'cart', color: '#94a3b8', pad: 6, members: ['sg1000', 'sms'],
+  { id: 'sg', label: 'SG-1000', title: 'Ігри SG-1000', media: 'cart', color: '#94a3b8', members: ['sg1000', 'sms'],
     notes: { sms: 'лише японська Mark III' } }
 ];

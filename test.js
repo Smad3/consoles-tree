@@ -3,7 +3,8 @@ const fs = require('fs'), vm = require('vm'), path = require('path');
 const Layout = require('./layout.js');
 
 const src = fs.readFileSync(path.join(__dirname, 'data.js'), 'utf8');
-const D = vm.runInNewContext(src + ';({CONSOLES,LANES,GROUPS,FRAMES,SUCC,ORIG,COMP,MAKERS,TYPES,IMAGES})');
+const D = vm.runInNewContext(src + ';({CONSOLES,LANES,GROUPS,FRAMES,SUCC,ORIG,COMP,MAKERS,TYPES,IMAGES,MEDIA_NAMES})');
+const ICONS = vm.runInNewContext(fs.readFileSync(path.join(__dirname, 'icons.js'), 'utf8') + ';ICONS');
 const { CONSOLES, LANES, GROUPS, FRAMES, SUCC, ORIG, COMP, MAKERS } = D;
 
 let bad = 0;
@@ -25,9 +26,12 @@ CONSOLES.forEach(c => {
 });
 [...SUCC, ...ORIG, ...COMP].forEach(e => [e[0], e[1]].forEach(i => { if (!by[i]) err('невідомий id у зв’язку', i); }));
 [...SUCC, ...ORIG].forEach(([a, b]) => { if (dn(by[a]) > dn(by[b])) err('порядок дат', a, b); });
+CONSOLES.forEach(c => { if (c.icon && !ICONS[c.icon]) err('іконки немає в icons.js (node tools/build-icons.js)', c.id, c.icon); });
+Object.values(MAKERS).forEach(m => { if (m.icon && !ICONS[m.icon]) err('іконки немає в icons.js', m.icon); });
 const MEDIA = new Set(['cd', 'dvd', 'bluray', 'umd', 'minidisc', 'cart', 'gbcart', 'card']);
 FRAMES.forEach(f => {
   if (!MEDIA.has(f.media)) err('невідомий носій', f.id, f.media);
+  if (!D.MEDIA_NAMES[f.media]) err('немає назви носія в MEDIA_NAMES', f.media);
   f.members.forEach(m => { if (!by[m]) err('учасник рамки', f.id, m); });
   for (let i = 1; i < f.members.length; i++) if (dn(by[f.members[i]]) < dn(by[f.members[0]])) err('порядок у рамці', f.id);
 });
@@ -43,7 +47,7 @@ function check(vis, o, tag) {
       err('перекриття', tag, ids[i], ids[j]);
   }
   FRAMES.forEach(f => {
-    const r = Layout.frameRect(f, L.pos);
+    const r = Layout.frameRect(f, L.pos, L.pads);
     if (!r) return;
     ids.forEach(id => {
       if (f.members.includes(id)) return;

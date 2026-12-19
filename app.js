@@ -29,11 +29,12 @@
   try { collection = JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; } catch (e) { storageOk = false; collection = {}; }
   function saveCollection() { try { localStorage.setItem(STORE_KEY, JSON.stringify(collection)); } catch (e) { storageOk = false; } }
   function loadView() {
-    const v = { mode: 'compact', wide: true, zoom: 100 };
+    const v = { mode: 'compact', wide: true, zoom: 100, frames: 'all' };
     try {
       const s = JSON.parse(localStorage.getItem(VIEW_KEY) || '{}') || {};
       if (s.mode === 'exact' || s.mode === 'compact') v.mode = s.mode;
       if (typeof s.wide === 'boolean') v.wide = s.wide;
+      if (s.frames === 'all' || s.frames === 'sel') v.frames = s.frames;
       if (typeof s.zoom === 'number' && s.zoom >= 70 && s.zoom <= 150) v.zoom = s.zoom;
     } catch (e) { /* ignore */ }
     return v;
@@ -61,8 +62,12 @@
   }
 
   // ---------- іконки ----------
-  function mediaIcon(kind, col, size) {
+  function mediaIcon(kind, col, size, withTitle) {
     const s = svgEl('svg', { viewBox: '0 0 24 24', width: size, height: size });
+    if (withTitle) {
+      const t = svgEl('title', {}); t.textContent = 'Носій: ' + (MEDIA_NAMES[kind] || kind); s.append(t);
+      s.append(svgEl('rect', { x: 0, y: 0, width: 24, height: 24, fill: 'transparent' }));
+    }
     const A = (tag, a) => s.append(svgEl(tag, Object.assign({ fill: 'none', stroke: col, 'stroke-width': 1.9, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, a)));
     switch (kind) {
       case 'cd': A('circle', { cx: 12, cy: 12, r: 9.5 }); A('circle', { cx: 12, cy: 12, r: 2.6 }); break;
@@ -75,6 +80,43 @@
       case 'card': A('path', { d: 'M7 3 H16 L18.5 5.5 V21 H7 Z' }); A('path', { d: 'M10 18 V16 M12.7 18 V16 M15.4 18 V16', 'stroke-width': 1.5 }); break;
       default: A('circle', { cx: 12, cy: 12, r: 9 });
     }
+    return s;
+  }
+
+  // Контури simple-icons мають поля в квадраті 24×24: міряємо справжні межі й обрізаємо viewBox.
+  const bboxCache = {};
+  let measurer = null;
+  function iconBox(slug) {
+    if (bboxCache[slug]) return bboxCache[slug];
+    let vb = '0 0 24 24';
+    try {
+      if (!measurer) {
+        measurer = svgEl('svg', { width: 0, height: 0, 'aria-hidden': 'true' });
+        measurer.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden';
+        document.body.append(measurer);
+      }
+      const p = svgEl('path', { d: ICONS[slug].path }); measurer.append(p);
+      const b = p.getBBox(); measurer.removeChild(p);
+      if (b.width > 0 && b.height > 0) {
+        const pad = Math.max(b.width, b.height) * 0.04;
+        vb = `${(b.x - pad).toFixed(2)} ${(b.y - pad).toFixed(2)} ${(b.width + 2 * pad).toFixed(2)} ${(b.height + 2 * pad).toFixed(2)}`;
+      }
+    } catch (e) { /* залишаємо повний квадрат */ }
+    return (bboxCache[slug] = vb);
+  }
+  function lighten(hex, t) {
+    const n = parseInt(hex.slice(1), 16);
+    const mix = c => Math.round(c + (255 - c) * t);
+    return '#' + [(n >> 16) & 255, (n >> 8) & 255, n & 255].map(c => mix(c).toString(16).padStart(2, '0')).join('');
+  }
+  function iconSvg(slug, color, size) {
+    const ic = ICONS[slug];
+    const vb = iconBox(slug);
+    let w = size || '100%';
+    if (size) { const q = vb.split(' ').map(Number); w = Math.min(size * 3.2, Math.round(size * q[2] / q[3])); }
+    const s = svgEl('svg', { viewBox: vb, width: w, height: size || '100%', role: 'img', 'aria-label': ic.title });
+    const t = svgEl('title', {}); t.textContent = ic.title; s.append(t);
+    s.append(svgEl('path', { d: ic.path, fill: lighten(color, 0.62) }));
     return s;
   }
 
@@ -104,7 +146,8 @@
     if (IMAGES[c.id]) {
       const im = el('img'); im.src = IMAGES[c.id]; im.alt = c.name; im.loading = 'lazy';
       im.onerror = gen; w.append(im);
-    } else gen();
+    } else if (c.icon && ICONS[c.icon]) w.append(iconSvg(c.icon, colorOf(c)));
+    else gen();
     return w;
   }
 
@@ -131,6 +174,7 @@
       const mk = MAKERS[g.group.maker];
       const h = el('div', 'grp-h'); h.style.width = g.w + 'px'; h.style.flex = 'none'; h.style.borderBottomColor = mk.color;
       if (mk.logo) { const im = el('img'); im.src = mk.logo; im.alt = ''; h.append(im); }
+      else if (mk.icon && ICONS[mk.icon]) h.append(iconSvg(mk.icon, mk.color, mq.matches ? 14 : 18));
       h.append(document.createTextNode(g.group.name)); r1.append(h);
     });
     head.append(r1);
@@ -181,12 +225,12 @@
 
     // рамки сумісності
     FRAMES.forEach(f => {
-      const r = Layout.frameRect(f, L.pos);
+      const r = Layout.frameRect(f, L.pos, L.pads);
       if (!r) return;
       const g = svgEl('g', { class: 'frame', 'data-id': f.id });
       const tt = svgEl('title', {}); tt.textContent = f.title || f.label; g.append(tt);
       g.append(svgEl('rect', { x: r.x, y: r.y, width: r.w, height: r.h, rx: 14, fill: f.color, stroke: f.color }));
-      const ic = mediaIcon(f.media, f.color, 11); ic.setAttribute('x', r.x + 8); ic.setAttribute('y', r.y + 1.5); g.append(ic);
+      const ic = mediaIcon(f.media, f.color, 12, true); ic.setAttribute('x', r.x + 8); ic.setAttribute('y', r.y + 1); ic.setAttribute('class', 'mic'); g.append(ic);
       const t = svgEl('text', { x: r.x + 22, y: r.y + 11, fill: f.color }); t.textContent = f.label; g.append(t);
       svg.append(g); frameEls.push({ f, g });
     });
@@ -278,8 +322,9 @@
       e.el.classList.toggle('hl', !!sel && (e.a === sel || e.b === sel));
     });
     frameEls.forEach(({ f, g }) => {
-      g.style.display = state.rel.frames && state.frames.has(f.id) ? '' : 'none';
       const has = !!sel && f.members.includes(sel);
+      const allowed = state.view.frames === 'all' || has;
+      g.style.display = state.rel.frames && state.frames.has(f.id) && allowed ? '' : 'none';
       g.classList.toggle('dim', !!sel && !has);
       g.classList.toggle('hl', has);
     });
@@ -469,6 +514,10 @@
       .forEach(([k, name, col]) => g.body.append(chip(name, col, state.rel[k], b => { state.rel[k] = !state.rel[k]; b.classList.toggle('on', state.rel[k]); applyState(); })));
     f.append(g.root);
 
+    g = group('Показ рамок');
+    radio(g.body, [['all', 'Усі'], ['sel', 'Лише для вибраної консолі']], state.view.frames, k => { state.view.frames = k; saveView(); applyState(); });
+    f.append(g.root);
+
     g = group('Рамки сумісності');
     const det = el('details'); det.append(el('summary', null, 'Вибрати рамки'));
     const fr = el('div', 'row');
@@ -502,6 +551,37 @@
     f.append(g.root);
   }
 
+  // ---------- легенда ----------
+  const lg = $('#legend'), lgBtn = $('#legend-btn');
+  function buildLegend() {
+    lg.innerHTML = '';
+    const sec = (t) => { const h = el('h4', null, t); lg.append(h); };
+    sec('Іконки носіїв у рамках');
+    Object.keys(MEDIA_NAMES).forEach(k => {
+      const used = FRAMES.filter(f => f.media === k).map(f => f.label);
+      const row = el('div', 'lg-row');
+      row.append(mediaIcon(k, '#cbd5e1', 20));
+      const tx = el('span', 'lg-txt'); tx.append(el('b', null, MEDIA_NAMES[k]), el('small', null, used.join(', ')));
+      row.append(tx); lg.append(row);
+    });
+    sec('Лінії');
+    [['#e2e8f0', '', 'Прямий наступник'], ['#c084fc', '2 5', 'Спільне походження'], ['#f87171', '6 5', 'Конкуренти покоління']].forEach(([col, dash, name]) => {
+      const row = el('div', 'lg-row');
+      const sv = svgEl('svg', { width: 34, height: 14, viewBox: '0 0 34 14' });
+      sv.append(svgEl('line', { x1: 2, y1: 7, x2: 32, y2: 7, stroke: col, 'stroke-width': 2, 'stroke-dasharray': dash, 'stroke-linecap': 'round' }));
+      row.append(sv, el('span', 'lg-txt', name)); lg.append(row);
+    });
+    sec('Рамки');
+    lg.append(el('p', 'lg-note', 'Рамка обводить консолі, які запускають ігри тієї консолі, що вказана в підписі. Вкладені рамки мають більший відступ. Наведіть курсор на іконку, щоб побачити носій.'));
+  }
+  function toggleLegend(show) {
+    const on = show === undefined ? lg.hidden : show;
+    lg.hidden = !on; lgBtn.setAttribute('aria-expanded', String(on));
+  }
+  lgBtn.addEventListener('click', ev => { ev.stopPropagation(); toggleLegend(); });
+  document.addEventListener('click', ev => { if (!lg.hidden && !lg.contains(ev.target) && ev.target !== lgBtn) toggleLegend(false); });
+  document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && !lg.hidden) toggleLegend(false); });
+
   // ---------- експорт / імпорт колекції ----------
   function exportCollection() {
     const blob = new Blob([JSON.stringify({ version: 1, collection }, null, 2)], { type: 'application/json' });
@@ -529,7 +609,7 @@
   const onMq = () => { refresh(); if (state.sel) scrollToNode(state.sel, false); };
   if (mq.addEventListener) mq.addEventListener('change', onMq); else if (mq.addListener) mq.addListener(onMq);
 
-  buildFilters(); build(); applyState();
+  buildFilters(); buildLegend(); build(); applyState();
   const h = location.hash.slice(1);
   if (byId[h]) setTimeout(() => select(h, true), 0);
   window.addEventListener('hashchange', () => { const x = location.hash.slice(1); if (byId[x] && x !== state.sel) goTo(x); });
