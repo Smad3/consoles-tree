@@ -4,27 +4,53 @@
   'use strict';
 
   const MINGAP = 28;      // мінімальний вертикальний зазор між блоками однієї колонки
-  const SEC_H = 14, ITEM_H = 18, SUB_PAD = 8; // висоти піддерева
-  const CHIP_H = 14;
+  const KID_H = 28, KID_GAP = 4, SUB_PAD = 6, KID_INDENT = 14; // дочірні картки під консоллю
+  const CHIP_H = 14, FRAME_LABEL = 16;
 
   const DIMS = {
     desktop: { NW: 152, NH: 52, LW: 184, GUT: 62, TOPPAD: 40, ROW: 78, PPY: 80, RBASE: 4, RSTEP: 5 },
-    mobile:  { NW: 100, NH: 46, LW: 130, GUT: 38, TOPPAD: 34, ROW: 72, PPY: 66, RBASE: 3, RSTEP: 4 }
+    mobile:  { NW: 112, NH: 46, LW: 142, GUT: 38, TOPPAD: 34, ROW: 72, PPY: 66, RBASE: 3, RSTEP: 4 }
   };
 
-  /* Дочірні елементи піддерева: варіації (variants) і аксесуари (ACC) */
+  /* Дочірні елементи: варіації (variants) і аксесуари (ACC). Кожен — окрема картка з власним id. */
   function children(D, c) {
     const out = [];
-    (c.variants || []).forEach(v => out.push({ kind: 'v', name: v[0], year: v[1], note: v[2] }));
-    ((D.ACC || {})[c.id] || []).forEach(v => out.push({ kind: 'a', name: v[0], year: v[1], note: v[2] }));
+    (c.variants || []).forEach((v, i) => out.push({ id: c.id + '~v' + i, parent: c.id, kind: 'v', name: v[0], year: v[1], note: v[2] }));
+    ((D.ACC || {})[c.id] || []).forEach((v, i) => out.push({ id: c.id + '~a' + i, parent: c.id, kind: 'a', name: v[0], year: v[1], note: v[2] }));
     return out;
   }
-  function subHeight(kids) {
-    if (!kids.length) return 0;
-    const nv = kids.filter(k => k.kind === 'v').length, na = kids.length - nv;
-    return SUB_PAD + (nv ? SEC_H + nv * ITEM_H : 0) + (na ? SEC_H + na * ITEM_H : 0);
-  }
+  function subHeight(kids) { return kids.length ? SUB_PAD + kids.length * (KID_H + KID_GAP) : 0; }
   const chipW = label => Math.round(24 + 6.6 * label.length);
+
+  /* Відступи рамок за рівнями. Рамка, що повністю містить іншу, завжди більша за неї;
+     рамки, які ділять консоль, мають різні відступи, тож їхні краї не зливаються. */
+  function framePads(frames) {
+    const sets = frames.map(f => new Set(f.members));
+    const sub = (a, b) => a.size < b.size && Array.from(a).every(x => b.has(x));
+    const share = (a, b) => Array.from(a).some(x => b.has(x));
+    const h = {};
+    const height = i => {
+      if (h[i] !== undefined) return h[i];
+      let m = -1;
+      frames.forEach((g, j) => { if (j !== i && sub(sets[j], sets[i])) m = Math.max(m, height(j)); });
+      return (h[i] = m + 1);
+    };
+    frames.forEach((g, i) => height(i));
+    const level = {};
+    frames.map((g, i) => i).sort((a, b) => h[a] - h[b]).forEach(i => {
+      let lv = 0;
+      frames.forEach((g, j) => { if (level[j] !== undefined && sub(sets[j], sets[i])) lv = Math.max(lv, level[j] + 1); });
+      let moved = true;
+      while (moved) {
+        moved = false;
+        frames.forEach((g, j) => { if (j !== i && level[j] === lv && share(sets[i], sets[j])) { lv++; moved = true; } });
+      }
+      level[i] = lv;
+    });
+    const pads = {};
+    frames.forEach((f, i) => { pads[f.id] = 5 + 4 * level[i]; });
+    return pads;
+  }
 
   function groupOfLane(D, laneId) {
     const l = D.LANES.find(x => x.id === laneId);
@@ -119,6 +145,16 @@
       maxB = Math.max(maxB, yOf[c.id] + d.NH / 2 + ex[c.id]);
     });
 
+    // дочірні картки розкритих консолей
+    const kids = {};
+    vis.forEach(c => {
+      if (!ex[c.id]) return;
+      const p = pos[c.id], list = children(D, c);
+      list.forEach((k, i) => {
+        kids[k.id] = { x: p.x - p.w / 2 + KID_INDENT + (p.w - KID_INDENT) / 2, y: p.y + p.h / 2 + SUB_PAD + i * (KID_H + KID_GAP) + KID_H / 2, w: p.w - KID_INDENT, h: KID_H, parent: c.id, kind: k.kind };
+      });
+    });
+
     // позначки шкали років
     const marks = [];
     if (years.length) {
@@ -140,8 +176,9 @@
     });
 
     return {
-      d, lanes, pos, marks, groups, years,
+      d, lanes, pos, kids, marks, groups, years,
       rails: rails(D.FRAMES || [], pos, d),
+      pads: framePads(D.FRAMES || []),
       W: d.GUT + lanes.length * d.LW + 16,
       H: maxB + 40
     };
@@ -186,7 +223,23 @@
     return { segs, chips, maxSlot };
   }
 
-  const api = { layout, rails, children, subHeight, chipW, DIMS, MINGAP, groupOfLane };
+  /* Прямокутник рамки для видимих учасників (дочірні картки найнижчого учасника можуть виходити за нижній край).
+     Рамка показується, якщо видно «джерело» (members[0]) і хоча б один інший учасник. */
+  function frameRect(f, pos, pads) {
+    if (!pos[f.members[0]]) return null;
+    const ms = f.members.filter(m => pos[m]);
+    if (ms.length < 2) return null;
+    const rs = ms.map(m => pos[m]);
+    const pad = (pads && pads[f.id]) || 8;
+    const minX = Math.min.apply(null, rs.map(p => p.x - p.w / 2));
+    const maxX = Math.max.apply(null, rs.map(p => p.x + p.w / 2));
+    const minY = Math.min.apply(null, rs.map(p => p.y - p.h / 2));
+    const maxY = Math.max.apply(null, rs.map(p => p.y + p.h / 2));
+    const y = minY - pad - FRAME_LABEL;
+    return { x: minX - pad, y, w: maxX - minX + 2 * pad, h: maxY + pad - y };
+  }
+
+  const api = { layout, rails, frameRect, framePads, children, subHeight, chipW, DIMS, MINGAP, FRAME_LABEL, groupOfLane };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.Layout = api;
 })(typeof window !== 'undefined' ? window : this);

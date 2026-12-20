@@ -3,7 +3,7 @@ const fs = require('fs'), vm = require('vm'), path = require('path');
 const Layout = require('./layout.js');
 
 const src = fs.readFileSync(path.join(__dirname, 'data.js'), 'utf8');
-const D = vm.runInNewContext(src + ';({CONSOLES,LANES,GROUPS,FRAMES,SUCC,ORIG,COMP,MAKERS,TYPES,IMAGES,MEDIA_NAMES,ACC})');
+const D = vm.runInNewContext(src + ';({CONSOLES,LANES,GROUPS,FRAMES,SUCC,ORIG,COMP,MAKERS,TYPES,IMAGES,MEDIA_NAMES,ACC,LOGOS,MARKET})');
 const ICONS = vm.runInNewContext(fs.readFileSync(path.join(__dirname, 'icons.js'), 'utf8') + ';ICONS');
 const { CONSOLES, LANES, GROUPS, FRAMES, SUCC, ORIG, COMP, MAKERS } = D;
 
@@ -29,6 +29,8 @@ CONSOLES.forEach(c => {
   } else if (c.works) err('works лише для аксесуарів', c.id);
   if (!D.TYPES[c.type]) err('невідомий тип', c.id, c.type);
 });
+Object.keys(D.MARKET).forEach(k => { const m = D.MARKET[k]; if (!by[k]) err('MARKET: невідомий id', k); if (!(m.loose > 0) || m.range[0] > m.range[1] || !/^\d{4}-\d\d-\d\d$/.test(m.date)) err('MARKET: некоректні дані', k); });
+Object.keys(D.LOGOS).forEach(k => { if (!by[k]) err('LOGOS: невідомий id', k); });
 Object.keys(D.ACC).forEach(k => {
   if (!by[k]) err('ACC: невідома консоль', k);
   D.ACC[k].forEach(v => { if (v.length !== 3) err('аксесуар має бути [назва, рік, примітка]', k, v); });
@@ -57,10 +59,21 @@ function check(vis, o, tag) {
   }
   const blk = p => ({ x0: p.x - p.w / 2, x1: p.x + p.w / 2, y0: p.y - p.h / 2, y1: p.y + p.h / 2 + p.ex });
   const hit = (a, b) => a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1;
+  const rects = ids.map(id => ({ id, r: blk(L.pos[id]) }));
+  FRAMES.forEach(f => {
+    const r = Layout.frameRect(f, L.pos, L.pads);
+    if (!r) return;
+    const fr = { x0: r.x, x1: r.x + r.w, y0: r.y, y1: r.y + r.h };
+    rects.forEach(o => { if (!f.members.includes(o.id) && hit(fr, o.r)) err('чужа консоль у рамці', tag, f.id, o.id); });
+  });
+  Object.keys(L.kids).forEach(id => {
+    const k = L.kids[id], p = L.pos[k.parent];
+    if (!p || p.ex <= 0) { err('дитина без розкритого батька', tag, id); return; }
+    if (k.x - k.w / 2 < p.x - p.w / 2 - 0.01 || k.x + k.w / 2 > p.x + p.w / 2 + 0.01 || k.y - k.h / 2 < p.y + p.h / 2 || k.y + k.h / 2 > p.y + p.h / 2 + p.ex) err('дитина виходить за блок батька', tag, id);
+  });
   const R = L.rails;
   if (R.maxSlot > 2) err('більше 3 слотів рейок', tag, R.maxSlot);
   const laneBound = {}; L.lanes.forEach(l => { laneBound[l.id] = l.x - L.d.LW / 2; });
-  const rects = ids.map(id => ({ id, r: blk(L.pos[id]) }));
   FRAMES.forEach(f => {
     const ms = f.members.filter(m => L.pos[m]);
     const want = L.pos[f.members[0]] && ms.length >= 2;

@@ -31,16 +31,19 @@ const GROUPS = [
 
 // Порядок = порядок колонок зліва направо
 const LANES = [
-  { id: 'other', group: 'other',     name: 'Усі' },
-  { id: 'atari', group: 'atari',     name: 'Усі' },
-  { id: 'sega',  group: 'sega',      name: 'Усі' },
-  { id: 'nin',   group: 'nintendo',  name: 'Домашні' },
-  { id: 'ninh',  group: 'nintendo',  name: 'Портативні' },
-  { id: 'sony',  group: 'sony',      name: 'Домашні' },
-  { id: 'sonyh', group: 'sony',      name: 'Портативні' },
-  { id: 'ms',    group: 'microsoft', name: 'Усі' },
-  { id: 'valve', group: 'valve',     name: 'Усі' },
-  { id: 'pc',    group: 'pc',        name: 'Усі' }
+  { id: 'other',  group: 'other',     name: 'Усі' },
+  { id: 'atari',  group: 'atari',     name: 'Усі' },
+  { id: 'sega',   group: 'sega',      name: 'Усі' },
+  { id: 'nin',    group: 'nintendo',  name: 'Домашні' },
+  { id: 'ninh',   group: 'nintendo',  name: 'Портативні' },
+  { id: 'sony',   group: 'sony',      name: 'Домашні' },
+  { id: 'sonyh',  group: 'sony',      name: 'Портативні' },
+  { id: 'sonya',  group: 'sony',      name: 'Аксесуари' },
+  { id: 'ms',     group: 'microsoft', name: 'Консолі' },
+  { id: 'msa',    group: 'microsoft', name: 'Аксесуари' },
+  { id: 'valve',  group: 'valve',     name: 'Консолі' },
+  { id: 'valvea', group: 'valve',     name: 'Аксесуари' },
+  { id: 'pc',     group: 'pc',        name: 'Усі' }
 ];
 
 const TYPES = { home: 'Домашня', handheld: 'Портативна', hybrid: 'Гібрид', accessory: 'Аксесуар' };
@@ -273,19 +276,19 @@ const CONSOLES = [
     variants: [['Standard', '2025', 'сама консоль'], ['Mario Kart World Bundle', '2025', 'з грою, $499,99']] },
 
   /* Окремі аксесуари: type 'accessory'; поле works — з якими консолями працюють (від нього малюється лінія «Працює з») */
-  { id: 'psmove', icon: 'playstation', name: 'PlayStation Move', short: 'PS Move', company: 'Sony', lane: 'sony', year: 2010, month: 9, type: 'accessory', gen: 7,
+  { id: 'psmove', icon: 'playstation', name: 'PlayStation Move', short: 'PS Move', company: 'Sony', lane: 'sonya', year: 2010, month: 9, type: 'accessory', gen: 7,
     works: ['ps3', 'ps4'], price: '≈ $100 (США, набір)',
     desc: 'Рухові контролери з камерою PlayStation Eye. Працюють із PS3 і PS4.' },
-  { id: 'kinect', name: 'Kinect', company: 'Microsoft', lane: 'ms', year: 2010, month: 11, type: 'accessory', gen: 7,
+  { id: 'kinect', name: 'Kinect', company: 'Microsoft', lane: 'msa', year: 2010, month: 11, type: 'accessory', gen: 7,
     works: ['x360', 'xone'], price: '$149,99 (США)',
     desc: 'Сенсор руху й голосу. Окрема модель для Xbox 360 (2010) та нова версія для Xbox One (2013).' },
-  { id: 'psvr', icon: 'playstation', name: 'PlayStation VR', short: 'PS VR', company: 'Sony', lane: 'sony', year: 2016, month: 10, type: 'accessory', gen: 8,
+  { id: 'psvr', icon: 'playstation', name: 'PlayStation VR', short: 'PS VR', company: 'Sony', lane: 'sonya', year: 2016, month: 10, type: 'accessory', gen: 8,
     works: ['ps4', 'ps5'], price: '$399,99 (США)',
     desc: 'Шолом віртуальної реальності для PS4. На PS5 працює через адаптер; наступник PS VR2 (2023) — аксесуар PS5.' },
-  { id: 'steamlink', icon: 'steam', name: 'Steam Link', company: 'Valve', lane: 'valve', year: 2015, month: 11, type: 'accessory', gen: 8,
+  { id: 'steamlink', icon: 'steam', name: 'Steam Link', company: 'Valve', lane: 'valvea', year: 2015, month: 11, type: 'accessory', gen: 8,
     works: ['steammachine'], price: '$49,99 (США)',
     desc: 'Маленька коробка, що стримить ігри з ПК на телевізор. Незалежна від Steam Machines, але вийшла разом із ними.' },
-  { id: 'steamcontroller', icon: 'steam', name: 'Steam Controller', short: 'Steam Controller', company: 'Valve', lane: 'valve', year: 2015, month: 11, type: 'accessory', gen: 8,
+  { id: 'steamcontroller', icon: 'steam', name: 'Steam Controller', short: 'Steam Controller', company: 'Valve', lane: 'valvea', year: 2015, month: 11, type: 'accessory', gen: 8,
     works: ['steammachine', 'steamdeck'], price: '$49,99 (США)',
     desc: 'Контролер із двома сенсорними трекпадами. Працює з будь-яким ПК, Steam Machines і Steam Deck.' }
 ];
@@ -398,3 +401,30 @@ const FRAMES = [
   { id: 'sg', label: 'SG-1000', title: 'Ігри SG-1000', media: 'cart', color: '#94a3b8', members: ['sg1000', 'sms'],
     notes: { sms: 'лише японська Mark III' } }
 ];
+
+/* Логотипи консолей з Wikimedia Commons (поряд із назвою в панелі). Це торгові марки їхніх власників;
+   файли лише підключаються за посиланням, автор і ліцензія — на сторінці файлу.
+   PlayStation, Sega, Atari, Steam Deck та інші мають іконки з simple-icons (поле icon). */
+const LOGOS = {
+  famicom: wm('NES logo.svg'), snes: wm('SNES logo.svg'), n64: wm('Nintendo 64 wordmark.svg'),
+  gc: wm('Nintendo GameCube Official Logo.svg'), wii: wm('Wii.svg'), wiiu: wm('Nintendo Wii U.svg'),
+  switch: wm('Nintendo Switch logo.svg'), gb: wm('Gameboy logo.svg'), ds: wm('Nintendo DS Logo.svg'),
+  x360: wm('Xbox 360 logo.svg'), xone: wm('Xbox one logo.svg'), dc: wm('Dreamcast logo.svg'),
+  steamdeck: wm('Steam Deck logo.svg'), genesis: wm('MegaDriveJPLogo.svg')
+};
+
+/* Ринкові ціни (пілот). Джерело: PriceCharting (продані лоти eBay), USD, консоль без коробки (loose).
+   loose — типова ціна, range — нижня–верхня межа недавніх продажів (без зламаних), date — найсвіжіший продаж.
+   Пороги вигідності рахує app.js від loose: дуже вигідно ≤ 60 %, вигідно ≤ 85 %, нормально ≤ 125 %, далі задорого. */
+const MARKET = {
+  famicom: { loose: 116.51, range: [70, 170], date: '2026-12-16', src: 'https://www.pricecharting.com/game/nes/nintendo-nes-console', what: 'NES' },
+  snes: { loose: 127.23, range: [45, 220], date: '2026-12-13', src: 'https://www.pricecharting.com/game/super-nintendo/super-nintendo-system', what: 'SNES' },
+  n64: { loose: 83.99, range: [40, 120], date: '2026-12-17', src: 'https://www.pricecharting.com/game/nintendo-64/nintendo-64-system', what: 'Nintendo 64' },
+  ps1: { loose: 62.49, range: [42, 125], date: '2026-12-16', src: 'https://www.pricecharting.com/game/playstation/playstation-system', what: 'PlayStation' },
+  ps2: { loose: 123.90, range: [60, 215], date: '2026-12-14', src: 'https://www.pricecharting.com/game/playstation-2/playstation-2-system', what: 'PlayStation 2 (Fat)' },
+  dc: { loose: 151.25, range: [60, 300], date: '2026-12-14', src: 'https://www.pricecharting.com/game/sega-dreamcast/sega-dreamcast-console', what: 'Dreamcast' },
+  gc: { loose: 107.50, range: [80, 250], date: '2026-11-17', src: 'https://www.pricecharting.com/game/gamecube/indigo-gamecube-system', what: 'GameCube (Indigo)' },
+  gb: { loose: 79.81, range: [70, 170], date: '2026-12-11', src: 'https://www.pricecharting.com/game/gameboy/original-gameboy-system', what: 'Game Boy (оригінал)' },
+  wii: { loose: 54.81, range: [55, 160], date: '2026-12-14', src: 'https://www.pricecharting.com/game/wii/white-nintendo-wii-system', what: 'Wii (біла)' },
+  x360: { loose: 72.44, range: [23, 115], date: '2026-11-11', src: 'https://www.pricecharting.com/game/xbox-360/xbox-360-console-60gb', what: 'Xbox 360 (60 ГБ)' }
+};
