@@ -3,7 +3,7 @@ const fs = require('fs'), vm = require('vm'), path = require('path');
 const Layout = require('./layout.js');
 
 const src = fs.readFileSync(path.join(__dirname, 'data.js'), 'utf8');
-const D = vm.runInNewContext(src + ';({CONSOLES,LANES,GROUPS,FRAMES,SUCC,ORIG,COMP,MAKERS,TYPES,IMAGES,MEDIA_NAMES})');
+const D = vm.runInNewContext(src + ';({CONSOLES,LANES,GROUPS,FRAMES,SUCC,ORIG,COMP,MAKERS,TYPES,IMAGES,MEDIA_NAMES,ACC})');
 const ICONS = vm.runInNewContext(fs.readFileSync(path.join(__dirname, 'icons.js'), 'utf8') + ';ICONS');
 const { CONSOLES, LANES, GROUPS, FRAMES, SUCC, ORIG, COMP, MAKERS } = D;
 
@@ -23,6 +23,15 @@ CONSOLES.forEach(c => {
   ['name', 'company', 'desc', 'year', 'month', 'type', 'gen'].forEach(k => { if (c[k] === undefined) err('немає поля', k, c.id); });
   if (c.hybrid && c.type !== 'hybrid') err('hybrid без type=hybrid', c.id);
   (c.variants || []).forEach(v => { if (v.length !== 3) err('варіація має бути [назва, рік, примітка]', c.id, v); });
+  if (c.type === 'accessory') {
+    if (!c.works || !c.works.length) err('аксесуар без works', c.id);
+    (c.works || []).forEach(w => { if (!by[w]) err('works: невідомий id', c.id, w); });
+  } else if (c.works) err('works лише для аксесуарів', c.id);
+  if (!D.TYPES[c.type]) err('невідомий тип', c.id, c.type);
+});
+Object.keys(D.ACC).forEach(k => {
+  if (!by[k]) err('ACC: невідома консоль', k);
+  D.ACC[k].forEach(v => { if (v.length !== 3) err('аксесуар має бути [назва, рік, примітка]', k, v); });
 });
 [...SUCC, ...ORIG, ...COMP].forEach(e => [e[0], e[1]].forEach(i => { if (!by[i]) err('невідомий id у зв’язку', i); }));
 [...SUCC, ...ORIG].forEach(([a, b]) => { if (dn(by[a]) > dn(by[b])) err('порядок дат', a, b); });
@@ -43,18 +52,32 @@ function check(vis, o, tag) {
   const ids = Object.keys(L.pos);
   for (let i = 0; i < ids.length; i++) for (let j = i + 1; j < ids.length; j++) {
     const p = L.pos[ids[i]], q = L.pos[ids[j]];
-    if (p.x - p.w / 2 < q.x + q.w / 2 && q.x - q.w / 2 < p.x + p.w / 2 && p.y - p.h / 2 < q.y + q.h / 2 && q.y - q.h / 2 < p.y + p.h / 2)
-      err('перекриття', tag, ids[i], ids[j]);
+    const a = { x0: p.x - p.w / 2, x1: p.x + p.w / 2, y0: p.y - p.h / 2, y1: p.y + p.h / 2 + p.ex }, b = { x0: q.x - q.w / 2, x1: q.x + q.w / 2, y0: q.y - q.h / 2, y1: q.y + q.h / 2 + q.ex };
+    if (a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1) err('перекриття', tag, ids[i], ids[j]);
   }
+  const blk = p => ({ x0: p.x - p.w / 2, x1: p.x + p.w / 2, y0: p.y - p.h / 2, y1: p.y + p.h / 2 + p.ex });
+  const hit = (a, b) => a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1;
+  const R = L.rails;
+  if (R.maxSlot > 2) err('більше 3 слотів рейок', tag, R.maxSlot);
+  const laneBound = {}; L.lanes.forEach(l => { laneBound[l.id] = l.x - L.d.LW / 2; });
+  const rects = ids.map(id => ({ id, r: blk(L.pos[id]) }));
   FRAMES.forEach(f => {
-    const r = Layout.frameRect(f, L.pos, L.pads);
-    if (!r) return;
-    ids.forEach(id => {
-      if (f.members.includes(id)) return;
-      const p = L.pos[id];
-      if (p.x - p.w / 2 < r.x + r.w && r.x < p.x + p.w / 2 && p.y - p.h / 2 < r.y + r.h && r.y < p.y + p.h / 2)
-        err('чужа консоль у рамці', tag, f.id, id);
+    const ms = f.members.filter(m => L.pos[m]);
+    const want = L.pos[f.members[0]] && ms.length >= 2;
+    const sg = R.segs.filter(s => s.frame === f), ch = R.chips.filter(c => c.frame === f);
+    if (!!want !== !!sg.length || !!want !== (ch.length === 1)) err('рамка/чип не збігаються з видимістю', tag, f.id);
+  });
+  R.segs.forEach((s, i) => {
+    if (s.x < laneBound[s.lane] + 1) err('рейка виходить за колонку', tag, s.frame.id);
+    const r = { x0: s.x - 2.5, x1: s.x + 2.5, y0: s.y1 - 4, y1: s.y2 + 4 };
+    rects.forEach(o => { if (hit(r, o.r)) err('рейка перетинає консоль', tag, s.frame.id, o.id); });
+    R.segs.forEach((t, j) => {
+      if (j > i && t.lane === s.lane && t.slot === s.slot && t.y1 <= s.y2 + 6 && s.y1 <= t.y2 + 6) err('рейки в одному слоті накладаються', tag, s.frame.id, t.frame.id);
     });
+  });
+  R.chips.forEach(c => {
+    const r = { x0: c.x, x1: c.x + c.w, y0: c.y, y1: c.y + c.h };
+    rects.forEach(o => { if (hit(r, o.r)) err('чип перетинає консоль', tag, c.frame.id, o.id); });
   });
 }
 
@@ -62,12 +85,14 @@ const all = new Set(CONSOLES.map(c => c.id));
 const rnd = rng(42);
 let runs = 0;
 ['desktop', 'mobile'].forEach(dim => ['compact', 'exact'].forEach(mode => [true, false].forEach(wide => [70, 100, 140].forEach(zoom => {
-  const o = { mode, wide, zoom, dims: Layout.DIMS[dim] };
+  const o = { mode, wide, zoom, dims: Layout.DIMS[dim], exp: new Set() };
   const tag = `${dim}/${mode}/${wide ? 'wide' : 'narrow'}/${zoom}`;
   check(all, o, tag + '/all'); runs++;
+  check(all, Object.assign({}, o, { exp: all }), tag + '/all+exp'); runs++;
   for (let k = 0; k < 60; k++) {
     const vis = new Set(CONSOLES.filter(() => rnd() < 0.3 + rnd() * 0.6).map(c => c.id));
     check(vis, o, tag + '/rnd' + k); runs++;
+    check(vis, Object.assign({}, o, { exp: new Set(CONSOLES.filter(() => rnd() < 0.4).map(c => c.id)) }), tag + '/rndexp' + k); runs++;
   }
   // фільтри за виробником: кожна група окремо та парами
   GROUPS.forEach(g => {

@@ -1,46 +1,30 @@
-/* Розкладка дерева: рахує координати колонок, рядків, вузлів і рамок.
+/* Розкладка дерева: рахує координати колонок, рядків, вузлів, піддерев і «рейок» рамок.
    Використовується і сайтом (app.js), і перевіркою (test.js), тому не торкається DOM. */
 (function (root) {
   'use strict';
 
-  const FRAME_LABEL = 14; // висота під підпис над рамкою
-  const MINGAP = 28;      // мінімальний вертикальний зазор між консолями однієї колонки
+  const MINGAP = 28;      // мінімальний вертикальний зазор між блоками однієї колонки
+  const SEC_H = 14, ITEM_H = 18, SUB_PAD = 8; // висоти піддерева
+  const CHIP_H = 14;
 
   const DIMS = {
-    desktop: { NW: 152, NH: 52, LW: 184, GUT: 62, TOPPAD: 40, ROW: 78, PPY: 80 },
-    mobile:  { NW: 100, NH: 46, LW: 116, GUT: 38, TOPPAD: 34, ROW: 72, PPY: 66 }
+    desktop: { NW: 152, NH: 52, LW: 184, GUT: 62, TOPPAD: 40, ROW: 78, PPY: 80, RBASE: 4, RSTEP: 5 },
+    mobile:  { NW: 100, NH: 46, LW: 130, GUT: 38, TOPPAD: 34, ROW: 72, PPY: 66, RBASE: 3, RSTEP: 4 }
   };
 
-
-  /* Відступи рамок за рівнями. Рамка, що повністю містить іншу, завжди більша за неї;
-     рамки, які ділять консоль, мають різні відступи, тож їхні краї не зливаються. */
-  function framePads(frames) {
-    const sets = frames.map(f => new Set(f.members));
-    const sub = (a, b) => a.size < b.size && Array.from(a).every(x => b.has(x));
-    const share = (a, b) => Array.from(a).some(x => b.has(x));
-    const h = {};
-    const height = i => {
-      if (h[i] !== undefined) return h[i];
-      let m = -1;
-      frames.forEach((g, j) => { if (j !== i && sub(sets[j], sets[i])) m = Math.max(m, height(j)); });
-      return (h[i] = m + 1);
-    };
-    frames.forEach((g, i) => height(i));
-    const level = {};
-    frames.map((g, i) => i).sort((a, b) => h[a] - h[b]).forEach(i => {
-      let lv = 0;
-      frames.forEach((g, j) => { if (level[j] !== undefined && sub(sets[j], sets[i])) lv = Math.max(lv, level[j] + 1); });
-      let moved = true;
-      while (moved) {
-        moved = false;
-        frames.forEach((g, j) => { if (j !== i && level[j] === lv && share(sets[i], sets[j])) { lv++; moved = true; } });
-      }
-      level[i] = lv;
-    });
-    const pads = {};
-    frames.forEach((f, i) => { pads[f.id] = 5 + 4 * level[i]; });
-    return pads;
+  /* Дочірні елементи піддерева: варіації (variants) і аксесуари (ACC) */
+  function children(D, c) {
+    const out = [];
+    (c.variants || []).forEach(v => out.push({ kind: 'v', name: v[0], year: v[1], note: v[2] }));
+    ((D.ACC || {})[c.id] || []).forEach(v => out.push({ kind: 'a', name: v[0], year: v[1], note: v[2] }));
+    return out;
   }
+  function subHeight(kids) {
+    if (!kids.length) return 0;
+    const nv = kids.filter(k => k.kind === 'v').length, na = kids.length - nv;
+    return SUB_PAD + (nv ? SEC_H + nv * ITEM_H : 0) + (na ? SEC_H + na * ITEM_H : 0);
+  }
+  const chipW = label => Math.round(24 + 6.6 * label.length);
 
   function groupOfLane(D, laneId) {
     const l = D.LANES.find(x => x.id === laneId);
@@ -68,6 +52,9 @@
       .map((l, i) => Object.assign({}, l, { idx: i, x: d.GUT + i * d.LW + d.LW / 2 }));
     const laneBy = {};
     lanes.forEach(l => { laneBy[l.id] = l; });
+
+    const ex = {};
+    vis.forEach(c => { ex[c.id] = o.exp && o.exp.has(c.id) ? subHeight(children(D, c)) : 0; });
 
     const years = Array.from(new Set(vis.map(c => c.year))).sort((a, b) => a - b);
     const dn = c => c.year + (c.month - 1) / 12;
@@ -102,33 +89,34 @@
         let y = d.TOPPAD + (dn(c) - years[0]) * d.PPY;
         placed.forEach(p => {
           const gp = geo[p.id], gc = geo[c.id];
-          if (Math.abs(gp.x - gc.x) < (gp.w + gc.w) / 2) y = Math.max(y, yOf[p.id] + d.NH + MINGAP);
+          if (Math.abs(gp.x - gc.x) < (gp.w + gc.w) / 2) y = Math.max(y, yOf[p.id] + d.NH + ex[p.id] + MINGAP);
         });
         yOf[c.id] = y; placed.push(c);
       });
     } else {
-      let row = 0;
+      let cur = d.TOPPAD;
       years.forEach((yr, k) => {
         const group = vis.filter(c => c.year === yr).sort((a, b) => a.month - b.month);
-        const next = {};
-        let used = 1;
+        const next = {}, rowOf = {}, subEx = [];
         group.forEach(c => {
           const idx = Math.max.apply(null, spanLanes[c.id].map(l => next[l] || 0));
           spanLanes[c.id].forEach(l => { next[l] = idx + 1; });
-          yOf[c.id] = d.TOPPAD + (row + idx) * d.ROW;
-          if (idx + 1 > used) used = idx + 1;
+          rowOf[c.id] = idx; subEx[idx] = Math.max(subEx[idx] || 0, ex[c.id]);
         });
-        markY[yr] = d.TOPPAD + row * d.ROW;
+        const off = [0];
+        subEx.forEach((e, i) => { off[i + 1] = off[i] + d.ROW + e; });
+        group.forEach(c => { yOf[c.id] = cur + off[rowOf[c.id]]; });
+        markY[yr] = cur;
         markGap[yr] = k ? yr - years[k - 1] - 1 : 0;
-        row += used;
+        cur += off[subEx.length];
       });
     }
 
     const pos = {};
-    let maxY = d.TOPPAD;
+    let maxB = d.TOPPAD + d.NH / 2;
     vis.forEach(c => {
-      pos[c.id] = { x: geo[c.id].x, y: yOf[c.id], w: geo[c.id].w, h: d.NH };
-      if (yOf[c.id] > maxY) maxY = yOf[c.id];
+      pos[c.id] = { x: geo[c.id].x, y: yOf[c.id], w: geo[c.id].w, h: d.NH, ex: ex[c.id], lane: spanLanes[c.id][0] };
+      maxB = Math.max(maxB, yOf[c.id] + d.NH / 2 + ex[c.id]);
     });
 
     // позначки шкали років
@@ -153,29 +141,52 @@
 
     return {
       d, lanes, pos, marks, groups, years,
-      pads: framePads(D.FRAMES || []),
+      rails: rails(D.FRAMES || [], pos, d),
       W: d.GUT + lanes.length * d.LW + 16,
-      H: maxY + d.NH / 2 + 40
+      H: maxB + 40
     };
   }
 
-  /* Прямокутник рамки сумісності для видимих учасників.
-     Рамка показується, якщо видно «джерело» (members[0]) і хоча б один інший учасник. */
-  function frameRect(f, pos, pads) {
-    if (!pos[f.members[0]]) return null;
-    const ms = f.members.filter(m => pos[m]);
-    if (ms.length < 2) return null;
-    const rs = ms.map(m => pos[m]);
-    const pad = (pads && pads[f.id]) || f.pad || 8;
-    const minX = Math.min.apply(null, rs.map(p => p.x - p.w / 2));
-    const maxX = Math.max.apply(null, rs.map(p => p.x + p.w / 2));
-    const minY = Math.min.apply(null, rs.map(p => p.y - p.h / 2));
-    const maxY = Math.max.apply(null, rs.map(p => p.y + p.h / 2));
-    const y = minY - pad - FRAME_LABEL;
-    return { x: minX - pad, y, w: maxX - minX + 2 * pad, h: maxY + pad - y };
+  /* Рамки сумісності як «рейки»: кольорова лінія зліва від колонки з крапками на учасниках
+     і позначка (чип) над «джерелом». Рейки різних рамок у одній колонці стоять у різних слотах,
+     тож не перетинаються й не накладаються. Рамка показується, якщо видно джерело (members[0])
+     і хоча б один інший учасник. */
+  function rails(frames, pos, d) {
+    const laneLeft = {};
+    Object.keys(pos).forEach(id => {
+      const p = pos[id], l = p.x - p.w / 2;
+      if (laneLeft[p.lane] === undefined || l < laneLeft[p.lane]) laneLeft[p.lane] = l;
+    });
+    const segs = [], chips = [];
+    frames.forEach(f => {
+      const src = pos[f.members[0]];
+      const ms = f.members.filter(m => pos[m]);
+      if (!src || ms.length < 2) return;
+      const byLane = {};
+      ms.forEach(m => { (byLane[pos[m].lane] = byLane[pos[m].lane] || []).push(m); });
+      Object.keys(byLane).forEach(l => {
+        const ys = byLane[l].map(m => pos[m].y);
+        segs.push({ frame: f, lane: l, y1: Math.min.apply(null, ys), y2: Math.max.apply(null, ys),
+          dots: byLane[l].map(m => ({ id: m, y: pos[m].y, src: m === f.members[0] })) });
+      });
+      chips.push({ frame: f, id: f.members[0], x: src.x - src.w / 2, y: src.y - src.h / 2 - CHIP_H - 2, w: Math.min(chipW(f.label), src.w), h: CHIP_H });
+    });
+    const byLane = {};
+    segs.forEach(sg => { (byLane[sg.lane] = byLane[sg.lane] || []).push(sg); });
+    let maxSlot = 0;
+    Object.keys(byLane).forEach(l => {
+      const ends = [];
+      byLane[l].sort((a, b) => a.y1 - b.y1 || (b.y2 - b.y1) - (a.y2 - a.y1)).forEach(sg => {
+        let k = 0;
+        while (ends[k] !== undefined && ends[k] >= sg.y1 - 8) k++;
+        ends[k] = sg.y2; sg.slot = k; maxSlot = Math.max(maxSlot, k);
+        sg.x = laneLeft[l] - d.RBASE - k * d.RSTEP;
+      });
+    });
+    return { segs, chips, maxSlot };
   }
 
-  const api = { layout, frameRect, framePads, DIMS, FRAME_LABEL, groupOfLane };
+  const api = { layout, rails, children, subHeight, chipW, DIMS, MINGAP, groupOfLane };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.Layout = api;
 })(typeof window !== 'undefined' ? window : this);

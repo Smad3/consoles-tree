@@ -2,7 +2,7 @@
   'use strict';
 
   const MON = ['січ', 'лют', 'бер', 'кві', 'тра', 'чер', 'лип', 'сер', 'вер', 'жов', 'лис', 'гру'];
-  const TYPE_ICON = { home: '🏠', handheld: '🎮', hybrid: '🔀' };
+  const TYPE_ICON = { home: '🏠', handheld: '🎮', hybrid: '🔀', accessory: '🕹️' };
   const STORE_KEY = 'console-tree-collection-v1';
   const VIEW_KEY = 'console-tree-view-v1';
   const NS = 'http://www.w3.org/2000/svg';
@@ -23,6 +23,9 @@
     .concat(SUCC.map(([a, b]) => ({ type: 'succ', a, b })))
     .concat(ORIG.map(([a, b, note]) => ({ type: 'orig', a, b, note })))
     .concat(COMP.map(([a, b]) => ({ type: 'comp', a, b })));
+  CONSOLES.forEach(c => (c.works || []).forEach(w => EDGES.push({ type: 'with', a: c.id, b: w })));
+  const KIDS = {}; CONSOLES.forEach(c => { KIDS[c.id] = Layout.children({ ACC }, c); });
+  const imgOf = id => { const v = IMAGES[id]; return v ? (typeof v === 'string' ? { src: v } : v) : null; };
 
   // ---------- збереження (localStorage; усе в try/catch) ----------
   let collection = {}, storageOk = true;
@@ -46,14 +49,14 @@
     return {
       makers: new Set(Object.keys(MAKERS)), types: new Set(Object.keys(TYPES)),
       from: 1972, to: 2026, coll: 'all',
-      rel: { succ: true, orig: true, comp: true, frames: true },
+      rel: { succ: true, orig: true, comp: true, with: true, frames: true },
       frames: new Set(FRAMES.map(f => f.id))
     };
   }
-  const state = Object.assign(freshFilters(), { sel: null, view: loadView() });
+  const state = Object.assign(freshFilters(), { sel: null, exp: new Set(), view: loadView() });
 
   const stage = $('#stage'), viewport = $('#viewport'), panel = $('#panel');
-  let nodeEls = {}, frameEls = [], edgeEls = [], L = null, visSet = new Set(), headH = 0;
+  let nodeEls = {}, subEls = {}, frameEls = [], edgeEls = [], L = null, visSet = new Set(), headH = 0;
 
   function passes(c) {
     if (!state.makers.has(makerKey(c)) || !state.types.has(c.type)) return false;
@@ -123,7 +126,11 @@
   function genericThumb(type, color) {
     const s = svgEl('svg', { viewBox: '0 0 48 32', width: '100%', height: '100%', 'aria-hidden': 'true' });
     const A = (tag, a) => s.append(svgEl(tag, Object.assign({ fill: color + '30', stroke: color, 'stroke-width': 1.8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, a)));
-    if (type === 'handheld') {
+    if (type === 'accessory') {
+      A('path', { d: 'M10 8 H38 Q45 8 44 17 L42 25 Q41 28 38 27 L33 22 H15 L10 27 Q7 28 6 25 L4 17 Q3 8 10 8 Z' });
+      A('path', { d: 'M12 14 H18 M15 11 V17', fill: 'none' });
+      A('circle', { cx: 34, cy: 13, r: 1.7, fill: color }); A('circle', { cx: 38, cy: 16.5, r: 1.7, fill: color });
+    } else if (type === 'handheld') {
       A('rect', { x: 4, y: 5, width: 40, height: 22, rx: 6 });
       A('rect', { x: 15, y: 9, width: 18, height: 13, rx: 1.5, fill: color + '55' });
       A('path', { d: 'M8 16 H13 M10.5 13.5 V18.5', fill: 'none' });
@@ -143,8 +150,9 @@
   function thumbEl(c, wrapClass) {
     const w = el('span', wrapClass || 'thumb');
     const gen = () => { w.innerHTML = ''; w.append(genericThumb(c.type, colorOf(c))); };
-    if (IMAGES[c.id]) {
-      const im = el('img'); im.src = IMAGES[c.id]; im.alt = c.name; im.loading = 'lazy';
+    const ph = imgOf(c.id);
+    if (ph) {
+      const im = el('img'); im.src = ph.src; im.alt = c.name; im.loading = 'lazy';
       im.onerror = gen; w.append(im);
     } else if (c.icon && ICONS[c.icon]) w.append(iconSvg(c.icon, colorOf(c)));
     else gen();
@@ -156,7 +164,7 @@
     visSet = new Set(CONSOLES.filter(passes).map(c => c.id));
     if (state.sel && !visSet.has(state.sel)) { state.sel = null; panel.hidden = true; }
     const dims = mq.matches ? Layout.DIMS.mobile : Layout.DIMS.desktop;
-    L = Layout.layout({ CONSOLES, LANES, GROUPS }, visSet, { mode: state.view.mode, wide: state.view.wide, dims, zoom: state.view.zoom });
+    L = Layout.layout({ CONSOLES, LANES, GROUPS, FRAMES, ACC }, visSet, { mode: state.view.mode, wide: state.view.wide, dims, zoom: state.view.zoom, exp: state.exp });
     const d = L.d, W = L.W;
     const anyMulti = L.groups.some(g => g.multi);
     headH = 32 + (anyMulti ? 22 : 0) + 1;
@@ -165,7 +173,7 @@
     stage.innerHTML = '';
     stage.style.setProperty('--gut', d.GUT + 'px');
     stage.style.width = W + 'px'; stage.style.height = (L.H + headH) + 'px';
-    nodeEls = {}; frameEls = []; edgeEls = [];
+    nodeEls = {}; subEls = {}; frameEls = []; edgeEls = [];
 
     // заголовки груп (бренди) і колонок
     const head = el('div', 'head');
@@ -223,23 +231,20 @@
       svg.append(svgEl('line', { x1: d.GUT + i * d.LW, x2: d.GUT + i * d.LW, y1: 0, y2: L.H, stroke: '#141b36', 'stroke-width': 1 }));
     }
 
-    // рамки сумісності
-    FRAMES.forEach(f => {
-      const r = Layout.frameRect(f, L.pos, L.pads);
-      if (!r) return;
-      const g = svgEl('g', { class: 'frame', 'data-id': f.id });
-      const tt = svgEl('title', {}); tt.textContent = f.title || f.label; g.append(tt);
-      g.append(svgEl('rect', { x: r.x, y: r.y, width: r.w, height: r.h, rx: 14, fill: f.color, stroke: f.color }));
-      const ic = mediaIcon(f.media, f.color, 12, true); ic.setAttribute('x', r.x + 8); ic.setAttribute('y', r.y + 1); ic.setAttribute('class', 'mic'); g.append(ic);
-      const t = svgEl('text', { x: r.x + 22, y: r.y + 11, fill: f.color }); t.textContent = f.label; g.append(t);
-      svg.append(g); frameEls.push({ f, g });
+    // рамки сумісності: кольорові рейки зліва від колонок (не перетинаються)
+    const gmap = {};
+    L.rails.segs.forEach(sg => {
+      const f = sg.frame, g = gmap[f.id] || (gmap[f.id] = svgEl('g', { class: 'frame', 'data-id': f.id }));
+      if (!g.firstChild) { const tt = svgEl('title', {}); tt.textContent = f.title || f.label; g.append(tt); svg.append(g); frameEls.push({ f, g }); }
+      if (sg.y2 > sg.y1) g.append(svgEl('line', { x1: sg.x, x2: sg.x, y1: sg.y1, y2: sg.y2, stroke: f.color, class: 'rail' }));
+      sg.dots.forEach(dt => g.append(svgEl('circle', { cx: sg.x, cy: dt.y, r: dt.src ? 4 : 2.8, fill: f.color, class: dt.src ? 'rdot src' : 'rdot' })));
     });
 
     // лінії
     const pos = L.pos;
     const ve = EDGES.filter(e => pos[e.a] && pos[e.b]).map(e => Object.assign({}, e));
     const outs = {}, ins = {};
-    ve.filter(e => e.type !== 'comp').forEach(e => { (outs[e.a] = outs[e.a] || []).push(e); (ins[e.b] = ins[e.b] || []).push(e); });
+    ve.filter(e => e.type === 'succ' || e.type === 'orig').forEach(e => { (outs[e.a] = outs[e.a] || []).push(e); (ins[e.b] = ins[e.b] || []).push(e); });
     function spread(list, key, other) {
       Object.keys(list).forEach(id => {
         const arr = list[id].slice().sort((p, q) => pos[p[other]].x - pos[q[other]].x);
@@ -249,7 +254,21 @@
     }
     spread(outs, 'ax', 'b'); spread(ins, 'bx', 'a');
     const sides = {};
-    ve.filter(e => e.type === 'comp').forEach(e => {
+    const bot = id => pos[id].y + d.NH / 2 + (pos[id].ex || 0);
+    ve.filter(e => e.type === 'with').forEach(e => {
+      const pa = pos[e.a], pb = pos[e.b];
+      if (Math.abs(pa.y - pb.y) < d.NH && Math.abs(pa.x - pb.x) >= (pa.w + pb.w) / 2) { e.side = true; return; }
+      const up = pa.y <= pb.y ? e.a : e.b, lo = up === e.a ? e.b : e.a;
+      e.up = up; e.lo = lo; e.y1 = bot(up); e.y2 = pos[lo].y - d.NH / 2;
+      const x0 = Math.min(pos[up].x, pos[lo].x) - 2, x1 = Math.max(pos[up].x, pos[lo].x) + 2;
+      if (e.y2 - e.y1 < 6) { e.skip = true; return; }
+      Object.keys(pos).forEach(id => {
+        if (id === e.a || id === e.b) return;
+        const q = pos[id];
+        if (q.x - q.w / 2 < x1 && x0 < q.x + q.w / 2 && q.y - d.NH / 2 < e.y2 && e.y1 < q.y + d.NH / 2 + (q.ex || 0)) e.skip = true;
+      });
+    });
+    ve.filter(e => e.type === 'comp' || (e.type === 'with' && e.side)).forEach(e => {
       const pa = pos[e.a], pb = pos[e.b];
       if (Math.abs(pa.x - pb.x) < (pa.w + pb.w) / 2) { e.skip = true; return; }
       const left = pa.x < pb.x ? e.a : e.b, right = left === e.a ? e.b : e.a;
@@ -265,32 +284,73 @@
     });
     ve.forEach(e => {
       let dd;
-      if (e.type === 'comp') {
-        if (e.skip) return;
+      if (e.skip) return;
+      if (e.type === 'with' && !e.side) {
+        const ax = pos[e.up].x, bx = pos[e.lo].x, my = (e.y1 + e.y2) / 2;
+        dd = ax === bx ? `M${ax} ${e.y1} L${bx} ${e.y2}` : `M${ax} ${e.y1} C${ax} ${my} ${bx} ${my} ${bx} ${e.y2}`;
+      } else if (e.type === 'comp' || e.type === 'with') {
         const x1 = pos[e.L].x + pos[e.L].w / 2, x2 = pos[e.R].x - pos[e.R].w / 2, y1 = e.ly, y2 = e.ry, cx = Math.max(30, (x2 - x1) / 2);
         dd = `M${x1} ${y1} C${x1 + cx} ${y1} ${x2 - cx} ${y2} ${x2} ${y2}`;
       } else {
-        const ay = pos[e.a].y + d.NH / 2, by = pos[e.b].y - d.NH / 2, ax = e.ax, bx = e.bx, my = (ay + by) / 2;
+        const ay = bot(e.a), by = pos[e.b].y - d.NH / 2, ax = e.ax, bx = e.bx, my = (ay + by) / 2;
         dd = ax === bx ? `M${ax} ${ay} L${bx} ${by}` : `M${ax} ${ay} C${ax} ${my} ${bx} ${my} ${bx} ${by}`;
       }
       e.el = svgEl('path', { d: dd, class: 'edge e-' + e.type });
       svg.append(e.el); edgeEls.push(e);
     });
+    // позначки рамок над «джерелом»; відсуваємо вправо, якщо лінія входить зверху
+    L.rails.chips.forEach(ch => {
+      const f = ch.frame, p = pos[ch.id];
+      const xs = ve.filter(e => !e.skip && e.b === ch.id && e.bx !== undefined).map(e => e.bx);
+      ve.forEach(e => { if (e.type === 'with' && !e.skip && !e.side && e.lo === ch.id) xs.push(p.x); });
+      const clash = x => xs.some(v => v > x - 5 && v < x + ch.w + 5);
+      let x = ch.x;
+      if (clash(x) && !clash(p.x + p.w / 2 - ch.w)) x = p.x + p.w / 2 - ch.w;
+      const g = svgEl('g', { class: 'frame', 'data-id': f.id });
+      const tt = svgEl('title', {}); tt.textContent = f.title || f.label; g.append(tt);
+      g.append(svgEl('rect', { x, y: ch.y, width: ch.w, height: ch.h, rx: 7, stroke: f.color, class: 'chip-bg' }));
+      const ic = mediaIcon(f.media, f.color, 11, true); ic.setAttribute('x', x + 5); ic.setAttribute('y', ch.y + 1.5); ic.setAttribute('class', 'mic'); g.append(ic);
+      const t = svgEl('text', { x: x + 19, y: ch.y + 10.5, fill: f.color }); t.textContent = f.label; g.append(t);
+      svg.append(g); frameEls.push({ f, g });
+    });
     canvas.append(svg);
 
-    // вузли
+    // вузли (+ піддерева під ними)
     CONSOLES.forEach(c => {
       const p = pos[c.id]; if (!p) return;
-      const b = el('button', 'node' + (p.w > d.NW + 1 ? ' wide' : '')); b.type = 'button'; b.dataset.id = c.id;
+      const kids = KIDS[c.id], open = p.ex > 0;
+      const b = el('div', 'node' + (p.w > d.NW + 1 ? ' wide' : '') + (c.type === 'accessory' ? ' acc' : '') + (open ? ' open' : '')); b.dataset.id = c.id;
+      b.setAttribute('role', 'button'); b.tabIndex = 0;
       b.style.left = (p.x - p.w / 2) + 'px'; b.style.top = (p.y - d.NH / 2) + 'px';
       b.style.width = p.w + 'px'; b.style.height = d.NH + 'px';
       b.style.setProperty('--c', colorOf(c));
       b.title = `${c.name} · ${MON[c.month - 1]} ${c.year}`;
       const txt = el('span', 'n-txt');
-      txt.append(el('span', 'n-name', c.short || c.name), el('span', 'n-meta', `${TYPE_ICON[c.type]} ${c.year}`));
-      b.append(thumbEl(c), txt, el('span', 'n-badge'));
-      b.addEventListener('click', ev => { ev.stopPropagation(); select(state.sel === c.id ? null : c.id); });
+      const meta = el('span', 'n-meta'); meta.append(el('span', null, `${TYPE_ICON[c.type]} ${c.year}`));
+      if (kids.length) {
+        const t = el('button', 'n-tog', (open ? '▴ ' : '▾ ') + kids.length); t.type = 'button';
+        t.title = open ? 'Згорнути піддерево' : 'Показати варіації та аксесуари'; t.setAttribute('aria-expanded', String(open));
+        t.addEventListener('click', ev => { ev.stopPropagation(); toggleExp(c.id); });
+        meta.append(t);
+      }
+      txt.append(el('span', 'n-name', c.short || c.name), meta);
+      b.append(txt, thumbEl(c), el('span', 'n-badge'));
+      const act = ev => { ev.stopPropagation(); select(state.sel === c.id ? null : c.id); };
+      b.addEventListener('click', act);
+      b.addEventListener('keydown', ev => { if ((ev.key === 'Enter' || ev.key === ' ') && ev.target === b) { ev.preventDefault(); act(ev); } });
       canvas.append(b); nodeEls[c.id] = b;
+      if (open) {
+        const sb = el('div', 'sub'); sb.style.setProperty('--c', colorOf(c));
+        sb.style.left = (p.x - p.w / 2) + 'px'; sb.style.top = (p.y + d.NH / 2) + 'px'; sb.style.width = p.w + 'px'; sb.style.height = p.ex + 'px';
+        let last = null;
+        kids.forEach(k => {
+          if (k.kind !== last) { sb.append(el('div', 'sub-h', k.kind === 'v' ? 'Варіації' : 'Аксесуари')); last = k.kind; }
+          const r = el('div', 'sub-i'); r.title = `${k.name} · ${k.year}${k.note ? ' — ' + k.note : ''}`;
+          r.append(el('span', 'sub-n', k.name), el('span', 'sub-y', k.year)); sb.append(r);
+        });
+        sb.addEventListener('click', act);
+        canvas.append(sb); subEls[c.id] = sb;
+      }
     });
     if (!visSet.size) { canvas.append(el('div', 'empty', 'За цими фільтрами консолей немає.')); }
     stage.append(canvas);
@@ -315,6 +375,8 @@
       nd.classList.toggle('sel', id === sel);
       nd.classList.toggle('own', collection[id] === 'own');
       nd.classList.toggle('want', collection[id] === 'want');
+      const sb = subEls[id];
+      if (sb) { sb.classList.toggle('sdim', !!sel && !rel.has(id)); sb.classList.toggle('sel', id === sel); }
     });
     edgeEls.forEach(e => {
       e.el.style.display = state.rel[e.type] ? '' : 'none';
@@ -336,6 +398,8 @@
     viewport.scrollTop = top; viewport.scrollLeft = left;
   }
 
+  function toggleExp(id) { state.exp.has(id) ? state.exp.delete(id) : state.exp.add(id); refresh(); }
+
   function setOwn(id, val) {
     if (collection[id] === val || !val) delete collection[id]; else collection[id] = val;
     saveCollection();
@@ -352,7 +416,9 @@
     const pi = $('#panel-img'); pi.innerHTML = ''; pi.append(thumbEl(c, 'pthumb'));
     const pt = pi.firstChild; pt.style.cssText = 'display:flex;align-items:center;justify-content:center;width:100%;height:100%';
     $('#panel-title').textContent = c.name;
-    $('#panel-meta').textContent = `${c.company} · ${MON[c.month - 1]} ${c.year} · ${TYPES[c.type]} · покоління ${c.gen}`;
+    $('#panel-meta').textContent = [c.company, `${MON[c.month - 1]} ${c.year}`, TYPES[c.type], c.type === 'accessory' ? '' : 'покоління ' + c.gen].filter(Boolean).join(' · ');
+    const ph = imgOf(id);
+    if (ph && ph.credit) { const cr = el('small', 'credit'); cr.append(document.createTextNode('Фото: ')); if (ph.url) { const a = el('a', null, ph.credit); a.href = ph.url; a.target = '_blank'; a.rel = 'noopener'; cr.append(a); } else cr.append(document.createTextNode(ph.credit)); pi.append(cr); }
     $('#panel-desc').textContent = c.desc;
 
     const own = $('#panel-own'); own.innerHTML = '';
@@ -372,13 +438,16 @@
         ? `Її ігри запускають: ${rest.map(m => link(m) + note(m)).join(', ')}`
         : `Запускає ігри ${link(src)}${note(id) ? ' —' + note(id).replace(/[()]/g, '') : ''}`;
     });
+    const accs = ((ACC[id]) || []).map(v => `<b>${esc(v[0])}</b> <span class="vy">· ${esc(v[1])}</span>${v[2] ? ' — ' + esc(v[2]) : ''}`);
+    const works = (c.works || []).map(w => link(w));
+    const standalone = EDGES.filter(e => e.type === 'with' && e.b === id).map(e => link(e.a));
     const variants = (c.variants || []).map(v => `<b>${esc(v[0])}</b> <span class="vy">· ${esc(v[1])}</span>${v[2] ? ' — ' + esc(v[2]) : ''}`);
     const ebay = `https://www.ebay.com/sch/i.html?_nkw=${encodeURIComponent(c.ebay || c.name)}&LH_Sold=1&LH_Complete=1`;
     const price = c.price
       ? `<div class="price"><b>Ціна на старті:</b> ${esc(c.price)}<small>Орієнтовно. Сучасні ціни на вживані: <a href="${ebay}" target="_blank" rel="noopener">продані лоти на eBay ↗</a></small></div>`
       : `<div class="price"><small><a href="${ebay}" target="_blank" rel="noopener">Ціни на вживані: продані лоти на eBay ↗</a></small></div>`;
     $('#panel-body').innerHTML = price +
-      section('Варіації', variants) + section('Попередник', prev) + section('Наступник', next) +
+      section('Варіації', variants) + section('Аксесуари', accs) + section('Окремі аксесуари', standalone) + section('Працює з', works) + section('Попередник', prev) + section('Наступник', next) +
       section('Спільне походження', orig) + section('Конкуренти покоління', comp) + section('Зворотна сумісність', compat);
   }
 
@@ -510,9 +579,16 @@
     f.append(g.root);
 
     g = group('Зв’язки');
-    [['succ', 'Наступник', '#e2e8f0'], ['orig', 'Спільне походження', '#c084fc'], ['comp', 'Конкуренти', '#f87171'], ['frames', 'Рамки сумісності', '#818cf8']]
+    [['succ', 'Наступник', '#e2e8f0'], ['orig', 'Спільне походження', '#c084fc'], ['comp', 'Конкуренти', '#f87171'], ['with', 'Аксесуар → консоль', '#2dd4bf'], ['frames', 'Рамки сумісності', '#818cf8']]
       .forEach(([k, name, col]) => g.body.append(chip(name, col, state.rel[k], b => { state.rel[k] = !state.rel[k]; b.classList.toggle('on', state.rel[k]); applyState(); })));
     f.append(g.root);
+
+    g = group('Піддерева');
+    const eAll = el('button', 'btn small', 'Розкрити всі'); eAll.type = 'button';
+    eAll.onclick = () => { CONSOLES.forEach(c => { if (KIDS[c.id].length) state.exp.add(c.id); }); refresh(); };
+    const eNone = el('button', 'btn small', 'Згорнути всі'); eNone.type = 'button';
+    eNone.onclick = () => { state.exp.clear(); refresh(); };
+    g.body.append(eAll, eNone); f.append(g.root);
 
     g = group('Показ рамок');
     radio(g.body, [['all', 'Усі'], ['sel', 'Лише для вибраної консолі']], state.view.frames, k => { state.view.frames = k; saveView(); applyState(); });
@@ -565,14 +641,14 @@
       row.append(tx); lg.append(row);
     });
     sec('Лінії');
-    [['#e2e8f0', '', 'Прямий наступник'], ['#c084fc', '2 5', 'Спільне походження'], ['#f87171', '6 5', 'Конкуренти покоління']].forEach(([col, dash, name]) => {
+    [['#e2e8f0', '', 'Прямий наступник'], ['#c084fc', '2 5', 'Спільне походження'], ['#f87171', '6 5', 'Конкуренти покоління'], ['#2dd4bf', '1 4', 'Аксесуар працює з консоллю']].forEach(([col, dash, name]) => {
       const row = el('div', 'lg-row');
       const sv = svgEl('svg', { width: 34, height: 14, viewBox: '0 0 34 14' });
       sv.append(svgEl('line', { x1: 2, y1: 7, x2: 32, y2: 7, stroke: col, 'stroke-width': 2, 'stroke-dasharray': dash, 'stroke-linecap': 'round' }));
       row.append(sv, el('span', 'lg-txt', name)); lg.append(row);
     });
     sec('Рамки');
-    lg.append(el('p', 'lg-note', 'Рамка обводить консолі, які запускають ігри тієї консолі, що вказана в підписі. Вкладені рамки мають більший відступ. Наведіть курсор на іконку, щоб побачити носій.'));
+    lg.append(el('p', 'lg-note', 'Кольорова лінія зліва від колонки з’єднує консолі, що запускають ігри тієї, чий підпис над нею (іконка носія + назва). Крапка — учасник, велика крапка — джерело. Наведіть курсор на підпис чи крапку для деталей. Кнопка «▾ N» на картці розкриває варіації й аксесуари.'));
   }
   function toggleLegend(show) {
     const on = show === undefined ? lg.hidden : show;

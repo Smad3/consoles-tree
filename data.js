@@ -6,7 +6,7 @@
 const MAKERS = {
   nintendo:  { name: 'Nintendo',    color: '#ef4444' },
   sony:      { name: 'Sony',        color: '#6366f1', icon: 'sony' },
-  microsoft: { name: 'Microsoft',   color: '#22c55e' },
+  microsoft: { name: 'Microsoft',   color: '#22c55e', icon: 'mdi-microsoft' },
   sega:      { name: 'Sega',        color: '#06b6d4', icon: 'sega' },
   atari:     { name: 'Atari',       color: '#f59e0b', icon: 'atari' },
   valve:     { name: 'Valve',       color: '#38bdf8', icon: 'valve' },
@@ -43,7 +43,7 @@ const LANES = [
   { id: 'pc',    group: 'pc',        name: 'Усі' }
 ];
 
-const TYPES = { home: 'Домашня', handheld: 'Портативна', hybrid: 'Гібрид' };
+const TYPES = { home: 'Домашня', handheld: 'Портативна', hybrid: 'Гібрид', accessory: 'Аксесуар' };
 
 /* Назви носіїв для легенди (ключі = FRAMES[].media) */
 const MEDIA_NAMES = {
@@ -54,7 +54,8 @@ const MEDIA_NAMES = {
 /* Власні фото консолей: покладіть файл у папку img/ і додайте рядок, наприклад
    ps2: 'img/ps2.webp'. Без фото показується умовний силует за типом консолі. */
 const IMAGES = {
-  // ps2: 'img/ps2.webp'
+  // ps2: 'img/ps2.webp',
+  // або з підписом: ps2: { src: 'img/ps2.webp', credit: 'Автор / ліцензія', url: 'https://…' }
 };
 
 /* Поля консолі:
@@ -83,7 +84,7 @@ const CONSOLES = [
   { id: 'colecovision', name: 'ColecoVision', company: 'Coleco', lane: 'other', year: 1982, month: 8, type: 'home', gen: 2,
     price: '$175 (США)',
     desc: 'Портувала аркадні хіти ближче до оригіналу. Через модуль розширення запускала картриджі Atari 2600.',
-    variants: [['Expansion Module #1', '1982', 'запускає картриджі Atari 2600'], ['ADAM', '1983', 'комп’ютерна версія з клавіатурою та принтером']] },
+    variants: [['ADAM', '1983', 'комп’ютерна версія з клавіатурою та принтером']] },
   { id: 'a5200', name: 'Atari 5200', company: 'Atari', lane: 'atari', year: 1982, month: 11, type: 'home', gen: 2,
     price: '≈ $270 (США)',
     desc: 'Наступник 2600 на архітектурі комп’ютерів Atari. З адаптером запускала ігри 2600.',
@@ -91,7 +92,7 @@ const CONSOLES = [
   { id: 'famicom', name: 'Famicom / NES', short: 'Famicom / NES', company: 'Nintendo', lane: 'nin', year: 1983, month: 7, type: 'home', gen: 3,
     aka: ['NES', 'Nintendo Entertainment System', 'Денді', 'Нінтендо'], price: 'Famicom ¥14 800 · NES ≈ $180 (США)', ebay: 'NES console',
     desc: 'Відновила ринок після краху 1983 року й запровадила ліцензування сторонніх розробників.',
-    variants: [['Famicom (HVC-001)', '1983', 'Японія, червоно-біла, дротові контролери'], ['Famicom Disk System', '1986', 'дисковод до Famicom'], ['NES (front-loader)', '1985', 'Північна Америка'], ['NES-101 (top-loader)', '1993', 'компактна «New-Style»'], ['Classic Edition', '2016', 'міні-консоль із 30 іграми']] },
+    variants: [['Famicom (HVC-001)', '1983', 'Японія, червоно-біла, дротові контролери'], ['NES (front-loader)', '1985', 'Північна Америка'], ['NES-101 (top-loader)', '1993', 'компактна «New-Style»'], ['Classic Edition', '2016', 'міні-консоль із 30 іграми']] },
   { id: 'sg1000', name: 'Sega SG-1000', short: 'SG-1000', company: 'Sega', lane: 'sega', year: 1983, month: 7, type: 'home', gen: 3,
     price: '¥15 000 (Японія)',
     desc: 'Перша консоль Sega. Вийшла в Японії в той самий день, що й Famicom.',
@@ -111,11 +112,11 @@ const CONSOLES = [
   { id: 'genesis', name: 'Mega Drive / Genesis', short: 'Mega Drive / Genesis', company: 'Sega', lane: 'sega', year: 1988, month: 10, type: 'home', gen: 4,
     aka: ['Genesis', 'Мегадрайв', 'Сега'], price: '$189 (США)',
     desc: 'Перша масова 16-бітна консоль. Агресивний маркетинг проти SNES у США.',
-    variants: [['Mega Drive', '1988', 'Японія'], ['Genesis', '1989', 'США'], ['Sega CD / Mega-CD', '1991', 'CD-приставка'], ['Genesis Model 2', '1993', 'компактна'], ['32X', '1994', 'розширення до 32 біт'], ['Genesis Nomad', '1995', 'портативна версія (США)'], ['Mega Drive Mini', '2019', 'міні-консоль']] },
-  { id: 'gb', name: 'Game Boy', company: 'Nintendo', lane: 'ninh', year: 1989, month: 4, type: 'handheld', gen: 4,
+    variants: [['Mega Drive', '1988', 'Японія'], ['Genesis', '1989', 'США'], ['Genesis Model 2', '1993', 'компактна'], ['Genesis Nomad', '1995', 'портативна версія (США)'], ['Mega Drive Mini', '2019', 'міні-консоль']] },
+  { id: 'gb', icon: 'mdi-nintendo-game-boy', name: 'Game Boy', company: 'Nintendo', lane: 'ninh', year: 1989, month: 4, type: 'handheld', gen: 4,
     aka: ['Gameboy', 'Геймбой'], price: '$89,99 (США)',
     desc: 'Монохромний екран, але тривала робота від батарей. У США продавалася разом із Tetris.',
-    variants: [['Game Boy (DMG-01)', '1989', 'оригінал'], ['Super Game Boy', '1994', 'адаптер для SNES'], ['Game Boy Pocket', '1996', 'менша й легша'], ['Game Boy Light', '1998', 'лише Японія, з підсвіткою']] },
+    variants: [['Game Boy (DMG-01)', '1989', 'оригінал'], ['Game Boy Pocket', '1996', 'менша й легша'], ['Game Boy Light', '1998', 'лише Японія, з підсвіткою']] },
   { id: 'lynx', name: 'Atari Lynx', company: 'Atari', lane: 'atari', year: 1989, month: 9, type: 'handheld', gen: 4,
     price: '$189,95 (США)',
     desc: 'Перша портативна консоль із кольоровим екраном і підсвічуванням.',
@@ -138,8 +139,7 @@ const CONSOLES = [
     variants: [['Panasonic FZ-1', '1993', 'перша модель'], ['Panasonic FZ-10', '1994', 'компактна версія']] },
   { id: 'jaguar', name: 'Atari Jaguar', company: 'Atari', lane: 'atari', year: 1993, month: 11, type: 'home', gen: 5,
     price: '$249,99 (США)',
-    desc: 'Остання консоль Atari. Рекламувалася як 64-бітна.',
-    variants: [['Jaguar CD', '1995', 'CD-приставка']] },
+    desc: 'Остання консоль Atari. Рекламувалася як 64-бітна.' },
   { id: 'saturn', name: 'Sega Saturn', company: 'Sega', lane: 'sega', year: 1994, month: 11, type: 'home', gen: 5,
     aka: ['Сатурн', 'Сега'], price: '$399 (США) · ¥44 800 (Японія)',
     desc: 'Багатопроцесорна архітектура ускладнювала розробку. Сильна в Японії.',
@@ -154,15 +154,15 @@ const CONSOLES = [
   { id: 'n64', name: 'Nintendo 64', short: 'Nintendo 64', company: 'Nintendo', lane: 'nin', year: 1996, month: 6, type: 'home', gen: 5,
     aka: ['N64', 'Нінтендо'], price: '$199,99 (США)',
     desc: 'Картриджі в епоху CD, чотири порти для геймпадів та аналоговий стік.',
-    variants: [['Nintendo 64', '1996', 'оригінал'], ['Funtastic Series', '1999', 'кольорові напівпрозорі корпуси'], ['64DD', '1999', 'дисковод (лише Японія)']] },
-  { id: 'gbc', name: 'Game Boy Color', company: 'Nintendo', lane: 'ninh', year: 1998, month: 10, type: 'handheld', gen: 5,
+    variants: [['Nintendo 64', '1996', 'оригінал'], ['Funtastic Series', '1999', 'кольорові напівпрозорі корпуси']] },
+  { id: 'gbc', icon: 'mdi-nintendo-game-boy', name: 'Game Boy Color', company: 'Nintendo', lane: 'ninh', year: 1998, month: 10, type: 'handheld', gen: 5,
     aka: ['GBC'], price: '$69,95 (США)',
     desc: 'Кольорова версія Game Boy зі зворотною сумісністю.',
     variants: [['Звичайні кольори', '1998', 'Berry, Grape, Kiwi, Dandelion, Teal'], ['Спеціальні видання', '1999', 'Pokémon, Pikachu, Toy Story тощо']] },
   { id: 'dc', name: 'Dreamcast', company: 'Sega', lane: 'sega', year: 1998, month: 11, type: 'home', gen: 6,
     aka: ['Дрімкаст', 'Сега'], price: '$199 (США)',
     desc: 'Остання консоль Sega. Перша з вбудованим модемом для онлайн-ігор.',
-    variants: [['Dreamcast', '1998', 'Японія'], ['Dreamcast', '1999', 'США та Європа'], ['VMU', '1998', 'карта пам’яті з екраном']] },
+    variants: [['Dreamcast', '1998', 'Японія'], ['Dreamcast', '1999', 'США та Європа']] },
   { id: 'ps2', icon: 'playstation2', name: 'PlayStation 2', short: 'PlayStation 2', company: 'Sony', lane: 'sony', year: 2000, month: 3, type: 'home', gen: 6,
     aka: ['PS2', 'Плейстейшн 2'], price: '$299 (США) · ¥39 800 (Японія)',
     desc: 'Найпродаваніша консоль в історії (понад 150 млн). Відтворювала DVD.',
@@ -174,8 +174,8 @@ const CONSOLES = [
   { id: 'gc', name: 'GameCube', company: 'Nintendo', lane: 'nin', year: 2001, month: 9, type: 'home', gen: 6,
     aka: ['GC', 'Геймкьюб'], price: '$199 (США)',
     desc: 'Компактна консоль на міні-дисках з акцентом на ігри Nintendo.',
-    variants: [['GameCube', '2001', 'оригінал'], ['Panasonic Q', '2001', 'гібрид із DVD-програвачем (Японія)'], ['Game Boy Player', '2003', 'запускає ігри GB/GBC/GBA на телевізорі']] },
-  { id: 'xbox', name: 'Xbox', company: 'Microsoft', lane: 'ms', year: 2001, month: 11, type: 'home', gen: 6,
+    variants: [['GameCube', '2001', 'оригінал'], ['Panasonic Q', '2001', 'гібрид із DVD-програвачем (Японія)']] },
+  { id: 'xbox', icon: 'mdi-microsoft-xbox', name: 'Xbox', company: 'Microsoft', lane: 'ms', year: 2001, month: 11, type: 'home', gen: 6,
     aka: ['Original Xbox', 'Ікс-бокс', 'Майкрософт'], price: '$299 (США)',
     desc: 'Перша консоль Microsoft: жорсткий диск і Xbox Live (з 2002 року).',
     variants: [['Xbox', '2001', 'оригінал із 8 ГБ жорстким диском'], ['Лімітовані видання', '2004', 'Halo 2 та інші']] },
@@ -187,7 +187,7 @@ const CONSOLES = [
     aka: ['PSP'], price: '$249,99 (США)',
     desc: 'Мультимедійна портативна консоль на дисках UMD.',
     variants: [['PSP-1000', '2004', 'оригінал'], ['PSP-2000 Slim & Lite', '2007', 'тонша'], ['PSP-3000', '2008', 'кращий екран'], ['PSP Go', '2009', 'без UMD, висувна'], ['PSP-E1000', '2011', 'бюджетна, без Wi-Fi']] },
-  { id: 'x360', name: 'Xbox 360', company: 'Microsoft', lane: 'ms', year: 2005, month: 11, type: 'home', gen: 7,
+  { id: 'x360', icon: 'mdi-microsoft-xbox', name: 'Xbox 360', company: 'Microsoft', lane: 'ms', year: 2005, month: 11, type: 'home', gen: 7,
     aka: ['X360', 'Ікс-бокс'], price: '$299 (Core) / $399 (Premium)',
     desc: 'Початок епохи HD-консолей і Xbox Live Arcade.',
     variants: [['Core / Premium', '2005', 'оригінальні версії'], ['Elite', '2007', 'HDMI та 120 ГБ'], ['Xbox 360 S', '2010', 'компактна, вбудований Wi-Fi'], ['Xbox 360 E', '2013', 'остаточний редизайн']] },
@@ -195,7 +195,7 @@ const CONSOLES = [
     aka: ['PS3', 'Плейстейшн 3'], price: '$499 / $599 (США)',
     desc: 'Blu-ray і процесор Cell. Дорога на старті й складна для розробки.',
     variants: [['«Fat» 20/60 ГБ', '2006', 'ранні моделі запускають ігри PS2'], ['Slim', '2009', 'без сумісності з PS2'], ['Super Slim', '2012', 'найкомпактніша']] },
-  { id: 'wii', name: 'Wii', company: 'Nintendo', lane: 'nin', year: 2006, month: 11, type: 'home', gen: 7,
+  { id: 'wii', icon: 'mdi-nintendo-wii', name: 'Wii', company: 'Nintendo', lane: 'nin', year: 2006, month: 11, type: 'home', gen: 7,
     aka: ['Вії', 'Нінтендо'], price: '$249,99 (США)',
     desc: 'Рухове керування Wii Remote відкрило ринок казуальним гравцям.',
     variants: [['Wii', '2006', 'оригінал, порти GameCube'], ['Wii Family Edition', '2011', 'без портів GameCube'], ['Wii Mini', '2013', 'компактна, без Wi-Fi']] },
@@ -207,7 +207,7 @@ const CONSOLES = [
     aka: ['PS Vita', 'Віта'], price: '$249,99 (Wi-Fi) / $299,99 (3G)',
     desc: 'Потужна портативна консоль із OLED-екраном (перша модель) і сенсорною панеллю ззаду.',
     variants: [['PCH-1000', '2011', 'OLED-екран'], ['PCH-2000', '2013', 'тонша, LCD-екран'], ['PlayStation TV', '2013', 'мікроконсоль для телевізора']] },
-  { id: 'wiiu', name: 'Wii U', company: 'Nintendo', lane: 'nin', year: 2012, month: 11, type: 'home', gen: 8,
+  { id: 'wiiu', icon: 'mdi-nintendo-wiiu', name: 'Wii U', company: 'Nintendo', lane: 'nin', year: 2012, month: 11, type: 'home', gen: 8,
     aka: ['Вії Ю'], price: '$299 / $349 (США)',
     desc: 'Планшетний контролер GamePad. Запускала ігри Wii.',
     variants: [['Basic', '2012', '8 ГБ, біла'], ['Deluxe / Premium', '2012', '32 ГБ, чорна']] },
@@ -215,19 +215,19 @@ const CONSOLES = [
     aka: ['PS4', 'Плейстейшн 4'], price: '$399 (США)',
     desc: 'Консоль на архітектурі x86, лідер свого покоління.',
     variants: [['Original', '2013', 'оригінал'], ['Slim', '2016', 'тонша'], ['Pro', '2016', 'підтримка 4K']] },
-  { id: 'xone', name: 'Xbox One', company: 'Microsoft', lane: 'ms', year: 2013, month: 11, type: 'home', gen: 8,
+  { id: 'xone', icon: 'mdi-microsoft-xbox', name: 'Xbox One', company: 'Microsoft', lane: 'ms', year: 2013, month: 11, type: 'home', gen: 8,
     aka: ['XB1', 'Ікс-бокс'], price: '$499 (США, з Kinect)',
     desc: 'Вийшла разом із Kinect. Пізніше акцент змістився на Game Pass і зворотну сумісність.',
     variants: [['Xbox One', '2013', 'оригінал із Kinect'], ['Xbox One S', '2016', 'компактна, 4K-відео'], ['Xbox One X', '2017', 'найпотужніша, нативний 4K']] },
   { id: 'steammachine', icon: 'steam', name: 'Steam Machines', short: 'Steam Machines', company: 'Valve', lane: 'valve', year: 2015, month: 11, type: 'home', gen: 8,
     price: '≈ $449 і вище залежно від виробника',
     desc: 'Лінійка ПК-консолей від різних виробників на SteamOS. Комерційно не вдалася, але підготувала ґрунт для Steam Deck.',
-    variants: [['Alienware Steam Machine', '2015', 'від $449'], ['Steam Controller', '2015', 'контролер із сенсорними трекпадами'], ['Steam Link', '2015', 'стримінг ігор на телевізор']] },
-  { id: 'switch', name: 'Nintendo Switch', short: 'Nintendo Switch', company: 'Nintendo', lane: 'nin', year: 2017, month: 3, type: 'hybrid', hybrid: true, gen: 8,
+    variants: [['Alienware Steam Machine', '2015', 'від $449']] },
+  { id: 'switch', icon: 'mdi-nintendo-switch', name: 'Nintendo Switch', short: 'Nintendo Switch', company: 'Nintendo', lane: 'nin', year: 2017, month: 3, type: 'hybrid', hybrid: true, gen: 8,
     aka: ['Свіч', 'Нінтендо'], price: '$299,99 (США)',
     desc: 'Гібрид: домашня і портативна консоль в одному корпусі.',
     variants: [['Nintendo Switch', '2017', 'оригінал'], ['Switch (нова батарея)', '2019', 'довший час роботи'], ['Switch Lite', '2019', 'лише портативна'], ['Switch OLED', '2021', 'OLED-екран']] },
-  { id: 'xsx', name: 'Xbox Series X|S', short: 'Xbox Series X|S', company: 'Microsoft', lane: 'ms', year: 2020, month: 11, type: 'home', gen: 9,
+  { id: 'xsx', icon: 'mdi-microsoft-xbox', name: 'Xbox Series X|S', short: 'Xbox Series X|S', company: 'Microsoft', lane: 'ms', year: 2020, month: 11, type: 'home', gen: 9,
     aka: ['Series X', 'Series S', 'Ікс-бокс'], price: '$499 (X) / $299 (S)',
     desc: 'Потужна «X» і дешевша «S». Широка зворотна сумісність із попередніми Xbox.',
     variants: [['Series X', '2020', 'з дисководом'], ['Series S', '2020', 'цифрова, без диска']] },
@@ -251,11 +251,64 @@ const CONSOLES = [
     price: '≈ $700–800 (США)',
     desc: 'Портативний ПК на Windows із процесором Intel Core Ultra.',
     variants: [['Claw A1M', '2024', 'Intel Core Ultra'], ['Claw 8 AI+', '2025', 'більший екран, Intel Lunar Lake']] },
-  { id: 'switch2', name: 'Nintendo Switch 2', short: 'Nintendo Switch 2', company: 'Nintendo', lane: 'nin', year: 2025, month: 6, type: 'hybrid', hybrid: true, gen: 9,
+  { id: 'switch2', icon: 'mdi-nintendo-switch', name: 'Nintendo Switch 2', short: 'Nintendo Switch 2', company: 'Nintendo', lane: 'nin', year: 2025, month: 6, type: 'hybrid', hybrid: true, gen: 9,
     aka: ['Свіч 2', 'Нінтендо'], price: '$449,99 (США)',
     desc: 'Наступник Switch із більшим екраном. Підтримує ігри першої Switch.',
-    variants: [['Standard', '2025', 'сама консоль'], ['Mario Kart World Bundle', '2025', 'з грою, $499,99']] }
+    variants: [['Standard', '2025', 'сама консоль'], ['Mario Kart World Bundle', '2025', 'з грою, $499,99']] },
+
+  /* Окремі аксесуари: type 'accessory'; поле works — з якими консолями працюють (від нього малюється лінія «Працює з») */
+  { id: 'psmove', icon: 'playstation', name: 'PlayStation Move', short: 'PS Move', company: 'Sony', lane: 'sony', year: 2010, month: 9, type: 'accessory', gen: 7,
+    works: ['ps3', 'ps4'], price: '≈ $100 (США, набір)',
+    desc: 'Рухові контролери з камерою PlayStation Eye. Працюють із PS3 і PS4.' },
+  { id: 'kinect', name: 'Kinect', company: 'Microsoft', lane: 'ms', year: 2010, month: 11, type: 'accessory', gen: 7,
+    works: ['x360', 'xone'], price: '$149,99 (США)',
+    desc: 'Сенсор руху й голосу. Окрема модель для Xbox 360 (2010) та нова версія для Xbox One (2013).' },
+  { id: 'psvr', icon: 'playstation', name: 'PlayStation VR', short: 'PS VR', company: 'Sony', lane: 'sony', year: 2016, month: 10, type: 'accessory', gen: 8,
+    works: ['ps4', 'ps5'], price: '$399,99 (США)',
+    desc: 'Шолом віртуальної реальності для PS4. На PS5 працює через адаптер; наступник PS VR2 (2023) — аксесуар PS5.' },
+  { id: 'steamlink', icon: 'steam', name: 'Steam Link', company: 'Valve', lane: 'valve', year: 2015, month: 11, type: 'accessory', gen: 8,
+    works: ['steammachine'], price: '$49,99 (США)',
+    desc: 'Маленька коробка, що стримить ігри з ПК на телевізор. Незалежна від Steam Machines, але вийшла разом із ними.' },
+  { id: 'steamcontroller', icon: 'steam', name: 'Steam Controller', short: 'Steam Controller', company: 'Valve', lane: 'valve', year: 2015, month: 11, type: 'accessory', gen: 8,
+    works: ['steammachine', 'steamdeck'], price: '$49,99 (США)',
+    desc: 'Контролер із двома сенсорними трекпадами. Працює з будь-яким ПК, Steam Machines і Steam Deck.' }
 ];
+
+/* Аксесуари, що «належать» консолі (показуються в піддереві): [назва, рік, примітка] */
+const ACC = {
+  a2600: [['Joystick CX40', '1977', 'стандартний джойстик'], ['Paddle-контролери', '1977', 'для ігор типу Pong']],
+  intv: [['Intellivoice', '1982', 'модуль синтезу мовлення'], ['ECS', '1983', 'комп’ютерний модуль із клавіатурою']],
+  colecovision: [['Expansion Module #1', '1982', 'запускає картриджі Atari 2600']],
+  famicom: [['Famicom Disk System', '1986', 'дисковод до Famicom'], ['Zapper', '1985', 'світловий пістолет'], ['R.O.B.', '1985', 'робот-помічник (NES)'], ['Power Glove', '1989', 'рукавичка-контролер (Mattel)']],
+  sms: [['Light Phaser', '1986', 'світловий пістолет'], ['3-D Glasses', '1987', 'стереоокуляри']],
+  tg16: [['CD-ROM² / TurboGrafx-CD', '1988', 'CD-приставка (Японія 1988, США 1989)']],
+  genesis: [['Power Base Converter', '1989', 'запуск картриджів Master System'], ['Sega CD / Mega-CD', '1991', 'CD-приставка'], ['Menacer', '1992', 'світловий пістолет'], ['32X', '1994', 'розширення до 32 біт']],
+  gb: [['Super Game Boy', '1994', 'адаптер для SNES'], ['Game Boy Camera', '1998', 'камера-картридж'], ['Game Boy Printer', '1998', 'термопринтер']],
+  snes: [['Super Scope', '1992', 'бездротовий світловий бластер'], ['SNES Mouse', '1992', 'миша'], ['Super Game Boy', '1994', 'запускає ігри Game Boy'], ['Satellaview', '1995', 'супутниковий модуль (Японія)']],
+  jaguar: [['Jaguar CD', '1995', 'CD-приставка']],
+  saturn: [['3D Control Pad', '1996', 'аналоговий контролер'], ['NetLink', '1996', 'модем']],
+  ps1: [['Memory Card', '1994', 'карта пам’яті'], ['DualShock', '1997', 'контролер із вібрацією та аналоговими стіками'], ['PocketStation', '1999', 'міні-консоль-карта пам’яті (Японія)']],
+  n64: [['Controller Pak', '1996', 'карта пам’яті'], ['Rumble Pak', '1997', 'вібрація'], ['Expansion Pak', '1998', 'додаткова пам’ять'], ['64DD', '1999', 'дисковод (лише Японія)']],
+  dc: [['VMU', '1998', 'карта пам’яті з екраном'], ['Jump Pack', '1999', 'вібрація']],
+  ps2: [['DualShock 2', '2000', 'контролер'], ['Network Adaptor', '2001', 'вихід в інтернет'], ['EyeToy', '2003', 'камера']],
+  gba: [['e-Reader', '2002', 'зчитувач карток'], ['Wireless Adapter', '2004', 'бездротовий зв’язок']],
+  gc: [['WaveBird', '2002', 'бездротовий контролер'], ['Game Boy Player', '2003', 'запускає ігри GB/GBC/GBA на телевізорі']],
+  xbox: [['Controller S', '2002', 'менший контролер'], ['DVD Movie Playback Kit', '2001', 'пульт і приймач для DVD']],
+  ds: [['Wi-Fi USB Connector', '2005', 'підключення до інтернету через ПК']],
+  x360: [['Wireless Controller', '2005', 'бездротовий контролер'], ['HD DVD Drive', '2006', 'зовнішній дисковод']],
+  ps3: [['Sixaxis', '2006', 'бездротовий контролер'], ['DualShock 3', '2007', 'з вібрацією'], ['PlayStation Eye', '2007', 'камера']],
+  wii: [['Wii Remote', '2006', 'рухомий контролер'], ['Nunchuk', '2006', 'додатковий контролер із стіком'], ['Balance Board', '2007', 'платформа-вага'], ['MotionPlus', '2009', 'точніше визначення руху']],
+  '3ds': [['Circle Pad Pro', '2012', 'другий аналоговий стік'], ['NFC Reader/Writer', '2015', 'для amiibo']],
+  vita: [['Memory Card', '2011', 'власна карта пам’яті']],
+  wiiu: [['Wii U GamePad', '2012', 'планшетний контролер'], ['Wii U Pro Controller', '2012', 'класичний контролер']],
+  ps4: [['DualShock 4', '2013', 'контролер із тачпадом'], ['PlayStation Camera', '2013', 'камера']],
+  xone: [['Elite Controller', '2015', 'преміальний контролер'], ['Adaptive Controller', '2018', 'для гравців з обмеженою рухливістю']],
+  switch: [['Joy-Con', '2017', 'знімні контролери'], ['Pro Controller', '2017', 'класичний контролер'], ['Nintendo Labo', '2018', 'картонні конструктори'], ['Ring-Con', '2019', 'для Ring Fit Adventure']],
+  xsx: [['Elite Series 2', '2019', 'преміальний контролер'], ['Adaptive Controller', '2018', 'для гравців з обмеженою рухливістю']],
+  ps5: [['DualSense', '2020', 'контролер з адаптивними тригерами'], ['Pulse 3D', '2020', 'бездротова гарнітура'], ['PlayStation VR2', '2023', 'шолом віртуальної реальності'], ['PlayStation Portal', '2023', 'віддалений програвач'], ['DualSense Edge', '2023', 'преміальний контролер']],
+  steamdeck: [['Docking Station', '2022', 'док для телевізора']],
+  switch2: [['Joy-Con 2', '2025', 'магнітні контролери'], ['Pro Controller', '2025', 'класичний контролер'], ['Camera', '2025', 'камера для чату']]
+};
 
 // Прямий наступник: [старіша, новіша]
 const SUCC = [
