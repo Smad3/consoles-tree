@@ -53,9 +53,25 @@ const MEDIA_NAMES = {
 
 /* Власні фото консолей: покладіть файл у папку img/ і додайте рядок, наприклад
    ps2: 'img/ps2.webp'. Без фото показується умовний силует за типом консолі. */
+/* Допоміжна функція: фото з Wikimedia Commons за назвою файлу (посилання Special:FilePath).
+   Автор і ліцензія вказані на сторінці файлу, на яку веде підпис у панелі. */
+const wm = file => ({
+  src: 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(file) + '?width=240',
+  credit: 'Wikimedia Commons',
+  url: 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(file)
+});
 const IMAGES = {
-  // ps2: 'img/ps2.webp',
-  // або з підписом: ps2: { src: 'img/ps2.webp', credit: 'Автор / ліцензія', url: 'https://…' }
+  famicom: wm('Nintendo-Entertainment-System-NES-Console-FL.jpg'),
+  snes: wm('SNES-Mod1-Console-Set.jpg'),
+  n64: wm('Nintendo-64-Console-FL.jpg'),
+  gc: wm('Nintendo-GameCube-Console-FL.jpg'),
+  wii: wm('Wii-console.jpg'),
+  gb: wm('DMG-01.jpg'),
+  ps2: wm('PS2-Fat-Console-Set.jpg'),
+  genesis: wm('Sega-Genesis-Mod1-Bare.jpg'),
+  dc: wm('Sega-Dreamcast-Console-FL.jpg'),
+  x360: wm('Microsoft-Xbox-360-Pro-Console-FL.jpg')
+  // власне фото: ps1: 'img/ps1.webp' або { src: 'img/ps1.webp', credit: 'Автор / ліцензія', url: 'https://…' }
 };
 
 /* Поля консолі:
