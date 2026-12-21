@@ -197,3 +197,7 @@ body {
 .plogo:empty { display: none; }
 .plogo { margin: 0 0 8px; padding: 6px 10px; border-radius: 8px; background: #e5e7eb; width: fit-content; max-width: calc(100% - 30px); }
 .plogo img { display: block; height: 30px; max-width: 100%; width: auto; }
+
+.ticon { vertical-align: -2px; flex: none; }
+.n-year { display: inline-flex; align-items: center; gap: 2px; }
+.chip .ticon { margin-right: 4px; vertical-align: -3px; }

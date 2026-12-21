@@ -63,17 +63,24 @@ const wm = file => ({
   credit: 'Wikimedia Commons',
   url: 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(file)
 });
+/* Фото напряму з upload.wikimedia.org (мініатюра 250 px; сервер дозволяє CORS, тому браузер може прибрати фон).
+   Другий аргумент — перші два символи md5 від назви файлу із підкресленнями (папка на сервері). */
+const wp = (file, h) => {
+  const f = encodeURIComponent(file.replace(/ /g, '_'));
+  return { src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/' + h[0] + '/' + h + '/' + f + '/250px-' + f,
+    credit: 'Wikimedia Commons', url: 'https://commons.wikimedia.org/wiki/File:' + f };
+};
 const IMAGES = {
-  famicom: wm('Nintendo-Entertainment-System-NES-Console-FL.jpg'),
-  snes: wm('SNES-Mod1-Console-Set.jpg'),
-  n64: wm('Nintendo-64-Console-FL.jpg'),
-  gc: wm('Nintendo-GameCube-Console-FL.jpg'),
-  wii: wm('Wii-console.jpg'),
-  gb: wm('DMG-01.jpg'),
-  ps2: wm('PS2-Fat-Console-Set.jpg'),
-  genesis: wm('Sega-Genesis-Mod1-Bare.jpg'),
-  dc: wm('Sega-Dreamcast-Console-FL.jpg'),
-  x360: wm('Microsoft-Xbox-360-Pro-Console-FL.jpg')
+  famicom: wp('Nintendo-Entertainment-System-NES-Console-FL.jpg', '82'),
+  snes: wp('SNES-Mod1-Console-Set.jpg', '31'),
+  n64: wp('Nintendo-64-Console-FL.jpg', '88'),
+  gc: wp('Nintendo-GameCube-Console-FL.jpg', '8a'),
+  wii: wp('Wii-console.jpg', '14'),
+  gb: wp('DMG-01.jpg', 'dc'),
+  ps2: wp('PS2-Fat-Console-Set.jpg', '02'),
+  genesis: wp('Sega-Genesis-Mod1-Bare.jpg', 'c2'),
+  dc: wp('Sega-Dreamcast-Console-FL.jpg', '1a'),
+  x360: wp('Microsoft-Xbox-360-Pro-Console-FL.jpg', '18')
   // власне фото: ps1: 'img/ps1.webp' або { src: 'img/ps1.webp', credit: 'Автор / ліцензія', url: 'https://…' }
 };
 
@@ -410,7 +417,30 @@ const LOGOS = {
   gc: wm('Nintendo GameCube Official Logo.svg'), wii: wm('Wii.svg'), wiiu: wm('Nintendo Wii U.svg'),
   switch: wm('Nintendo Switch logo.svg'), gb: wm('Gameboy logo.svg'), ds: wm('Nintendo DS Logo.svg'),
   x360: wm('Xbox 360 logo.svg'), xone: wm('Xbox one logo.svg'), dc: wm('Dreamcast logo.svg'),
-  steamdeck: wm('Steam Deck logo.svg'), genesis: wm('MegaDriveJPLogo.svg')
+  steamdeck: wm('Steam Deck logo.svg'), genesis: wm('MegaDriveJPLogo.svg'),
+  gba: wm('Game Boy Advance logo.svg'),
+  gbc: wm('Game Boy Color logo.svg'),
+  '3ds': wm('Nintendo 3DS logo.svg'),
+  switch2: wm('Nintendo Switch 2 logo.svg'),
+  saturn: wm('Sega Saturn USA logo.svg'),
+  sms: wm('Master System Logo.svg'),
+  gg: wm('Game gear us-jp logo.svg'),
+  sg1000: wm('SG-1000 Logo.svg'),
+  xbox: wm('Xbox logo (1999).svg'),
+  xsx: wm('Xbox Series X logo.svg'),
+  kinect: wm('Kinect logo.svg'),
+  a2600: wm('Logo Atari 2600.svg'),
+  a5200: wm('Atari 5200 logo.svg'),
+  a7800: wm('Atari 7800 logo.svg'),
+  lynx: wm('Atari Lynx logo.svg'),
+  jaguar: wm('Atari Jaguar logo.svg'),
+  neogeo: wm('Neo Geo logo.svg'),
+  vb: wm('Virtualboy logo.svg'),
+  '3do': wm('3DO Logo.svg'),
+  odyssey: wm('Magnavox Odyssey Logo.svg'),
+  colecovision: wm('COLECO VISION LOGO.svg'),
+  gw: wm('Game and watch logo.svg'),
+  rog: wm('ASUS ROG logo.svg')
 };
 
 /* Ринкові ціни (пілот). Джерело: PriceCharting (продані лоти eBay), USD, консоль без коробки (loose).
@@ -426,5 +456,37 @@ const MARKET = {
   gc: { loose: 107.50, range: [80, 250], date: '2026-11-17', src: 'https://www.pricecharting.com/game/gamecube/indigo-gamecube-system', what: 'GameCube (Indigo)' },
   gb: { loose: 79.81, range: [70, 170], date: '2026-12-11', src: 'https://www.pricecharting.com/game/gameboy/original-gameboy-system', what: 'Game Boy (оригінал)' },
   wii: { loose: 54.81, range: [55, 160], date: '2026-12-14', src: 'https://www.pricecharting.com/game/wii/white-nintendo-wii-system', what: 'Wii (біла)' },
-  x360: { loose: 72.44, range: [23, 115], date: '2026-11-11', src: 'https://www.pricecharting.com/game/xbox-360/xbox-360-console-60gb', what: 'Xbox 360 (60 ГБ)' }
+  x360: { loose: 72.44, range: [23, 115], date: '2026-11-11', src: 'https://www.pricecharting.com/game/xbox-360/xbox-360-console-60gb', what: 'Xbox 360 (60 ГБ)' },
+  a2600: { loose: 59.47, range: [45, 99], date: '2026-02-03', src: 'https://www.pricecharting.com/game/atari-2600/atari-2600-system', what: 'Atari 2600' },
+  genesis: { loose: 71.0, range: [37, 150], date: '2026-12-10', src: 'https://www.pricecharting.com/game/sega-genesis/sega-genesis-model-1-console', what: 'Genesis Model 1' },
+  saturn: { loose: 177.0, range: [75, 274], date: '2026-12-11', src: 'https://www.pricecharting.com/game/sega-saturn/sega-saturn-console', what: 'Saturn' },
+  gba: { loose: 81.73, range: [50, 145], date: '2026-11-29', src: 'https://www.pricecharting.com/game/gameboy-advance/indigo-gameboy-advance-system', what: 'GBA (Indigo)' },
+  xbox: { loose: 90.0, range: [50, 234], date: '2026-10-09', src: 'https://www.pricecharting.com/game/xbox/xbox-system', what: 'Xbox' },
+  ps4: { loose: 104.88, range: [64, 139], date: '2026-11-12', src: 'https://www.pricecharting.com/game/playstation-4/playstation-4-500gb-black-console', what: 'PS4 500 ГБ' },
+  a5200: { loose: 69.04, range: [23.5, 170], date: '2026-07-07', src: 'https://www.pricecharting.com/game/atari-5200/atari-5200-system', what: 'Atari 5200' },
+  a7800: { loose: 89.56, range: [29.99, 150], date: '2026-10-16', src: 'https://www.pricecharting.com/game/atari-7800/atari-7800-console', what: 'Atari 7800' },
+  lynx: { loose: 180.01, range: [149.95, 500], date: '2026-04-23', src: 'https://www.pricecharting.com/game/atari-lynx/atari-lynx-console', what: 'Atari Lynx' },
+  colecovision: { loose: 119.99, range: [49.99, 406], date: '2026-07-28', src: 'https://www.pricecharting.com/game/colecovision/colecovision-system', what: 'ColecoVision' },
+  intv: { loose: 75.0, range: [27.67, 110.16], date: '2026-11-01', src: 'https://www.pricecharting.com/game/intellivision/intellivision-system', what: 'Intellivision' },
+  gg: { loose: 62.03, range: [33.99, 149.94], date: '2026-12-05', src: 'https://www.pricecharting.com/game/sega-game-gear/sega-game-gear-handheld', what: 'Game Gear' },
+  sms: { loose: 150.0, range: [69.99, 250], date: '2026-12-05', src: 'https://www.pricecharting.com/game/sega-master-system/sega-master-system-console', what: 'Master System' },
+  tg16: { loose: 183.42, range: [120, 349.99], date: '2026-09-04', src: 'https://www.pricecharting.com/game/turbografx-16/turbografx-16-system', what: 'TurboGrafx-16' },
+  '3do': { loose: 202.04, range: [100, 379.99], date: '2026-10-01', src: 'https://www.pricecharting.com/game/3do/panasonic-3do-fz-1', what: '3DO (Panasonic FZ-1)' },
+  vb: { loose: 407.38, range: [162.5, 694.99], date: '2026-12-01', src: 'https://www.pricecharting.com/game/virtual-boy/virtual-boy-system', what: 'Virtual Boy' },
+  jaguar: { loose: 499.99, range: [299.99, 600], date: '2026-11-16', src: 'https://www.pricecharting.com/game/jaguar/atari-jaguar-system', what: 'Jaguar' },
+  neogeo: { loose: 983.73, range: [449, 1300], date: '2026-06-15', src: 'https://www.pricecharting.com/game/neo-geo-aes/neo-geo-system', what: 'Neo Geo AES' },
+  gbc: { loose: 73.29, range: [50, 100], date: '2026-12-19', src: 'https://www.pricecharting.com/game/gameboy-color/game-boy-color-teal', what: 'Game Boy Color (Teal)' },
+  psp: { loose: 72.06, range: [30, 100], date: '2026-12-18', src: 'https://www.pricecharting.com/game/psp/psp-1000-console-black', what: 'PSP-1000' },
+  ps3: { loose: 259.99, range: [259.99, 340], date: '2026-12-14', src: 'https://www.pricecharting.com/game/playstation-3/playstation-3-system-60gb', what: 'PS3 60 ГБ (CECHA01)' },
+  '3ds': { loose: 128.56, range: [97, 179.99], date: '2026-12-14', src: 'https://www.pricecharting.com/game/nintendo-3ds/nintendo-3ds-cosmo-black', what: '3DS (Cosmo Black)' },
+  vita: { loose: 148.75, range: [101.37, 199.95], date: '2025-08-13', src: 'https://www.pricecharting.com/game/playstation-vita/playstation-vita-slim-console', what: 'PS Vita Slim' },
+  wiiu: { loose: 149.95, range: [59.09, 325], date: '2026-12-14', src: 'https://www.pricecharting.com/game/wii-u/wii-u-console-deluxe-black-32gb', what: 'Wii U Deluxe 32 ГБ' },
+  xone: { loose: 79.5, range: [40, 119.99], date: '2026-12-20', src: 'https://www.pricecharting.com/game/xbox-one/xbox-one-500-gb-black-console', what: 'Xbox One 500 ГБ' },
+  xsx: { loose: 784.85, range: [650, 890], date: '2026-12-14', src: 'https://www.pricecharting.com/game/xbox-series-x/xbox-series-x-1tb-console', what: 'Xbox Series X 1 ТБ' },
+  ps5: { loose: 560.41, range: [375, 800], date: '2026-12-12', src: 'https://www.pricecharting.com/game/playstation-5/playstation-5-console-disc-version', what: 'PS5 (з дисководом)' },
+  odyssey: { loose: 57.34, range: [18.5, 135.99], date: '2026-08-29', src: 'https://www.pricecharting.com/game/magnavox-odyssey-2/magnavox-odyssey-2-console', what: 'Magnavox Odyssey 2' },
+  ds: { loose: 60.0, range: [30, 99.95], date: '2026-11-28', src: 'https://www.pricecharting.com/game/nintendo-ds/black-nintendo-ds-lite', what: 'DS Lite (чорна)' },
+  switch: { loose: 147.48, range: [115, 280], date: '2026-12-13', src: 'https://www.pricecharting.com/game/nintendo-switch/nintendo-switch-with-gray-joy-con', what: 'Switch (v1, сірі Joy-Con)' },
+  steamdeck: { loose: 502.98, range: [415, 550], date: '2026-09-25', src: 'https://www.pricecharting.com/game/pc-games/steam-deck-512-gb', what: 'Steam Deck LCD 512 ГБ' },
+  switch2: { loose: 419.99, range: [333, 455], date: '2026-12-20', src: 'https://www.pricecharting.com/game/nintendo-switch-2/nintendo-switch-2-console', what: 'Switch 2' }
 };

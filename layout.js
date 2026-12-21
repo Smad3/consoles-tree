@@ -3,7 +3,7 @@
 (function (root) {
   'use strict';
 
-  const MINGAP = 28;      // мінімальний вертикальний зазор між блоками однієї колонки
+  const MINGAP = 40;      // мінімальний вертикальний зазор між блоками однієї колонки
   const KID_H = 28, KID_GAP = 4, SUB_PAD = 6, KID_INDENT = 14; // дочірні картки під консоллю
   const CHIP_H = 14, FRAME_LABEL = 16;
 

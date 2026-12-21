@@ -2,8 +2,7 @@
   'use strict';
 
   const MON = ['січ', 'лют', 'бер', 'кві', 'тра', 'чер', 'лип', 'сер', 'вер', 'жов', 'лис', 'гру'];
-  const TYPE_ICON = { home: '🏠', handheld: '🎮', hybrid: '🔀', accessory: '🕹️' };
-  const STORE_KEY = 'console-tree-collection-v1';
+    const STORE_KEY = 'console-tree-collection-v1';
   const VIEW_KEY = 'console-tree-view-v1';
   const NS = 'http://www.w3.org/2000/svg';
   const mq = window.matchMedia('(max-width: 700px)');
@@ -74,6 +73,24 @@
   }
 
   // ---------- іконки ----------
+  // Іконки видів пристроїв (за аналогією до іконок носіїв): домашня, портативна, гібрид, аксесуар
+  const TYPE_NOTE = {
+    home: 'підключається до телевізора', handheld: 'з власним екраном', hybrid: 'і портативна, і домашня (док)', accessory: 'контролер, камера, VR тощо'
+  };
+  function typeIcon(kind, col, size, withTitle) {
+    const s = svgEl('svg', { viewBox: '0 0 24 24', width: size, height: size, class: 'ticon' });
+    if (withTitle) { const t = svgEl('title', {}); t.textContent = 'Тип: ' + (TYPES[kind] || kind); s.append(t); }
+    const A = (tag, a) => s.append(svgEl(tag, Object.assign({ fill: 'none', stroke: col, 'stroke-width': 1.8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, a)));
+    switch (kind) {
+      case 'home': A('rect', { x: 2.5, y: 8, width: 19, height: 9, rx: 2 }); A('path', { d: 'M6 12.5 H13' }); A('circle', { cx: 18, cy: 12.5, r: 1, fill: col }); A('path', { d: 'M8 17 V19 M16 17 V19', 'stroke-width': 1.5 }); break;
+      case 'handheld': A('rect', { x: 6, y: 2.5, width: 12, height: 19, rx: 2.5 }); A('rect', { x: 8, y: 5, width: 8, height: 7, rx: 1, 'stroke-width': 1.4 }); A('path', { d: 'M9 17 H12 M10.5 15.5 V18.5', 'stroke-width': 1.4 }); A('circle', { cx: 15, cy: 17, r: 1, fill: col, 'stroke-width': 0 }); break;
+      case 'hybrid': A('rect', { x: 7, y: 4.5, width: 10, height: 15, rx: 1.5 }); A('path', { d: 'M5 6 Q3 6 3 8 V16 Q3 18 5 18', 'stroke-width': 1.8 }); A('path', { d: 'M19 6 Q21 6 21 8 V16 Q21 18 19 18', 'stroke-width': 1.8 }); A('path', { d: 'M10 9 H14', 'stroke-width': 1.4 }); break;
+      case 'accessory': A('path', { d: 'M7 7 H17 Q21.5 7 21 12 L20 16.5 Q19.4 18.5 17.6 17.4 L15 15 H9 L6.4 17.4 Q4.6 18.5 4 16.5 L3 12 Q2.5 7 7 7 Z' }); A('path', { d: 'M8 10 V13 M6.5 11.5 H9.5', 'stroke-width': 1.4 }); A('circle', { cx: 15.5, cy: 10.5, r: 0.9, fill: col }); A('circle', { cx: 17.8, cy: 12.5, r: 0.9, fill: col }); break;
+      default: A('circle', { cx: 12, cy: 12, r: 8 });
+    }
+    return s;
+  }
+
   function mediaIcon(kind, col, size, withTitle) {
     const s = svgEl('svg', { viewBox: '0 0 24 24', width: size, height: size });
     if (withTitle) {
@@ -121,14 +138,14 @@
     const mix = c => Math.round(c + (255 - c) * t);
     return '#' + [(n >> 16) & 255, (n >> 8) & 255, n & 255].map(c => mix(c).toString(16).padStart(2, '0')).join('');
   }
-  function iconSvg(slug, color, size) {
+  function iconSvg(slug, color, size, raw) {
     const ic = ICONS[slug];
     const vb = iconBox(slug);
     let w = size || '100%';
     if (size) { const q = vb.split(' ').map(Number); w = Math.min(size * 3.2, Math.round(size * q[2] / q[3])); }
     const s = svgEl('svg', { viewBox: vb, width: w, height: size || '100%', role: 'img', 'aria-label': ic.title });
     const t = svgEl('title', {}); t.textContent = ic.title; s.append(t);
-    s.append(svgEl('path', { d: ic.path, fill: lighten(color, 0.62) }));
+    s.append(svgEl('path', { d: ic.path, fill: raw ? color : lighten(color, 0.62) }));
     return s;
   }
 
@@ -392,7 +409,7 @@
       b.style.setProperty('--c', colorOf(c));
       b.title = `${c.name} · ${MON[c.month - 1]} ${c.year}`;
       const txt = el('span', 'n-txt');
-      const meta = el('span', 'n-meta'); meta.append(el('span', null, `${TYPE_ICON[c.type]} ${c.year}`));
+      const meta = el('span', 'n-meta'); { const ys = el('span', 'n-year'); ys.append(typeIcon(c.type, '#8b95b0', 12, true), document.createTextNode(' ' + c.year)); meta.append(ys); }
       if (kids.length) {
         const t = el('button', 'n-tog', (open ? '▴ ' : '▾ ') + kids.length); t.type = 'button';
         t.title = open ? 'Згорнути піддерево' : 'Показати варіації та аксесуари'; t.setAttribute('aria-expanded', String(open));
@@ -530,6 +547,7 @@
     if (ph && ph.credit) { const cr = el('small', 'credit'); cr.append(document.createTextNode('Фото: ')); if (ph.url) { const a = el('a', null, ph.credit); a.href = ph.url; a.target = '_blank'; a.rel = 'noopener'; cr.append(a); } else cr.append(document.createTextNode(ph.credit)); pi.append(cr); }
     $('#panel-title').textContent = it ? it.name : c.name;
     const lg = $('#panel-logo'); lg.innerHTML = '';
+    if (!it && !LOGOS[id] && c.icon) { try { lg.append(iconSvg(c.icon, '#1f2937', 26, true)); } catch (e) { /* без логотипа */ } }
     if (!it && LOGOS[id]) { const im = el('img'); im.src = LOGOS[id].src; im.alt = 'Логотип ' + c.name; im.onerror = () => { lg.innerHTML = ''; }; lg.append(im); }
     $('#panel-meta').textContent = it
       ? [it.kind === 'a' ? 'Аксесуар' : 'Варіація', c.name, it.year].join(' · ')
@@ -677,7 +695,7 @@
     f.append(g.root);
 
     g = group('Тип');
-    Object.entries(TYPES).forEach(([k, name]) => g.body.append(chip(TYPE_ICON[k] + ' ' + name, null, state.types.has(k), b => toggleSet(state.types, k, b))));
+    Object.entries(TYPES).forEach(([k, name]) => g.body.append(chip(name, null, state.types.has(k), b => toggleSet(state.types, k, b), typeIcon(k, '#c7d2fe', 14))));
     f.append(g.root);
 
     g = group('Колекція');
@@ -763,6 +781,11 @@
       row.append(mediaIcon(k, '#cbd5e1', 20));
       const tx = el('span', 'lg-txt'); tx.append(el('b', null, MEDIA_NAMES[k]), el('small', null, used.join(', ')));
       row.append(tx); lg.append(row);
+    });
+    sec('Іконки типів пристроїв');
+    Object.keys(TYPES).forEach(k => {
+      const row = el('div', 'lg-row'); row.append(typeIcon(k, '#cbd5e1', 20));
+      const tx = el('span', 'lg-txt'); tx.append(el('b', null, TYPES[k]), el('small', null, TYPE_NOTE[k])); row.append(tx); lg.append(row);
     });
     sec('Лінії');
     [['#e2e8f0', '', 'Прямий наступник'], ['#c084fc', '2 5', 'Спільне походження'], ['#f87171', '6 5', 'Конкуренти покоління'], ['#2dd4bf', '1 4', 'Аксесуар працює з консоллю']].forEach(([col, dash, name]) => {
