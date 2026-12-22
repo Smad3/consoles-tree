@@ -211,7 +211,8 @@
       const im = el('img'); im.alt = c.name; im.loading = 'lazy';
       // спершу з CORS (щоб прибрати білий фон через canvas); якщо не вдалося — показуємо як є
       im.crossOrigin = 'anonymous';
-      im.onload = () => { im.onload = null; cutout(im, ph.src); };
+      if (ph.plate) w.classList.add('plate');
+      im.onload = () => { im.onload = null; if (!ph.plate) cutout(im, ph.src); };
       im.onerror = () => {
         if (im.crossOrigin) { im.crossOrigin = null; im.removeAttribute('crossorigin'); im.onload = null; im.onerror = gen; im.src = ph.src; } else gen();
       };
