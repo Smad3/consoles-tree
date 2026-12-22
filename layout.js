@@ -21,24 +21,30 @@
     ((D.ACC || {})[c.id] || []).forEach((v, i) => out.push({ id: c.id + '~a' + i, parent: c.id, kind: 'a', name: v[0], year: v[1], note: v[2] }));
     return out;
   }
-    const BAND_COLS = 4;                                   // скільки карток у рядку смуги
-  const cardW = d => (d && d.NW >= 140 ? 128 : 116);     // ширина картки піддерева
-  const rowH = d => (d && d.NW >= 140 ? KID2_H : KID2_H + 4);
-  /* Сітка дочірніх карток: варіації, потім аксесуари з нового рядка. */
-  function kidGrid(kids, cols) {
-    const cells = []; let row = 0, col = 0, prev = null;
-    kids.forEach(k => {
-      if (prev && prev !== k.kind && col) { row++; col = 0; }
-      cells.push({ col, row }); prev = k.kind;
-      if (++col >= cols) { col = 0; row++; }
-    });
-    return { cells, rows: col ? row + 1 : row };
-  }
-  /* Розмір смуги: ширина за найдовшим рядком, висота за кількістю рядків. */
+    /* Макет C: рамка під вузлом із часовою віссю. Ліворуч роки, далі колонка «Варіації» і колонка «Аксесуари».
+     Картка кожного елемента стоїть у рядку свого року; якщо за рік кілька карток — вони стають одна під одною. */
+  const YEAR_W = 34, HDR_H = 14;
+  const cardW = d => (d && d.NW >= 140 ? 132 : 120);
+  const rowH = d => (d && d.NW >= 140 ? 46 : 46);
   function bandSize(kids, d, nodeW) {
-    if (!kids.length) return { w: 0, h: 0, rows: 0, cols: 0, cells: [] };
-    const g = kidGrid(kids, BAND_COLS), cols = Math.max.apply(null, g.cells.map(c => c.col)) + 1, cw = cardW(d), rh = rowH(d);
-    return { w: Math.max(nodeW, 2 * BAND_PAD + cols * cw + (cols - 1) * KID_GAP), h: SUB_PAD + g.rows * (rh + KID_GAP) + BAND_PAD - KID_GAP, rows: g.rows, cols, cells: g.cells };
+    if (!kids.length) return { w: 0, h: 0, cells: [], years: [], cols: 0 };
+    const cw = cardW(d), rh = rowH(d), hasV = kids.some(k => k.kind === 'v'), hasA = kids.some(k => k.kind === 'a');
+    const colsN = (hasV ? 1 : 0) + (hasA ? 1 : 0), colX = {};
+    colX.v = BAND_PAD + YEAR_W + cw / 2; colX.a = BAND_PAD + YEAR_W + (hasV ? cw + KID_GAP : 0) + cw / 2;
+    const years = Array.from(new Set(kids.map(k => +k.year))).sort((x, y) => x - y);
+    let y = SUB_PAD + HDR_H + KID_GAP;
+    const cnt = {}, cells = new Array(kids.length), yrs = [];
+    years.forEach(yr => {
+      let nv = 0, na = 0;
+      kids.forEach((k, i) => {
+        if (+k.year !== yr) return;
+        const idx = k.kind === 'v' ? nv++ : na++;
+        cells[i] = { x: colX[k.kind], y: y + idx * (rh + KID_GAP) + rh / 2, row: yrs.length, col: k.kind === 'v' ? 0 : 1 };
+      });
+      const h = Math.max(nv, na) * (rh + KID_GAP);
+      yrs.push({ year: yr, y: y, h: h - KID_GAP }); y += h;
+    });
+    return { w: Math.max(nodeW, 2 * BAND_PAD + YEAR_W + colsN * cw + (colsN - 1) * KID_GAP), h: y + BAND_PAD - KID_GAP, cells, years: yrs, cols: colsN, colX, hasV, hasA };
   }
   function subHeight(kids, d, nodeW) { return bandSize(kids, d, nodeW || 0).h; }
   const chipW = label => Math.round(24 + 6.6 * label.length);
@@ -187,11 +193,12 @@
     const kids = {};
     vis.forEach(c => {
       if (!ex[c.id]) return;
-      const p = pos[c.id], list = children(D, c), bs = bandSize(list, d, p.w), cw = cardW(d), rh = rowH(d), left = p.x - p.w / 2;
+      const p = pos[c.id], list = children(D, c), bs = bandSize(list, d, p.w), cw = cardW(d), rh = rowH(d), left = p.x - p.w / 2, top = p.y + p.h / 2;
       list.forEach((k, i) => {
         const cell = bs.cells[i];
-        kids[k.id] = { x: left + BAND_PAD + cell.col * (cw + KID_GAP) + cw / 2, y: p.y + p.h / 2 + SUB_PAD + cell.row * (rh + KID_GAP) + rh / 2, w: cw, h: rh, parent: c.id, kind: k.kind, row: cell.row, col: cell.col };
+        kids[k.id] = { x: left + cell.x, y: top + cell.y, w: cw, h: rh, parent: c.id, kind: k.kind, row: cell.row, col: cell.col };
       });
+      p.band = { left, top, w: bs.w, h: bs.h, yearX: left + BAND_PAD + YEAR_W - 6, hdrY: top + SUB_PAD + HDR_H / 2, years: bs.years.map(y => ({ year: y.year, y0: top + y.y, y1: top + y.y + y.h })), colX: { v: bs.hasV ? left + bs.colX.v : null, a: bs.hasA ? left + bs.colX.a : null } };
     });
 
     // позначки шкали років
@@ -278,7 +285,7 @@
     return { x: minX - pad, y, w: maxX - minX + 2 * pad, h: maxY + pad - y };
   }
 
-  const api = { layout, rails, frameRect, framePads, children, subHeight, kidGrid, bandSize, cardW, rowH, chipW, DIMS, MINGAP, FRAME_LABEL, groupOfLane };
+  const api = { layout, rails, frameRect, framePads, children, subHeight, bandSize, cardW, rowH, chipW, DIMS, MINGAP, FRAME_LABEL, groupOfLane };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.Layout = api;
 })(typeof window !== 'undefined' ? window : this);

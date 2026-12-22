@@ -202,11 +202,17 @@ body {
 .n-year { display: inline-flex; align-items: center; gap: 2px; }
 .chip .ticon { margin-right: 4px; vertical-align: -3px; }
 
-/* піддерево (макет B): смуга карток праворуч від вузла, картки повного розміру */
-.node.kid.two { flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; padding: 4px 22px 4px 8px; }
-.node.kid.two .k-name { white-space: normal; font-size: 11.5px; line-height: 1.2; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; max-width: 100%; overflow: hidden; }
-.node.kid.two .k-year { margin-right: 0; font-size: 10.5px; }
-.node.kid.two .n-badge { top: 5px; transform: none; right: 5px; }
-.sub { border-radius: 0 10px 10px 10px; }
+/* піддерево (макет C): рамка з часовою віссю; картки зібрані так само, як звичайні вузли */
+.sub { border-radius: 0 10px 10px 10px; border-top: 1px solid #2a3350; }
+.sub > span { position: absolute; transform: translate(-50%, -50%); font-size: 10px; color: #7c87a8; white-space: nowrap; pointer-events: none; }
+.sub > .sub-h { text-transform: uppercase; letter-spacing: .06em; }
+.sub > .sub-y { transform: translate(-100%, -50%); font-size: 10.5px; }
+.sub > .sub-axis { transform: none; width: 0; border-left: 2px solid #2a3350; }
+.node.kid { padding: 4px 8px 4px 9px; gap: 6px; border-radius: 8px; background: #121a30; }
+.node.kid .n-name { font-size: 11px; max-height: 2.3em; }
+.node.kid .n-meta { font-size: 10px; }
+.node.kid .thumb { width: 26px; height: 22px; }
 .plate { background: #eef0f5; border-radius: 8px; }
 .plate img { mix-blend-mode: multiply; }
+.node .thumb img, .pthumb img { filter: drop-shadow(0 0 1px rgba(8,12,24,.9)) drop-shadow(0 0 .5px rgba(255,255,255,.35)); }
+.plate img { filter: none; }

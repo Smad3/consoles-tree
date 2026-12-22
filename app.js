@@ -182,7 +182,15 @@
       const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
       const cx = cv.getContext('2d'); cx.drawImage(im, 0, 0);
       const data = cx.getImageData(0, 0, W, H), px = data.data;
-      const bg = i => px[i + 3] < 24 || (px[i] > 228 && px[i + 1] > 228 && px[i + 2] > 228 && Math.max(px[i], px[i + 1], px[i + 2]) - Math.min(px[i], px[i + 1], px[i + 2]) < 18);
+      // колір фону беремо з самого краю картинки (середнє по периметру); прибираємо лише те, що з ним майже збігається
+      let sr = 0, sg = 0, sb2 = 0, sn = 0;
+      const edge = (x, y) => { const i = (y * W + x) * 4; sr += px[i]; sg += px[i + 1]; sb2 += px[i + 2]; sn++; };
+      for (let x = 0; x < W; x++) { edge(x, 0); edge(x, H - 1); }
+      for (let y = 0; y < H; y++) { edge(0, y); edge(W - 1, y); }
+      const br = sr / sn, bgc = sg / sn, bb = sb2 / sn;
+      const dist = i => Math.max(Math.abs(px[i] - br), Math.abs(px[i + 1] - bgc), Math.abs(px[i + 2] - bb));
+      const TOL = 6;
+      const bg = i => px[i + 3] < 24 || dist(i) <= TOL;
       const seen = new Uint8Array(W * H), stack = [];
       const push = (x, y) => { const k = y * W + x; if (!seen[k] && bg(k * 4)) { seen[k] = 1; stack.push(k); } };
       for (let x = 0; x < W; x++) { push(x, 0); push(x, H - 1); }
@@ -192,10 +200,10 @@
         if (x > 0) push(x - 1, y); if (x < W - 1) push(x + 1, y); if (y > 0) push(x, y - 1); if (y < H - 1) push(x, y + 1);
       }
       for (let k = 0; k < W * H; k++) if (seen[k]) px[k * 4 + 3] = 0;
-      // м'який край: світлі пікселі, що межують із прибраним фоном
+      // гладкий край: піксель, що межує з фоном, стає напівпрозорим тим більше, чим ближчий до кольору фону
       for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {
         const k = y * W + x; if (seen[k]) continue;
-        if (seen[k - 1] || seen[k + 1] || seen[k - W] || seen[k + W]) { const i = k * 4; if (px[i] > 190 && px[i + 1] > 190 && px[i + 2] > 190) px[i + 3] = 110; }
+        if (seen[k - 1] || seen[k + 1] || seen[k - W] || seen[k + W]) { const i = k * 4, t = Math.min(1, dist(i) / 60); px[i + 3] = Math.round(255 * (0.25 + 0.75 * t)); }
       }
       cx.putImageData(data, 0, 0);
       cutCache[key] = cv.toDataURL('image/png');
@@ -425,7 +433,13 @@
       canvas.append(b); nodeEls[c.id] = b;
       if (open) {
         const sb = el('div', 'sub'); sb.style.setProperty('--c', colorOf(c));
-        sb.style.left = (p.x - p.w / 2) + 'px'; sb.style.top = (p.y + d.NH / 2) + 'px'; sb.style.width = (p.bx1 - p.bx0) + 'px'; sb.style.height = p.ex + 'px';
+        const bd = p.band;
+        sb.style.left = bd.left + 'px'; sb.style.top = bd.top + 'px'; sb.style.width = bd.w + 'px'; sb.style.height = bd.h + 'px';
+        const lab = (txt, x, y, cls) => { const e = el('span', cls, txt); e.style.left = (x - bd.left) + 'px'; e.style.top = (y - bd.top) + 'px'; sb.append(e); };
+        if (bd.colX.v != null) lab('Варіації', bd.colX.v, bd.hdrY, 'sub-h');
+        if (bd.colX.a != null) lab('Аксесуари', bd.colX.a, bd.hdrY, 'sub-h');
+        bd.years.forEach(y => lab(y.year, bd.yearX, (y.y0 + y.y1) / 2, 'sub-y'));
+        const ax = el('span', 'sub-axis'); ax.style.left = (bd.yearX - bd.left + 4) + 'px'; ax.style.top = (bd.years[0].y0 - bd.top) + 'px'; ax.style.height = (bd.years[bd.years.length - 1].y1 - bd.years[0].y0) + 'px'; sb.append(ax);
         canvas.append(sb); subEls[c.id] = sb;
       }
     });
@@ -437,8 +451,12 @@
       b.style.left = (k.x - k.w / 2) + 'px'; b.style.top = (k.y - k.h / 2) + 'px'; b.style.width = k.w + 'px'; b.style.height = k.h + 'px';
       b.style.setProperty('--c', colorOf(par));
       b.title = `${it.name} · ${it.year}${it.note ? ' — ' + it.note : ''}`;
-      b.append(el('span', 'k-name', it.name), el('span', 'k-year', it.year), el('span', 'n-badge'));
-      if (k.h > 30) b.classList.add('two');
+      const txt = el('span', 'n-txt'), meta = el('span', 'n-meta');
+      { const ys = el('span', 'n-year'); ys.append(typeIcon(it.kind === 'a' ? 'accessory' : par.type, '#8b95b0', 12, true), document.createTextNode(' ' + it.year)); meta.append(ys); }
+      txt.append(el('span', 'n-name', it.name), meta);
+      let th;
+      if (it.kind === 'a') { th = el('span', 'thumb'); th.append(typeIcon('accessory', colorOf(par), 22, false)); } else th = thumbEl(par);
+      b.append(txt, th, el('span', 'n-badge'));
       const act = ev => { ev.stopPropagation(); select(state.sel === id ? null : id); };
       b.addEventListener('click', act);
       b.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); act(ev); } });
