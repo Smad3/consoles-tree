@@ -214,5 +214,4 @@ body {
 .node.kid .thumb { width: 26px; height: 22px; }
 .plate { background: #eef0f5; border-radius: 8px; }
 .plate img { mix-blend-mode: multiply; }
-.node .thumb img, .pthumb img { filter: drop-shadow(0 0 1px rgba(8,12,24,.9)) drop-shadow(0 0 .5px rgba(255,255,255,.35)); }
-.plate img { filter: none; }
+.node .thumb img, .pthumb img, .thumb img { filter: drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff) drop-shadow(0 1px 0 #fff) drop-shadow(0 -1px 0 #fff); } /* біла обводка навколо вирізаного фото */

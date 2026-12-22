@@ -75,7 +75,7 @@ const IMAGES = {
   snes: wp('SNES-Mod1-Console-Set.jpg', '31'),
   n64: wp('Nintendo-64-Console-FL.jpg', '88'),
   gc: wp('Nintendo-GameCube-Console-FL.jpg', '8a'),
-  wii: Object.assign(wp('Wii-console.jpg', '14'), { plate: true }), // біла консоль: фон не вирізаємо, щоб не з’їсти сам корпус
+  wii: wp('Wii-console.jpg', '14'),
   gb: wp('DMG-01.jpg', 'dc'),
   ps2: wp('PS2-Fat-Console-Set.jpg', '02'),
   genesis: wp('Sega-Genesis-Mod1-Bare.jpg', 'c2'),

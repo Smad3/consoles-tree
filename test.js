@@ -74,7 +74,7 @@ function check(vis, o, tag) {
   });
   const R = L.rails;
   if (R.maxSlot > 2) err('більше 3 слотів рейок', tag, R.maxSlot);
-  const laneBound = {}; L.lanes.forEach(l => { laneBound[l.id] = l.x - L.d.LW / 2; });
+  const laneBound = {}; L.lanes.forEach(l => { laneBound[l.id] = l.left; });
   FRAMES.forEach(f => {
     const ms = f.members.filter(m => L.pos[m]);
     const want = L.pos[f.members[0]] && ms.length >= 2;

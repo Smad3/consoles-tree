@@ -101,10 +101,20 @@
         D.LANES.forEach(l => { if (l.group === g) laneSet.add(l.id); });
       });
     }
-    const lanes = D.LANES.filter(l => laneSet.has(l.id))
-      .map((l, i) => Object.assign({}, l, { idx: i, x: d.GUT + i * d.LW + d.LW / 2 }));
+    const lanes = D.LANES.filter(l => laneSet.has(l.id)).map((l, i) => Object.assign({}, l, { idx: i, extra: 0 }));
     const laneBy = {};
     lanes.forEach(l => { laneBy[l.id] = l; });
+    // розгорнуте піддерево розтягує колонку праворуч, щоб рамка не заходила на сусідні консолі
+    vis.forEach(c => {
+      if (!(o.exp && o.exp.has(c.id))) return;
+      let span = [laneBy[c.lane]];
+      if (o.wide && c.hybrid) { const gl = lanes.filter(l => l.group === groupOfLane(D, c.lane)); if (gl.length > 1) span = gl; }
+      const need = (d.LW - d.NW) / 2 + bandSize(children(D, c), d, d.NW).w + 10, have = span.length * d.LW + span.reduce((t, l) => t + l.extra, 0);
+      if (need > have) span[span.length - 1].extra += need - have;
+    });
+    let acc = d.GUT;
+    lanes.forEach(l => { l.left = acc; l.w = d.LW + l.extra; l.x = l.left + d.LW / 2; acc += l.w; });
+    const lanesEnd = acc;
 
     const years = Array.from(new Set(vis.map(c => c.year))).sort((a, b) => a - b);
     const dn = c => c.year + (c.month - 1) / 12;
@@ -218,14 +228,14 @@
       const ls = lanes.filter(l => l.group === g.id);
       if (!ls.length) return;
       const total = D.LANES.filter(l => l.group === g.id).length;
-      groups.push({ group: g, lanes: ls, multi: total > 1, x0: ls[0].x - d.LW / 2, w: ls.length * d.LW });
+      groups.push({ group: g, lanes: ls, multi: total > 1, x0: ls[0].left, w: ls.reduce((t, l) => t + l.w, 0) });
     });
 
     return {
       d, lanes, pos, kids, marks, groups, years,
       rails: rails(D.FRAMES || [], pos, d),
       pads: framePads(D.FRAMES || []),
-      W: Math.max(d.GUT + lanes.length * d.LW + 16, bandW + 16),
+      W: Math.max(lanesEnd + 16, bandW + 16),
       H: maxB + 40
     };
   }

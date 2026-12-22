@@ -261,7 +261,7 @@
       const r2 = el('div', 'head-row'); r2.append(el('div', 'corner'));
       L.lanes.forEach(l => {
         const g = L.groups.find(x => x.group.id === l.group);
-        const h = el('div', 'lane-h', g && g.multi ? l.name : ''); h.style.width = d.LW + 'px'; h.style.flex = 'none'; r2.append(h);
+        const h = el('div', 'lane-h', g && g.multi ? l.name : ''); h.style.width = l.w + 'px'; h.style.flex = 'none'; r2.append(h);
       });
       head.append(r2);
     }
@@ -299,7 +299,8 @@
       svg.append(svgEl('line', { x1: d.GUT, x2: W, y1: m.y, y2: m.y, stroke: col, 'stroke-width': 1 }));
     });
     for (let i = 0; i <= L.lanes.length; i++) {
-      svg.append(svgEl('line', { x1: d.GUT + i * d.LW, x2: d.GUT + i * d.LW, y1: 0, y2: L.H, stroke: '#141b36', 'stroke-width': 1 }));
+      const lx = i < L.lanes.length ? L.lanes[i].left : L.lanes[i - 1].left + L.lanes[i - 1].w;
+      svg.append(svgEl('line', { x1: lx, x2: lx, y1: 0, y2: L.H, stroke: '#141b36', 'stroke-width': 1 }));
     }
 
     // рамки сумісності: прямокутники (boxes) або рейки зліва від колонок (rails)
