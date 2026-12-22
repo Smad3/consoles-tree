@@ -21,7 +21,8 @@
     ((D.ACC || {})[c.id] || []).forEach((v, i) => out.push({ id: c.id + '~a' + i, parent: c.id, kind: 'a', name: v[0], year: v[1], note: v[2] }));
     return out;
   }
-    const colsOf = d => (d && d.NW >= 140 ? 2 : 1);
+    const colsOf = d => 2;
+  const rowH = d => (d && d.NW >= 140 ? KID2_H : KID2_H + 8); // вузькі картки на телефоні вищі: назва до 3 рядків
   /* Сітка дочірніх карток: варіації, потім аксесуари з нового рядка. Повертає клітинки {col,row} і кількість рядків. */
   function kidGrid(kids, cols) {
     const cells = []; let row = 0, col = 0, prev = null;
@@ -32,7 +33,7 @@
     });
     return { cells, rows: col ? row + 1 : row };
   }
-  function subHeight(kids, cols) { cols = cols || 1; if (!kids.length) return 0; const rh = cols > 1 ? KID2_H : KID_H; return SUB_PAD + kidGrid(kids, cols).rows * (rh + KID_GAP); }
+  function subHeight(kids, cols, rh) { cols = cols || 1; rh = rh || (cols > 1 ? KID2_H : KID_H); if (!kids.length) return 0; return SUB_PAD + kidGrid(kids, cols).rows * (rh + KID_GAP); }
   const chipW = label => Math.round(24 + 6.6 * label.length);
 
   /* Відступи рамок за рівнями. Рамка, що повністю містить іншу, завжди більша за неї;
@@ -93,7 +94,7 @@
     lanes.forEach(l => { laneBy[l.id] = l; });
 
     const ex = {};
-    vis.forEach(c => { ex[c.id] = o.exp && o.exp.has(c.id) ? subHeight(children(D, c), colsOf(d)) : 0; });
+    vis.forEach(c => { ex[c.id] = o.exp && o.exp.has(c.id) ? subHeight(children(D, c), colsOf(d), rowH(d)) : 0; });
 
     const years = Array.from(new Set(vis.map(c => c.year))).sort((a, b) => a - b);
     const dn = c => c.year + (c.month - 1) / 12;
@@ -163,7 +164,7 @@
     vis.forEach(c => {
       if (!ex[c.id]) return;
       const p = pos[c.id], list = children(D, c), cols = colsOf(d), g = kidGrid(list, cols);
-      const ind = cols > 1 ? KID2_INDENT : KID_INDENT, rh = cols > 1 ? KID2_H : KID_H, tw = p.w - ind, cw = (tw - (cols - 1) * KID_GAP) / cols;
+      const ind = cols > 1 ? KID2_INDENT : KID_INDENT, rh = cols > 1 ? rowH(d) : KID_H, tw = p.w - ind, cw = (tw - (cols - 1) * KID_GAP) / cols;
       list.forEach((k, i) => {
         const cell = g.cells[i];
         kids[k.id] = { x: p.x - p.w / 2 + ind + cell.col * (cw + KID_GAP) + cw / 2, y: p.y + p.h / 2 + SUB_PAD + cell.row * (rh + KID_GAP) + rh / 2, w: cw, h: rh, parent: c.id, kind: k.kind, row: cell.row, col: cell.col };
@@ -254,7 +255,7 @@
     return { x: minX - pad, y, w: maxX - minX + 2 * pad, h: maxY + pad - y };
   }
 
-  const api = { layout, rails, frameRect, framePads, children, subHeight, kidGrid, colsOf, chipW, DIMS, MINGAP, FRAME_LABEL, groupOfLane };
+  const api = { layout, rails, frameRect, framePads, children, subHeight, kidGrid, colsOf, rowH, chipW, DIMS, MINGAP, FRAME_LABEL, groupOfLane };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.Layout = api;
 })(typeof window !== 'undefined' ? window : this);
