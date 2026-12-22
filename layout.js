@@ -4,7 +4,7 @@
   'use strict';
 
   const MINGAP = 40;      // мінімальний вертикальний зазор між блоками однієї колонки
-  const KID_H = 28, KID_GAP = 4, SUB_PAD = 6, KID_INDENT = 14, KID2_H = 46, KID2_INDENT = 8; // 1 колонка (телефон) або 2 колонки (комп’ютер) // дочірні картки під консоллю
+  const KID_H = 28, KID_GAP = 4, SUB_PAD = 6, KID_INDENT = 14, KID2_H = 54, KID2_INDENT = 8, BAND_PAD = 8; // смуга піддерева (макет B): картки в рядок праворуч від вузла // 1 колонка (телефон) або 2 колонки (комп’ютер) // дочірні картки під консоллю
   const CHIP_H = 14, FRAME_LABEL = 16;
 
   const DIMS = {
@@ -21,9 +21,10 @@
     ((D.ACC || {})[c.id] || []).forEach((v, i) => out.push({ id: c.id + '~a' + i, parent: c.id, kind: 'a', name: v[0], year: v[1], note: v[2] }));
     return out;
   }
-    const colsOf = d => 2;
-  const rowH = d => (d && d.NW >= 140 ? KID2_H : KID2_H + 8); // вузькі картки на телефоні вищі: назва до 3 рядків
-  /* Сітка дочірніх карток: варіації, потім аксесуари з нового рядка. Повертає клітинки {col,row} і кількість рядків. */
+    const BAND_COLS = 4;                                   // скільки карток у рядку смуги
+  const cardW = d => (d && d.NW >= 140 ? 128 : 116);     // ширина картки піддерева
+  const rowH = d => (d && d.NW >= 140 ? KID2_H : KID2_H + 4);
+  /* Сітка дочірніх карток: варіації, потім аксесуари з нового рядка. */
   function kidGrid(kids, cols) {
     const cells = []; let row = 0, col = 0, prev = null;
     kids.forEach(k => {
@@ -33,7 +34,13 @@
     });
     return { cells, rows: col ? row + 1 : row };
   }
-  function subHeight(kids, cols, rh) { cols = cols || 1; rh = rh || (cols > 1 ? KID2_H : KID_H); if (!kids.length) return 0; return SUB_PAD + kidGrid(kids, cols).rows * (rh + KID_GAP); }
+  /* Розмір смуги: ширина за найдовшим рядком, висота за кількістю рядків. */
+  function bandSize(kids, d, nodeW) {
+    if (!kids.length) return { w: 0, h: 0, rows: 0, cols: 0, cells: [] };
+    const g = kidGrid(kids, BAND_COLS), cols = Math.max.apply(null, g.cells.map(c => c.col)) + 1, cw = cardW(d), rh = rowH(d);
+    return { w: Math.max(nodeW, 2 * BAND_PAD + cols * cw + (cols - 1) * KID_GAP), h: SUB_PAD + g.rows * (rh + KID_GAP) + BAND_PAD - KID_GAP, rows: g.rows, cols, cells: g.cells };
+  }
+  function subHeight(kids, d, nodeW) { return bandSize(kids, d, nodeW || 0).h; }
   const chipW = label => Math.round(24 + 6.6 * label.length);
 
   /* Відступи рамок за рівнями. Рамка, що повністю містить іншу, завжди більша за неї;
@@ -93,9 +100,6 @@
     const laneBy = {};
     lanes.forEach(l => { laneBy[l.id] = l; });
 
-    const ex = {};
-    vis.forEach(c => { ex[c.id] = o.exp && o.exp.has(c.id) ? subHeight(children(D, c), colsOf(d), rowH(d)) : 0; });
-
     const years = Array.from(new Set(vis.map(c => c.year))).sort((a, b) => a - b);
     const dn = c => c.year + (c.month - 1) / 12;
 
@@ -117,6 +121,9 @@
       spanLanes[c.id] = ls.map(l => l.id);
     });
 
+    const ex = {};
+    vis.forEach(c => { ex[c.id] = o.exp && o.exp.has(c.id) ? subHeight(children(D, c), d, geo[c.id].w) : 0; });
+
     // рядки. Компактний режим: один рядок на рік, а якщо в одній колонці за рік
     // вийшло кілька консолей — додаткові під-рядки. Точний режим: за датою, із мінімальним зазором.
     const yOf = {};
@@ -125,21 +132,35 @@
     if (o.mode === 'exact') {
       const sorted = vis.slice().sort((a, b) => dn(a) - dn(b));
       const placed = [];
+      let cum = 0; // смуги піддерев широкі, тому все, що нижче за розгорнуту консоль, зсувається на її висоту
       sorted.forEach(c => {
-        let y = d.TOPPAD + (dn(c) - years[0]) * d.PPY;
+        let y = d.TOPPAD + (dn(c) - years[0]) * d.PPY + cum;
         placed.forEach(p => {
           const gp = geo[p.id], gc = geo[c.id];
           if (Math.abs(gp.x - gc.x) < (gp.w + gc.w) / 2) y = Math.max(y, yOf[p.id] + d.NH + ex[p.id] + MINGAP);
+          else if (ex[p.id] || ex[c.id]) { // широка смуга піддерева теж не має зачіпати сусідів
+            const xr = q => { const g = geo[q.id], l = g.x - g.w / 2; return [l, l + (ex[q.id] ? bandSize(children(D, q), d, g.w).w : g.w)]; };
+            const a = xr(p), b = xr(c);
+            if (a[0] < b[1] && b[0] < a[1]) y = Math.max(y, yOf[p.id] + d.NH + ex[p.id] + MINGAP);
+          }
         });
-        yOf[c.id] = y; placed.push(c);
+        yOf[c.id] = y; placed.push(c); cum += ex[c.id];
       });
     } else {
       let cur = d.TOPPAD;
       years.forEach((yr, k) => {
         const group = vis.filter(c => c.year === yr).sort((a, b) => a.month - b.month);
         const next = {}, rowOf = {}, subEx = [];
+        const bandAt = [];
         group.forEach(c => {
-          const idx = Math.max.apply(null, spanLanes[c.id].map(l => next[l] || 0));
+          let idx = Math.max.apply(null, spanLanes[c.id].map(l => next[l] || 0)), cover = null;
+          if (ex[c.id]) {
+            // смуга піддерева широка: дві смуги в одному рядку не мають перекриватися
+            const left = geo[c.id].x - geo[c.id].w / 2, right = left + bandSize(children(D, c), d, geo[c.id].w).w;
+            cover = lanes.filter(l => l.x + d.NW / 2 > left && l.x - d.NW / 2 < right).map(l => l.id);
+            while (bandAt[idx] && cover.some(l => bandAt[idx].has(l))) idx++;
+            bandAt[idx] = bandAt[idx] || new Set(); cover.forEach(l => bandAt[idx].add(l));
+          }
           spanLanes[c.id].forEach(l => { next[l] = idx + 1; });
           rowOf[c.id] = idx; subEx[idx] = Math.max(subEx[idx] || 0, ex[c.id]);
         });
@@ -153,9 +174,12 @@
     }
 
     const pos = {};
+    let bandW = 0;
     let maxB = d.TOPPAD + d.NH / 2;
     vis.forEach(c => {
-      pos[c.id] = { x: geo[c.id].x, y: yOf[c.id], w: geo[c.id].w, h: d.NH, ex: ex[c.id], lane: spanLanes[c.id][0] };
+      const bs = ex[c.id] ? bandSize(children(D, c), d, geo[c.id].w) : null, left = geo[c.id].x - geo[c.id].w / 2;
+      pos[c.id] = { x: geo[c.id].x, y: yOf[c.id], w: geo[c.id].w, h: d.NH, ex: ex[c.id], lane: spanLanes[c.id][0], bx0: left, bx1: left + (bs ? bs.w : geo[c.id].w) };
+      if (bs) bandW = Math.max(bandW, left + bs.w);
       maxB = Math.max(maxB, yOf[c.id] + d.NH / 2 + ex[c.id]);
     });
 
@@ -163,11 +187,10 @@
     const kids = {};
     vis.forEach(c => {
       if (!ex[c.id]) return;
-      const p = pos[c.id], list = children(D, c), cols = colsOf(d), g = kidGrid(list, cols);
-      const ind = cols > 1 ? KID2_INDENT : KID_INDENT, rh = cols > 1 ? rowH(d) : KID_H, tw = p.w - ind, cw = (tw - (cols - 1) * KID_GAP) / cols;
+      const p = pos[c.id], list = children(D, c), bs = bandSize(list, d, p.w), cw = cardW(d), rh = rowH(d), left = p.x - p.w / 2;
       list.forEach((k, i) => {
-        const cell = g.cells[i];
-        kids[k.id] = { x: p.x - p.w / 2 + ind + cell.col * (cw + KID_GAP) + cw / 2, y: p.y + p.h / 2 + SUB_PAD + cell.row * (rh + KID_GAP) + rh / 2, w: cw, h: rh, parent: c.id, kind: k.kind, row: cell.row, col: cell.col };
+        const cell = bs.cells[i];
+        kids[k.id] = { x: left + BAND_PAD + cell.col * (cw + KID_GAP) + cw / 2, y: p.y + p.h / 2 + SUB_PAD + cell.row * (rh + KID_GAP) + rh / 2, w: cw, h: rh, parent: c.id, kind: k.kind, row: cell.row, col: cell.col };
       });
     });
 
@@ -176,7 +199,7 @@
     if (years.length) {
       if (o.mode === 'exact') {
         const last = Math.ceil(Math.max.apply(null, vis.map(dn)));
-        for (let y = years[0]; y <= last; y++) marks.push({ year: y, y: d.TOPPAD + (y - years[0]) * d.PPY, gap: 0 });
+        for (let y = years[0]; y <= last; y++) marks.push({ year: y, y: d.TOPPAD + (y - years[0]) * d.PPY + vis.reduce((t, c) => t + (dn(c) < y ? ex[c.id] : 0), 0), gap: 0 });
       } else {
         years.forEach(y => marks.push({ year: y, y: markY[y], gap: markGap[y] }));
       }
@@ -195,7 +218,7 @@
       d, lanes, pos, kids, marks, groups, years,
       rails: rails(D.FRAMES || [], pos, d),
       pads: framePads(D.FRAMES || []),
-      W: d.GUT + lanes.length * d.LW + 16,
+      W: Math.max(d.GUT + lanes.length * d.LW + 16, bandW + 16),
       H: maxB + 40
     };
   }
@@ -255,7 +278,7 @@
     return { x: minX - pad, y, w: maxX - minX + 2 * pad, h: maxY + pad - y };
   }
 
-  const api = { layout, rails, frameRect, framePads, children, subHeight, kidGrid, colsOf, rowH, chipW, DIMS, MINGAP, FRAME_LABEL, groupOfLane };
+  const api = { layout, rails, frameRect, framePads, children, subHeight, kidGrid, bandSize, cardW, rowH, chipW, DIMS, MINGAP, FRAME_LABEL, groupOfLane };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.Layout = api;
 })(typeof window !== 'undefined' ? window : this);

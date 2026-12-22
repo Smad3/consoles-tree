@@ -202,9 +202,9 @@ body {
 .n-year { display: inline-flex; align-items: center; gap: 2px; }
 .chip .ticon { margin-right: 4px; vertical-align: -3px; }
 
-/* піддерево у 2 колонки (макет B): назва в 2 рядки, рік знизу */
-.node.kid.two { flex-direction: column; align-items: flex-start; justify-content: center; gap: 1px; padding: 3px 6px; }
-.node.kid.two .k-name { white-space: normal; font-size: 10px; line-height: 1.15; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; max-width: 100%; }
-.node.kid.two .k-year { margin-right: 0; }
-.node.kid.two .n-badge { top: 4px; transform: none; right: 3px; }
-@media (max-width: 700px) { .node.kid.two .k-name { font-size: 9px; -webkit-line-clamp: 3; } .node.kid.two { padding: 3px 4px; } .node.kid.two .k-year { font-size: 9px; } }
+/* піддерево (макет B): смуга карток праворуч від вузла, картки повного розміру */
+.node.kid.two { flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; padding: 4px 22px 4px 8px; }
+.node.kid.two .k-name { white-space: normal; font-size: 11.5px; line-height: 1.2; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; max-width: 100%; overflow: hidden; }
+.node.kid.two .k-year { margin-right: 0; font-size: 10.5px; }
+.node.kid.two .n-badge { top: 5px; transform: none; right: 5px; }
+.sub { border-radius: 0 10px 10px 10px; }

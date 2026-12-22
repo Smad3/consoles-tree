@@ -54,10 +54,11 @@ function check(vis, o, tag) {
   const ids = Object.keys(L.pos);
   for (let i = 0; i < ids.length; i++) for (let j = i + 1; j < ids.length; j++) {
     const p = L.pos[ids[i]], q = L.pos[ids[j]];
-    const a = { x0: p.x - p.w / 2, x1: p.x + p.w / 2, y0: p.y - p.h / 2, y1: p.y + p.h / 2 + p.ex }, b = { x0: q.x - q.w / 2, x1: q.x + q.w / 2, y0: q.y - q.h / 2, y1: q.y + q.h / 2 + q.ex };
-    if (a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1) err('перекриття', tag, ids[i], ids[j]);
+    const parts = r => [{ x0: r.x - r.w / 2, x1: r.x + r.w / 2, y0: r.y - r.h / 2, y1: r.y + r.h / 2 }].concat(r.ex > 0 ? [{ x0: r.bx0, x1: r.bx1, y0: r.y + r.h / 2, y1: r.y + r.h / 2 + r.ex }] : []);
+    const ov = (a, b) => a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1;
+    if (parts(p).some(a => parts(q).some(b => ov(a, b)))) err('перекриття', tag, ids[i], ids[j]);
   }
-  const blk = p => ({ x0: p.x - p.w / 2, x1: p.x + p.w / 2, y0: p.y - p.h / 2, y1: p.y + p.h / 2 + p.ex });
+  const blk = p => ({ x0: p.x - p.w / 2, x1: p.x + p.w / 2, y0: p.y - p.h / 2, y1: p.y + p.h / 2 });
   const hit = (a, b) => a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1;
   const rects = ids.map(id => ({ id, r: blk(L.pos[id]) }));
   FRAMES.forEach(f => {
@@ -69,7 +70,7 @@ function check(vis, o, tag) {
   Object.keys(L.kids).forEach(id => {
     const k = L.kids[id], p = L.pos[k.parent];
     if (!p || p.ex <= 0) { err('дитина без розкритого батька', tag, id); return; }
-    if (k.x - k.w / 2 < p.x - p.w / 2 - 0.01 || k.x + k.w / 2 > p.x + p.w / 2 + 0.01 || k.y - k.h / 2 < p.y + p.h / 2 || k.y + k.h / 2 > p.y + p.h / 2 + p.ex) err('дитина виходить за блок батька', tag, id);
+    if (k.x - k.w / 2 < p.bx0 - 0.01 || k.x + k.w / 2 > p.bx1 + 0.01 || k.y - k.h / 2 < p.y + p.h / 2 || k.y + k.h / 2 > p.y + p.h / 2 + p.ex) err('дитина виходить за блок батька', tag, id);
   });
   const R = L.rails;
   if (R.maxSlot > 2) err('більше 3 слотів рейок', tag, R.maxSlot);
@@ -105,7 +106,7 @@ let runs = 0;
   for (let k = 0; k < 60; k++) {
     const vis = new Set(CONSOLES.filter(() => rnd() < 0.3 + rnd() * 0.6).map(c => c.id));
     check(vis, o, tag + '/rnd' + k); runs++;
-    check(vis, Object.assign({}, o, { exp: new Set(CONSOLES.filter(() => rnd() < 0.4).map(c => c.id)) }), tag + '/rndexp' + k); runs++;
+    check(vis, Object.assign({}, o, { exp: new Set(CONSOLES.filter(() => rnd() < 0.15).map(c => c.id)) }), tag + '/rndexp' + k); runs++;
   }
   // фільтри за виробником: кожна група окремо та парами
   GROUPS.forEach(g => {

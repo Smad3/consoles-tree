@@ -424,7 +424,7 @@
       canvas.append(b); nodeEls[c.id] = b;
       if (open) {
         const sb = el('div', 'sub'); sb.style.setProperty('--c', colorOf(c));
-        sb.style.left = (p.x - p.w / 2) + 'px'; sb.style.top = (p.y + d.NH / 2) + 'px'; sb.style.width = p.w + 'px'; sb.style.height = p.ex + 'px';
+        sb.style.left = (p.x - p.w / 2) + 'px'; sb.style.top = (p.y + d.NH / 2) + 'px'; sb.style.width = (p.bx1 - p.bx0) + 'px'; sb.style.height = p.ex + 'px';
         canvas.append(sb); subEls[c.id] = sb;
       }
     });
@@ -447,9 +447,8 @@
     Object.keys(pos).forEach(cid => {
       const p = pos[cid]; if (!p.ex) return;
       const ids = KIDS[cid].map(k => k.id).filter(i => L.kids[i]); if (!ids.length) return;
-      const x0 = p.x - p.w / 2 + 4, last = L.kids[ids[ids.length - 1]], seen = {};
-      let dd = `M${x0} ${p.y + d.NH / 2} V${last.y}`;
-      ids.forEach(i => { const k = L.kids[i]; if (seen[k.row]) return; seen[k.row] = 1; dd += ` M${x0} ${k.y} H${k.x - k.w / 2}`; });
+      const x0 = p.x - p.w / 2 + 4; // коротка гілка від вузла до смуги з картками
+      const dd = `M${x0} ${p.y + d.NH / 2} V${p.y + d.NH / 2 + 8}`;
       kidLines.push(svgEl('path', { d: dd, class: 'kidline', stroke: colorOf(byId[cid]) }));
     });
     kidLines.forEach(l => svg.append(l));
