@@ -201,3 +201,9 @@ body {
 .ticon { vertical-align: -2px; flex: none; }
 .n-year { display: inline-flex; align-items: center; gap: 2px; }
 .chip .ticon { margin-right: 4px; vertical-align: -3px; }
+
+/* піддерево у 2 колонки (макет B): назва в 2 рядки, рік знизу */
+.node.kid.two { flex-direction: column; align-items: flex-start; justify-content: center; gap: 1px; padding: 3px 6px; }
+.node.kid.two .k-name { white-space: normal; font-size: 10px; line-height: 1.15; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; max-width: 100%; }
+.node.kid.two .k-year { margin-right: 0; }
+.node.kid.two .n-badge { top: 4px; transform: none; right: 3px; }

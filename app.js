@@ -437,6 +437,7 @@
       b.style.setProperty('--c', colorOf(par));
       b.title = `${it.name} · ${it.year}${it.note ? ' — ' + it.note : ''}`;
       b.append(el('span', 'k-name', it.name), el('span', 'k-year', it.year), el('span', 'n-badge'));
+      if (k.h > 30) b.classList.add('two');
       const act = ev => { ev.stopPropagation(); select(state.sel === id ? null : id); };
       b.addEventListener('click', act);
       b.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); act(ev); } });
@@ -446,9 +447,9 @@
     Object.keys(pos).forEach(cid => {
       const p = pos[cid]; if (!p.ex) return;
       const ids = KIDS[cid].map(k => k.id).filter(i => L.kids[i]); if (!ids.length) return;
-      const x0 = p.x - p.w / 2 + 7, last = L.kids[ids[ids.length - 1]];
+      const x0 = p.x - p.w / 2 + 4, last = L.kids[ids[ids.length - 1]], seen = {};
       let dd = `M${x0} ${p.y + d.NH / 2} V${last.y}`;
-      ids.forEach(i => { const k = L.kids[i]; dd += ` M${x0} ${k.y} H${k.x - k.w / 2}`; });
+      ids.forEach(i => { const k = L.kids[i]; if (seen[k.row]) return; seen[k.row] = 1; dd += ` M${x0} ${k.y} H${k.x - k.w / 2}`; });
       kidLines.push(svgEl('path', { d: dd, class: 'kidline', stroke: colorOf(byId[cid]) }));
     });
     kidLines.forEach(l => svg.append(l));

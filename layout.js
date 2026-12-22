@@ -4,7 +4,7 @@
   'use strict';
 
   const MINGAP = 40;      // мінімальний вертикальний зазор між блоками однієї колонки
-  const KID_H = 28, KID_GAP = 4, SUB_PAD = 6, KID_INDENT = 14; // дочірні картки під консоллю
+  const KID_H = 28, KID_GAP = 4, SUB_PAD = 6, KID_INDENT = 14, KID2_H = 46, KID2_INDENT = 8; // 1 колонка (телефон) або 2 колонки (комп’ютер) // дочірні картки під консоллю
   const CHIP_H = 14, FRAME_LABEL = 16;
 
   const DIMS = {
@@ -15,11 +15,24 @@
   /* Дочірні елементи: варіації (variants) і аксесуари (ACC). Кожен — окрема картка з власним id. */
   function children(D, c) {
     const out = [];
-    (c.variants || []).forEach((v, i) => out.push({ id: c.id + '~v' + i, parent: c.id, kind: 'v', name: v[0], year: v[1], note: v[2] }));
+    // «клас» консолі: у вузлі лише назва, а всередині всі моделі, разом із оригінальною
+    if ((c.variants || []).length && !c.variants.some(v => String(v[1]) === String(c.year))) out.push({ id: c.id + '~v0', parent: c.id, kind: 'v', name: c.short || c.name, year: String(c.year), note: 'оригінальна модель' });
+    (c.variants || []).forEach((v, i) => out.push({ id: c.id + '~v' + (i + 1), parent: c.id, kind: 'v', name: v[0], year: v[1], note: v[2] }));
     ((D.ACC || {})[c.id] || []).forEach((v, i) => out.push({ id: c.id + '~a' + i, parent: c.id, kind: 'a', name: v[0], year: v[1], note: v[2] }));
     return out;
   }
-  function subHeight(kids) { return kids.length ? SUB_PAD + kids.length * (KID_H + KID_GAP) : 0; }
+    const colsOf = d => (d && d.NW >= 140 ? 2 : 1);
+  /* Сітка дочірніх карток: варіації, потім аксесуари з нового рядка. Повертає клітинки {col,row} і кількість рядків. */
+  function kidGrid(kids, cols) {
+    const cells = []; let row = 0, col = 0, prev = null;
+    kids.forEach(k => {
+      if (prev && prev !== k.kind && col) { row++; col = 0; }
+      cells.push({ col, row }); prev = k.kind;
+      if (++col >= cols) { col = 0; row++; }
+    });
+    return { cells, rows: col ? row + 1 : row };
+  }
+  function subHeight(kids, cols) { cols = cols || 1; if (!kids.length) return 0; const rh = cols > 1 ? KID2_H : KID_H; return SUB_PAD + kidGrid(kids, cols).rows * (rh + KID_GAP); }
   const chipW = label => Math.round(24 + 6.6 * label.length);
 
   /* Відступи рамок за рівнями. Рамка, що повністю містить іншу, завжди більша за неї;
@@ -80,7 +93,7 @@
     lanes.forEach(l => { laneBy[l.id] = l; });
 
     const ex = {};
-    vis.forEach(c => { ex[c.id] = o.exp && o.exp.has(c.id) ? subHeight(children(D, c)) : 0; });
+    vis.forEach(c => { ex[c.id] = o.exp && o.exp.has(c.id) ? subHeight(children(D, c), colsOf(d)) : 0; });
 
     const years = Array.from(new Set(vis.map(c => c.year))).sort((a, b) => a - b);
     const dn = c => c.year + (c.month - 1) / 12;
@@ -149,9 +162,11 @@
     const kids = {};
     vis.forEach(c => {
       if (!ex[c.id]) return;
-      const p = pos[c.id], list = children(D, c);
+      const p = pos[c.id], list = children(D, c), cols = colsOf(d), g = kidGrid(list, cols);
+      const ind = cols > 1 ? KID2_INDENT : KID_INDENT, rh = cols > 1 ? KID2_H : KID_H, tw = p.w - ind, cw = (tw - (cols - 1) * KID_GAP) / cols;
       list.forEach((k, i) => {
-        kids[k.id] = { x: p.x - p.w / 2 + KID_INDENT + (p.w - KID_INDENT) / 2, y: p.y + p.h / 2 + SUB_PAD + i * (KID_H + KID_GAP) + KID_H / 2, w: p.w - KID_INDENT, h: KID_H, parent: c.id, kind: k.kind };
+        const cell = g.cells[i];
+        kids[k.id] = { x: p.x - p.w / 2 + ind + cell.col * (cw + KID_GAP) + cw / 2, y: p.y + p.h / 2 + SUB_PAD + cell.row * (rh + KID_GAP) + rh / 2, w: cw, h: rh, parent: c.id, kind: k.kind, row: cell.row, col: cell.col };
       });
     });
 
@@ -239,7 +254,7 @@
     return { x: minX - pad, y, w: maxX - minX + 2 * pad, h: maxY + pad - y };
   }
 
-  const api = { layout, rails, frameRect, framePads, children, subHeight, chipW, DIMS, MINGAP, FRAME_LABEL, groupOfLane };
+  const api = { layout, rails, frameRect, framePads, children, subHeight, kidGrid, colsOf, chipW, DIMS, MINGAP, FRAME_LABEL, groupOfLane };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.Layout = api;
 })(typeof window !== 'undefined' ? window : this);
