@@ -32,7 +32,7 @@
   const TOTAL = CONSOLES.length + Object.keys(ITEMS).length;
   const nameOf = id => (byId[id] || ITEMS[id]).name;
   const topOf = id => ITEMS[id] ? ITEMS[id].parent : id;
-  const imgOf = id => { const v = IMAGES[id]; return v ? (typeof v === 'string' ? { src: v } : v) : null; };
+  const imgOf = id => { const v = IMAGES[id] || (ITEMS[id] && IMAGES[ITEMS[id].parent + '|' + ITEMS[id].name]); return v ? (typeof v === 'string' ? { src: v } : v) : null; };
 
   // ---------- збереження (localStorage; усе в try/catch) ----------
   let collection = {}, storageOk = true;
@@ -462,7 +462,8 @@
       { const ys = el('span', 'n-year'); ys.append(typeIcon(it.kind === 'a' ? 'accessory' : par.type, '#8b95b0', 12, true), document.createTextNode(' ' + it.year)); meta.append(ys); }
       txt.append(el('span', 'n-name', it.name), meta);
       let th;
-      if (it.kind === 'a') { th = el('span', 'thumb'); th.append(typeIcon('accessory', colorOf(par), 22, false)); } else th = thumbEl(par);
+      if (imgOf(it.id)) th = thumbEl(PSEUDO[it.id]);
+      else if (it.kind === 'a') { th = el('span', 'thumb'); th.append(typeIcon('accessory', colorOf(par), 22, false)); } else th = thumbEl(par);
       b.append(txt, th, el('span', 'n-badge'));
       const act = ev => { ev.stopPropagation(); select(state.sel === id ? null : id); };
       b.addEventListener('click', act);
@@ -587,7 +588,7 @@
     const pi = $('#panel-img'); pi.innerHTML = '';
     pi.append(thumbEl(it ? PSEUDO[id] : c, 'pthumb'));
     const pt = pi.firstChild; pt.style.cssText = 'display:flex;align-items:center;justify-content:center;width:100%;height:100%';
-    const ph = it ? null : imgOf(id);
+    const ph = imgOf(id);
     if (ph && ph.credit) { const cr = el('small', 'credit'); cr.append(document.createTextNode('Фото: ')); if (ph.url) { const a = el('a', null, ph.credit); a.href = ph.url; a.target = '_blank'; a.rel = 'noopener'; cr.append(a); } else cr.append(document.createTextNode(ph.credit)); pi.append(cr); }
     $('#panel-title').textContent = it ? it.name : c.name;
     const lg = $('#panel-logo'); lg.innerHTML = '';
