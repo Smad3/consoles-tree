@@ -32,7 +32,7 @@
   const TOTAL = CONSOLES.length + Object.keys(ITEMS).length;
   const nameOf = id => (byId[id] || ITEMS[id]).name;
   const topOf = id => ITEMS[id] ? ITEMS[id].parent : id;
-  const imgOf = id => { const v = IMAGES[id] || (ITEMS[id] && IMAGES[ITEMS[id].parent + '|' + ITEMS[id].name]); return v ? (typeof v === 'string' ? { src: v } : v) : null; };
+  const imgOf = id => { const it0 = ITEMS[id], p0 = it0 && byId[it0.parent]; const v = IMAGES[id] || (it0 && (IMAGES[it0.parent + '|' + it0.name] || (it0.kind === 'v' && (it0.name === p0.name || it0.name === p0.short) && IMAGES[it0.parent]))); return v ? (typeof v === 'string' ? { src: v } : v) : null; };
 
   // ---------- збереження (localStorage; усе в try/catch) ----------
   let collection = {}, storageOk = true;
@@ -463,7 +463,7 @@
       txt.append(el('span', 'n-name', it.name), meta);
       let th;
       if (imgOf(it.id)) th = thumbEl(PSEUDO[it.id]);
-      else if (it.kind === 'a') { th = el('span', 'thumb'); th.append(typeIcon('accessory', colorOf(par), 22, false)); } else th = thumbEl(par);
+      else { th = el('span', 'thumb'); th.append(typeIcon(it.kind === 'a' ? 'accessory' : par.type, colorOf(par), 22, false)); } // без власного фото не підставляємо фото батьківської консолі
       b.append(txt, th, el('span', 'n-badge'));
       const act = ev => { ev.stopPropagation(); select(state.sel === id ? null : id); };
       b.addEventListener('click', act);
@@ -573,10 +573,23 @@
   const compatHtml = v => v.compat ? `<h3>Compatibility</h3><dl class="compat">${v.compat.map(([k, t]) => `<dt>${esc(k)}</dt><dd>${esc(t)}</dd>`).join('')}</dl>` : '';
   const srcHtml = v => v.src ? `<p class="srcs"><small>Джерела: ${v.src.map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join(' · ')}</small></p>` : '';
   // порівняння моделей основної консолі: плюси/мінуси та ціна кожної версії
+  // таблиця порівняння: моделі в колонках; рядки — рік, характеристики (якщо відомі), ціна
+  function tableHtml(c) {
+    const vs = KIDS[c.id].filter(k => k.kind === 'v');
+    if (vs.length < 2) return '';
+    const vd = k => VARDATA[c.id + '|' + k.name] || {};
+    const keys = []; vs.forEach(k => Object.keys(vd(k).specs || {}).forEach(x => { if (!keys.includes(x)) keys.push(x); }));
+    const row = (label, f) => `<tr><th>${esc(label)}</th>${vs.map(k => `<td>${f(k)}</td>`).join('')}</tr>`;
+    let h = `<tr><th></th>${vs.map(k => `<th class="mh">${link(k.id)}</th>`).join('')}</tr>` + row('Рік', k => esc(k.year));
+    if (!keys.length) h += row('Примітка', k => esc(k.note || '—'));
+    keys.forEach(x => { h += row(x, k => esc((vd(k).specs || {})[x] || '—')); });
+    if (vs.some(k => vd(k).market)) h += row('Типова ціна', k => vd(k).market ? money(vd(k).market.loose) : '—') + row('Діапазон', k => vd(k).market ? money(vd(k).market.range[0]) + ' – ' + money(vd(k).market.range[1]) : '—');
+    return `<h3>Таблиця порівняння</h3><div class="cmp-t"><table>${h}</table></div>`;
+  }
   function compareHtml(c) {
     const rows = KIDS[c.id].filter(k => k.kind === 'v' && VARDATA[c.id + '|' + k.name]);
-    if (!rows.length) return '';
-    return '<h3>Порівняння моделей</h3>' + rows.map(k => {
+    if (!rows.length) return tableHtml(c);
+    return tableHtml(c) + '<h3>Плюси й мінуси моделей</h3>' + rows.map(k => {
       const v = VARDATA[c.id + '|' + k.name], m = v.market;
       return `<div class="cmp"><div class="cmp-h">${link(k.id)} <span class="vy">· ${esc(k.year)}</span></div>${v.spec ? `<small>${esc(v.spec)}</small>` : ''}${prosCons(v)}` +
         (m ? `<div class="cmp-p">${money(m.range[0])} – ${money(m.range[1])} <span>типова ${money(m.loose)} · ${m.date.split('-').reverse().join('.')}</span></div>` : '') + '</div>';
@@ -629,7 +642,7 @@
     });
     const works = (c.works || []).map(w => link(w));
     const standalone = EDGES.filter(e => e.type === 'with' && e.b === id).map(e => link(e.a));
-    $('#panel-body').innerHTML = priceHtml(c, id, null, compareHtml(c) !== '') + compareHtml(c) +
+    $('#panel-body').innerHTML = priceHtml(c, id, null, KIDS[id].some(k => VARDATA[id + '|' + k.name] && VARDATA[id + '|' + k.name].market)) + compareHtml(c) +
       section('Варіації', KIDS[id].filter(k => k.kind === 'v').map(kidLi)) + section('Аксесуари', KIDS[id].filter(k => k.kind === 'a').map(kidLi)) +
       section('Окремі аксесуари', standalone) + section('Працює з', works) + section('Попередник', prev) + section('Наступник', next) +
       section('Спільне походження', orig) + section('Конкуренти покоління', comp) + section('Зворотна сумісність', compat);

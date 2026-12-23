@@ -113,7 +113,63 @@ const IMAGES = {
   steamcontroller: wp('Steam-controllers.jpg', '6a'),
   gw: wp('Game&watch-donkey-kong-2.jpg', '95'),
   'ds|Nintendo DS': wp('Nintendo-DS-Fat-Blue.png', 'a3'),
-  'ds|DS Lite': wp('Nintendo-DS-Lite-Black-Open.png', '56')
+  'ds|DS Lite': wp('Nintendo-DS-Lite-Black-Open.png', '56'),
+  'famicom|Famicom Disk System': wp('Nintendo-Famicom-Disk-System.png', 'f4'),
+  'famicom|Zapper': wp('Nintendo-Entertainment-System-NES-Zapper-Gray-R.jpg', '04'),
+  'famicom|Power Glove': wp('NES-Power-Glove.jpg', 'd3'),
+  'sms|Light Phaser': wp('SMS-Light-Phaser.jpg', '2b'),
+  'genesis|32X': wp('Sega-Genesis-32X-01.jpg', 'f2'),
+  'genesis|Sega CD / Mega-CD': wp('Sega-CD-Model1-Set.jpg', '1f'),
+  'genesis|Power Base Converter': wp('Sega-Genesis-Power-Base-Converter.jpg', '87'),
+  'gb|Super Game Boy': wp('Nintendo-Super-Game-Boy.jpg', '3e'),
+  'gb|Game Boy Camera': wp('Game-Boy-Camera.jpg', '5a'),
+  'snes|Super Scope': wp('Nintendo-SNES-Super-Scope-L.jpg', 'ad'),
+  'snes|SNES Mouse': wp('SNES-Mouse-and-Pad.jpg', '3f'),
+  'snes|Super Game Boy': wp('Nintendo-Super-Game-Boy.jpg', '3e'),
+  'snes|Satellaview': wp('Satellaview.jpg', '0e'),
+  'jaguar|Jaguar CD': wp('Atari-Jaguar-CD-wController.jpg', '2a'),
+  'saturn|3D Control Pad': wp('Sega-Saturn-3D-Controller.jpg', 'b8'),
+  'ps1|Memory Card': wp('PSX-Memory-Card.png', 'ee'),
+  'ps1|PocketStation': wp('Sony-PocketStation.jpg', 'cc'),
+  'n64|Controller Pak': wp('Nintendo-64-Controller-Pak.jpg', '9c'),
+  'n64|Rumble Pak': wp('Nintendo-64-Rumble-Pak.jpg', '07'),
+  'n64|Expansion Pak': wp('Nintendo-64-Memory-Expansion-Pak.jpg', '47'),
+  'n64|64DD': wp('64DD-Bare.jpg', '51'),
+  'dc|VMU': wp('Sega-Dreamcast-VMU.png', '98'),
+  'dc|Jump Pack': wp('Dreamcast-Jump-Pack.jpg', 'f6'),
+  'ps2|DualShock 2': wp('DualShock 2.jpg', '7f'),
+  'ps2|Network Adaptor': wp('Sony-PlayStation-2-Network-Adaptor-Front.jpg', 'c2'),
+  'ps2|EyeToy': wp('PS2-Eyetoy.jpg', '8e'),
+  'gba|Wireless Adapter': wp('Game-Boy-Advance-Wireless-Adapter.jpg', '16'),
+  'gc|WaveBird': wp('Nintendo-GameCube-Wavebird-Silver.jpg', '91'),
+  'gc|Game Boy Player': wp('GameCube-Game-Boy-Player.jpg', '50'),
+  'wii|MotionPlus': wp('Wiimote-with-Motionplus-Attach.jpg', '5c'),
+  'xbox|Controller S': wp('Xbox-Controller-S-BR.jpg', '66'),
+  'x360|Wireless Controller': wp('Xbox-360-Controller-Black.png', '60'),
+  'x360|HD DVD Drive': wp('Microsoft-Xbox-360-HD-DVD-Drive-Front.jpg', 'ed'),
+  'ps4|DualShock 4': wp('Sony-PlayStation-4-PS4-DualShock-4.png', 'a8'),
+  'switch|Pro Controller': wp('Nintendo-Switch-Pro-Controller-FL.jpg', 'd5'),
+  'switch|Joy-Con': wp('Nintendo-Switch-JoyCon-Grip-FL.jpg', '9c'),
+  'wiiu|Wii U Pro Controller': wp('Nintendo-Wii-U-Pro-Controller-Black.jpg', '74'),
+  'ps2|PS2 Slim (SCPH-90000)': wp('PS2-slim-console.png', '29'),
+  'ps3|Slim': wp('PS3-slim-console.png', '40'),
+  'ps3|Super Slim': wp('Sony-PlayStation-PS3-SuperSlim-Console-FL.jpg', '9d'),
+  'ps4|Pro': wp('Sony-PlayStation4-Pro-Console-FL.png', '86'),
+  'xone|Xbox One X': wp('Microsoft-Xbox-One-X-Console-01.jpg', '49'),
+  '3ds|3DS XL': wp('Nintendo-3DS-XL-angled.png', 'f0'),
+  '3ds|2DS': wp('Nintendo-2DS-angle.jpg', '14'),
+  'gba|Game Boy Advance SP': wp('Gameboy-Advance-SP-Mk2.jpg', '2d'),
+  'psp|PSP Go': wp('PSP-Go-FL-Open.png', '14'),
+  'vita|PlayStation TV': wp('PlayStation-TV-FL.jpg', 'c7'),
+  'vita|PCH-2000': wp('PlayStation-Vita-2001-FL.jpg', 'c1'),
+  'ps1|PS one': wp('Sony-PSone-Console-FL.png', '2b'),
+  'ps1|SCPH-1000': wp('PlayStation-SCPH-1000-with-Controller.jpg', '60'),
+  'a5200|4-port': wp('Atari-5200-4-Port-Console-FL.jpg', '06'),
+  'a2600|Atari 2600 Jr.': wp('Atari-2600-Jr-Console-01.jpg', 'a8'),
+  'a2600|Darth Vader': wp('Atari-2600-Vader-FL.jpg', '0f'),
+  'a2600|Чотири перемикачі': wp('Atari-2600-Four-Switch-Black-Console-01.jpg', '74'),
+  'a2600|«Heavy Sixer»': wp('Atari-2600-Six-Switch-Console-01.jpg', 'a6'),
+  'intv|Intellivision II': wp('Intellivision-II-Console-Set.jpg', '34')
   // власне фото: ps1: 'img/ps1.webp' або { src: 'img/ps1.webp', credit: 'Автор / ліцензія', url: 'https://…' }
 };
 
@@ -524,18 +580,20 @@ const MARKET = {
 };
 
 /* Докладні дані моделей (варіацій) і аксесуарів. Ключ: «id консолі|назва елемента».
-   desc: розгорнутий опис; spec: короткі характеристики; pros/cons: переваги й недоліки;
+   desc: розгорнутий опис; spec: короткі характеристики; specs: таблиця характеристик {назва: значення}; pros/cons: переваги й недоліки;
    compat (для аксесуарів): [[що, з чим]]; market: ціни саме цієї версії (як у MARKET); src: джерела фактів.
    Поки заповнено пілот для Nintendo DS; решта елементів показує стару коротку примітку. */
 const PC = 'https://www.pricecharting.com/game/nintendo-ds/';
 const VARDATA = {
   'ds|Nintendo DS': {
+    specs: { 'Слот GBA': 'так', 'Камери': 'ні', 'Слот SD': 'ні' },
     desc: 'Перша модель NTR-001 (2004): масивний корпус із ребрами на оболонці, слот Game Boy Advance, коротший і тонший стилус. Екрани темніші, ніж у DS Lite, а батарея працює трохи менше.',
     pros: ['Слот для картриджів Game Boy Advance', 'Запускає всі ігри DS'],
     cons: ['Найбільш громіздка з моделей', 'Темніші екрани, ніж у DS Lite', 'Трохи коротша робота від батареї, ніж у DS Lite'],
     market: { loose: 45.50, range: [16.5, 115], date: '2025-10-21', src: PC + 'platinum-ds-system', what: 'Platinum DS (мало продажів, дані застарілі)' },
     src: [['ConsoleMods: відмінності моделей NDS', 'https://consolemods.org/wiki/NDS:Model_Differences']] },
   'ds|DS Lite': {
+    specs: { 'Екран': '3″', 'Вага': '218 г', 'Батарея, низька яскравість': '15–19 год', 'Батарея, висока яскравість': '5–8 год', 'Слот GBA': 'так (вужчий)', 'Камери': 'ні', 'Слот SD': 'ні' },
     desc: 'Компактніша модель USG-001 (2006): без ребер на корпусі, довший стилус, яскравіші екрани й довша робота від батареї. Слот Game Boy Advance лишився, але вужчий.',
     spec: 'Екран 3″ · 218 г · батарея 15–19 год (низька яскравість), 5–8 год (висока)',
     pros: ['Слот Game Boy Advance', 'Найтриваліша батарея серед усіх моделей', 'Яскравіші екрани, ніж в оригіналу'],
@@ -543,6 +601,7 @@ const VARDATA = {
     market: { loose: 60.00, range: [30, 99.95], date: '2026-11-28', src: PC + 'black-nintendo-ds-lite', what: 'DS Lite (чорна)' },
     src: [['ConsoleMods: відмінності моделей NDS', 'https://consolemods.org/wiki/NDS:Model_Differences'], ['Kotaku: DSi LL проти DSi та DS Lite', 'https://kotaku.com/how-does-the-dsi-ll-compare-to-the-dsi-and-ds-lite-5392444']] },
   'ds|DSi': {
+    specs: { 'Екран': '3,2″', 'Вага': '214 г', 'Батарея, низька яскравість': '9–14 год', 'Батарея, висока яскравість': '3–5 год', 'Слот GBA': 'ні', 'Камери': '2', 'Слот SD': 'так' },
     desc: 'Модель TWL-001 (2008): тонша й квадратніша, з двома камерами (передньою та задньою) та слотом SD. Має швидший процесор, більше пам’яті й покращений Wi-Fi, підтримує DSiWare, але більшість DSi-програм прив’язані до регіону. Слота GBA немає.',
     spec: 'Екран 3,2″ · 214 г · батарея 9–14 год (низька яскравість), 3–5 год (висока)',
     pros: ['Дві камери й слот SD', 'Магазин DSiWare', 'Найлегша та найтонша з моделей', 'Зарядка близько 2,5 години'],
@@ -550,6 +609,7 @@ const VARDATA = {
     market: { loose: 66.24, range: [31, 115], date: '2026-12-02', src: PC + 'black-nintendo-dsi-system', what: 'DSi (чорна, Launch Edition)' },
     src: [['ConsoleMods: відмінності моделей NDS', 'https://consolemods.org/wiki/NDS:Model_Differences'], ['Kotaku: DSi LL проти DSi та DS Lite', 'https://kotaku.com/how-does-the-dsi-ll-compare-to-the-dsi-and-ds-lite-5392444']] },
   'ds|DSi XL': {
+    specs: { 'Екран': '4,2″ (IPS)', 'Вага': '314 г', 'Батарея, низька яскравість': '13–17 год', 'Батарея, висока яскравість': '4–5 год', 'Слот GBA': 'ні', 'Камери': '2', 'Слот SD': 'так' },
     desc: 'Збільшена модель UTL-001 (у Японії вона мала назву DSi LL): обидва екрани IPS із кращими кутами огляду, кольорами й яскравістю. Петля фіксується під кутом 120°, динаміки гучніші, а батарея тримає довше, ніж у DSi.',
     spec: 'Екран 4,2″ · 314 г · батарея 13–17 год (низька яскравість), 4–5 год (висока)',
     pros: ['Найбільші екрани IPS', 'Гучніші динаміки', 'Довша батарея, ніж у DSi', 'Камери, слот SD і DSiWare'],

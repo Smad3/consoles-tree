@@ -232,3 +232,10 @@ body {
 .cmp-p { font-size: 12px; margin-top: 4px; } .cmp-p span { color: #8b95b0; }
 .srcs { margin: 6px 0; line-height: 1.4; }
 @media (max-width: 700px) { .pc { grid-template-columns: 1fr; } }
+.cmp-t { overflow-x: auto; margin: 4px 0 10px; border: 1px solid #2a3350; border-radius: 8px; }
+.cmp-t table { border-collapse: collapse; font-size: 11.5px; width: 100%; }
+.cmp-t th, .cmp-t td { padding: 5px 8px; border-bottom: 1px solid #1c2440; text-align: left; vertical-align: top; }
+.cmp-t tr:last-child th, .cmp-t tr:last-child td { border-bottom: 0; }
+.cmp-t th:first-child { color: #8b95b0; font-weight: 500; white-space: nowrap; position: sticky; left: 0; background: #0f1426; }
+.cmp-t th.mh { font-weight: 600; min-width: 84px; }
+.cmp-t td { min-width: 84px; }
