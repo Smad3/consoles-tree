@@ -37,6 +37,12 @@
   // ---------- збереження (localStorage; усе в try/catch) ----------
   let collection = {}, storageOk = true;
   try { collection = JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; } catch (e) { storageOk = false; collection = {}; }
+  // позначка з піддерева «підіймається» на основну консоль: є вдома (own) сильніше за «хочу» (want)
+  function derived(id) {
+    const ks = (typeof KIDS !== 'undefined' && KIDS[id]) || []; let r = null;
+    for (const k of ks) { if (collection[k.id] === 'own') return 'own'; if (collection[k.id] === 'want') r = 'want'; }
+    return r;
+  }
   function saveCollection() { try { localStorage.setItem(STORE_KEY, JSON.stringify(collection)); } catch (e) { storageOk = false; } }
   function loadView() {
     const v = { mode: 'compact', wide: true, zoom: 100, frames: 'all', frameStyle: 'boxes' };
@@ -69,7 +75,7 @@
   function passes(c) {
     if (!state.makers.has(makerKey(c)) || !state.types.has(c.type)) return false;
     if (c.year < state.from || c.year > state.to) return false;
-    return state.coll === 'all' || (state.coll === 'none' ? !collection[c.id] : collection[c.id] === state.coll);
+    return state.coll === 'all' || (state.coll === 'none' ? !collection[c.id] && !derived(c.id) : collection[c.id] === state.coll || derived(c.id) === state.coll);
   }
 
   // ---------- іконки ----------
@@ -497,6 +503,8 @@
       nd.classList.toggle('sel', id === sel);
       nd.classList.toggle('own', collection[id] === 'own');
       nd.classList.toggle('want', collection[id] === 'want');
+      const dv = !collection[id] && !id.includes('~') ? derived(id) : null;
+      nd.classList.toggle('down', dv === 'own'); nd.classList.toggle('dwant', dv === 'want');
       const sb = subEls[id];
       if (sb) { sb.classList.toggle('sdim', !!sel && !rel.has(id)); sb.classList.toggle('sel', id === sel); }
     });
@@ -536,8 +544,8 @@
   const ebayUrl = q => `https://www.ebay.com/sch/i.html?_nkw=${encodeURIComponent(q)}&LH_Sold=1&LH_Complete=1`;
 
   // блок цін: оригінальна ціна + ринок зараз із порогами вигідності
-  function priceHtml(c, id) {
-    const m = MARKET[id];
+  function priceHtml(c, id, mk, perModel) {
+    const m = mk || MARKET[id];
     let h = c.price ? `<div class="price"><b>Оригінальна ціна:</b> ${esc(c.price)}</div>` : '';
     if (m) {
       const L0 = m.loose, t = [0.6, 0.85, 1.25].map(f => L0 * f);
@@ -551,12 +559,28 @@
           <div class="t t4"><b>Задорого</b><span>від ${money(t[2])}</span></div>
         </div>
         <small>Станом на ${d} (дата найсвіжішого продажу). Джерело: <a href="${m.src}" target="_blank" rel="noopener">PriceCharting ↗</a> — продані лоти eBay, USD. Пороги — моя оцінка від типової ціни (60 / 85 / 125 %), не гарантія.</small></div>`;
+    } else if (perModel) {
+      h += '<div class="price"><small>Ціни окремо для кожної моделі: див. «Порівняння моделей» нижче.</small></div>';
     } else {
       h += `<div class="price"><small>Актуальні ціни для цього елемента ще не зібрано. <a href="${ebayUrl(c.ebay || c.name)}" target="_blank" rel="noopener">Продані лоти на eBay ↗</a></small></div>`;
     }
     return h;
   }
   const kidLi = k => `${link(k.id)} <span class="vy">· ${esc(k.year)}</span>${k.note ? ' — ' + esc(k.note) : ''}`;
+
+  const prosCons = v => (v.pros || v.cons) ? `<div class="pc"><ul class="pro">${(v.pros || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul><ul class="con">${(v.cons || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : '';
+  const compatHtml = v => v.compat ? `<h3>Compatibility</h3><dl class="compat">${v.compat.map(([k, t]) => `<dt>${esc(k)}</dt><dd>${esc(t)}</dd>`).join('')}</dl>` : '';
+  const srcHtml = v => v.src ? `<p class="srcs"><small>Джерела: ${v.src.map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join(' · ')}</small></p>` : '';
+  // порівняння моделей основної консолі: плюси/мінуси та ціна кожної версії
+  function compareHtml(c) {
+    const rows = KIDS[c.id].filter(k => k.kind === 'v' && VARDATA[c.id + '|' + k.name]);
+    if (!rows.length) return '';
+    return '<h3>Порівняння моделей</h3>' + rows.map(k => {
+      const v = VARDATA[c.id + '|' + k.name], m = v.market;
+      return `<div class="cmp"><div class="cmp-h">${link(k.id)} <span class="vy">· ${esc(k.year)}</span></div>${v.spec ? `<small>${esc(v.spec)}</small>` : ''}${prosCons(v)}` +
+        (m ? `<div class="cmp-p">${money(m.range[0])} – ${money(m.range[1])} <span>типова ${money(m.loose)} · ${m.date.split('-').reverse().join('.')}</span></div>` : '') + '</div>';
+    }).join('') + '<p class="srcs"><small>Ціни по кожній моделі: PriceCharting (продані лоти eBay, USD); деталі й джерела фактів — у картці моделі.</small></p>';
+  }
 
   function renderPanel(id) {
     const it = ITEMS[id], c = it ? byId[it.parent] : byId[id];
@@ -582,7 +606,12 @@
 
     if (it) {
       const sibs = KIDS[c.id].filter(k => k.id !== id && k.kind === it.kind).map(kidLi);
-      $('#panel-body').innerHTML = priceHtml({ ebay: c.name + ' ' + it.name, name: it.name }, id) +
+      const vd = VARDATA[c.id + '|' + it.name];
+      if (vd) $('#panel-desc').textContent = vd.desc;
+      $('#panel-body').innerHTML = (vd && vd.spec ? `<div class="price"><b>Характеристики:</b> ${esc(vd.spec)}</div>` : '') +
+        (vd ? prosCons(vd) + compatHtml(vd) : '') +
+        priceHtml({ ebay: c.name + ' ' + it.name, name: it.name }, id, vd && vd.market) +
+        (vd ? srcHtml(vd) : '') +
         section('Належить', [link(c.id)]) + section(it.kind === 'a' ? 'Інші аксесуари' : 'Інші варіації', sibs);
       return;
     }
@@ -599,7 +628,7 @@
     });
     const works = (c.works || []).map(w => link(w));
     const standalone = EDGES.filter(e => e.type === 'with' && e.b === id).map(e => link(e.a));
-    $('#panel-body').innerHTML = priceHtml(c, id) +
+    $('#panel-body').innerHTML = priceHtml(c, id, null, compareHtml(c) !== '') + compareHtml(c) +
       section('Варіації', KIDS[id].filter(k => k.kind === 'v').map(kidLi)) + section('Аксесуари', KIDS[id].filter(k => k.kind === 'a').map(kidLi)) +
       section('Окремі аксесуари', standalone) + section('Працює з', works) + section('Попередник', prev) + section('Наступник', next) +
       section('Спільне походження', orig) + section('Конкуренти покоління', comp) + section('Зворотна сумісність', compat);

@@ -3,7 +3,7 @@ const fs = require('fs'), vm = require('vm'), path = require('path');
 const Layout = require('./layout.js');
 
 const src = fs.readFileSync(path.join(__dirname, 'data.js'), 'utf8');
-const D = vm.runInNewContext(src + ';({CONSOLES,LANES,GROUPS,FRAMES,SUCC,ORIG,COMP,MAKERS,TYPES,IMAGES,MEDIA_NAMES,ACC,LOGOS,MARKET})');
+const D = vm.runInNewContext(src + ';({CONSOLES,LANES,GROUPS,FRAMES,SUCC,ORIG,COMP,MAKERS,TYPES,IMAGES,MEDIA_NAMES,ACC,LOGOS,MARKET,VARDATA})');
 const ICONS = vm.runInNewContext(fs.readFileSync(path.join(__dirname, 'icons.js'), 'utf8') + ';ICONS');
 const { CONSOLES, LANES, GROUPS, FRAMES, SUCC, ORIG, COMP, MAKERS } = D;
 
@@ -45,6 +45,17 @@ FRAMES.forEach(f => {
   if (!D.MEDIA_NAMES[f.media]) err('немає назви носія в MEDIA_NAMES', f.media);
   f.members.forEach(m => { if (!by[m]) err('учасник рамки', f.id, m); });
   for (let i = 1; i < f.members.length; i++) if (dn(by[f.members[i]]) < dn(by[f.members[0]])) err('порядок у рамці', f.id);
+});
+
+// ---- докладні дані моделей ----
+Object.keys(D.VARDATA).forEach(k => {
+  const [cid, nm] = k.split('|'), c = D.CONSOLES.find(x => x.id === cid);
+  if (!c) return err('VARDATA: невідома консоль', k);
+  const known = (c.variants || []).map(v => v[0]).concat((D.ACC[cid] || []).map(a => a[0]));
+  if (!known.includes(nm)) err('VARDATA: немає такої моделі/аксесуара', k);
+  const v = D.VARDATA[k], m = v.market;
+  if (!v.desc) err('VARDATA: немає опису', k);
+  if (m && !(m.loose > 0 && m.range[0] <= m.range[1] && /^\d{4}-\d\d-\d\d$/.test(m.date) && /^https:/.test(m.src))) err('VARDATA: поганий market', k);
 });
 
 // ---- розкладка: повний набір + випадкові підмножини ----

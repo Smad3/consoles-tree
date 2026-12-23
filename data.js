@@ -485,8 +485,51 @@ const MARKET = {
   xsx: { loose: 784.85, range: [650, 890], date: '2026-12-14', src: 'https://www.pricecharting.com/game/xbox-series-x/xbox-series-x-1tb-console', what: 'Xbox Series X 1 ТБ' },
   ps5: { loose: 560.41, range: [375, 800], date: '2026-12-12', src: 'https://www.pricecharting.com/game/playstation-5/playstation-5-console-disc-version', what: 'PS5 (з дисководом)' },
   odyssey: { loose: 57.34, range: [18.5, 135.99], date: '2026-08-29', src: 'https://www.pricecharting.com/game/magnavox-odyssey-2/magnavox-odyssey-2-console', what: 'Magnavox Odyssey 2' },
-  ds: { loose: 60.0, range: [30, 99.95], date: '2026-11-28', src: 'https://www.pricecharting.com/game/nintendo-ds/black-nintendo-ds-lite', what: 'DS Lite (чорна)' },
   switch: { loose: 147.48, range: [115, 280], date: '2026-12-13', src: 'https://www.pricecharting.com/game/nintendo-switch/nintendo-switch-with-gray-joy-con', what: 'Switch (v1, сірі Joy-Con)' },
   steamdeck: { loose: 502.98, range: [415, 550], date: '2026-09-25', src: 'https://www.pricecharting.com/game/pc-games/steam-deck-512-gb', what: 'Steam Deck LCD 512 ГБ' },
   switch2: { loose: 419.99, range: [333, 455], date: '2026-12-20', src: 'https://www.pricecharting.com/game/nintendo-switch-2/nintendo-switch-2-console', what: 'Switch 2' }
+};
+
+/* Докладні дані моделей (варіацій) і аксесуарів. Ключ: «id консолі|назва елемента».
+   desc: розгорнутий опис; spec: короткі характеристики; pros/cons: переваги й недоліки;
+   compat (для аксесуарів): [[що, з чим]]; market: ціни саме цієї версії (як у MARKET); src: джерела фактів.
+   Поки заповнено пілот для Nintendo DS; решта елементів показує стару коротку примітку. */
+const PC = 'https://www.pricecharting.com/game/nintendo-ds/';
+const VARDATA = {
+  'ds|Nintendo DS': {
+    desc: 'Перша модель NTR-001 (2004): масивний корпус із ребрами на оболонці, слот Game Boy Advance, коротший і тонший стилус. Екрани темніші, ніж у DS Lite, а батарея працює трохи менше.',
+    pros: ['Слот для картриджів Game Boy Advance', 'Запускає всі ігри DS'],
+    cons: ['Найбільш громіздка з моделей', 'Темніші екрани, ніж у DS Lite', 'Трохи коротша робота від батареї, ніж у DS Lite'],
+    market: { loose: 45.50, range: [16.5, 115], date: '2025-10-21', src: PC + 'platinum-ds-system', what: 'Platinum DS (мало продажів, дані застарілі)' },
+    src: [['ConsoleMods: відмінності моделей NDS', 'https://consolemods.org/wiki/NDS:Model_Differences']] },
+  'ds|DS Lite': {
+    desc: 'Компактніша модель USG-001 (2006): без ребер на корпусі, довший стилус, яскравіші екрани й довша робота від батареї. Слот Game Boy Advance лишився, але вужчий.',
+    spec: 'Екран 3″ · 218 г · батарея 15–19 год (низька яскравість), 5–8 год (висока)',
+    pros: ['Слот Game Boy Advance', 'Найтриваліша батарея серед усіх моделей', 'Яскравіші екрани, ніж в оригіналу'],
+    cons: ['Без камер і слота SD (вони з’явилися в DSi)', 'Екран 3″, менший за DSi та DSi XL', 'Зарядка близько 3 годин'],
+    market: { loose: 60.00, range: [30, 99.95], date: '2026-11-28', src: PC + 'black-nintendo-ds-lite', what: 'DS Lite (чорна)' },
+    src: [['ConsoleMods: відмінності моделей NDS', 'https://consolemods.org/wiki/NDS:Model_Differences'], ['Kotaku: DSi LL проти DSi та DS Lite', 'https://kotaku.com/how-does-the-dsi-ll-compare-to-the-dsi-and-ds-lite-5392444']] },
+  'ds|DSi': {
+    desc: 'Модель TWL-001 (2008): тонша й квадратніша, з двома камерами (передньою та задньою) та слотом SD. Має швидший процесор, більше пам’яті й покращений Wi-Fi, підтримує DSiWare, але більшість DSi-програм прив’язані до регіону. Слота GBA немає.',
+    spec: 'Екран 3,2″ · 214 г · батарея 9–14 год (низька яскравість), 3–5 год (висока)',
+    pros: ['Дві камери й слот SD', 'Магазин DSiWare', 'Найлегша та найтонша з моделей', 'Зарядка близько 2,5 години'],
+    cons: ['Немає слота Game Boy Advance', 'Найкоротша робота від батареї', 'Більшість DSi-програм прив’язані до регіону'],
+    market: { loose: 66.24, range: [31, 115], date: '2026-12-02', src: PC + 'black-nintendo-dsi-system', what: 'DSi (чорна, Launch Edition)' },
+    src: [['ConsoleMods: відмінності моделей NDS', 'https://consolemods.org/wiki/NDS:Model_Differences'], ['Kotaku: DSi LL проти DSi та DS Lite', 'https://kotaku.com/how-does-the-dsi-ll-compare-to-the-dsi-and-ds-lite-5392444']] },
+  'ds|DSi XL': {
+    desc: 'Збільшена модель UTL-001 (у Японії вона мала назву DSi LL): обидва екрани IPS із кращими кутами огляду, кольорами й яскравістю. Петля фіксується під кутом 120°, динаміки гучніші, а батарея тримає довше, ніж у DSi.',
+    spec: 'Екран 4,2″ · 314 г · батарея 13–17 год (низька яскравість), 4–5 год (висока)',
+    pros: ['Найбільші екрани IPS', 'Гучніші динаміки', 'Довша батарея, ніж у DSi', 'Камери, слот SD і DSiWare'],
+    cons: ['Найважча й найбільша з моделей', 'Немає слота Game Boy Advance'],
+    market: { loose: 113.35, range: [73, 185], date: '2026-08-13', src: PC + 'nintendo-dsi-xl-black', what: 'DSi XL (чорна)' },
+    src: [['ConsoleMods: відмінності моделей NDS', 'https://consolemods.org/wiki/NDS:Model_Differences'], ['Kotaku: DSi LL проти DSi та DS Lite', 'https://kotaku.com/how-does-the-dsi-ll-compare-to-the-dsi-and-ds-lite-5392444']] },
+  'ds|Wi-Fi USB Connector': {
+    desc: 'USB-адаптер, який вмикається в комп’ютер із широкосмуговим інтернетом і дає змогу DS виходити в мережу через ПК (Nintendo Wi-Fi Connection). Нині знятий з виробництва.',
+    compat: [
+      ['Консолі', 'Nintendo DS і DS Lite; Wii. Джерела розходяться щодо DSi і 3DS: Wikipedia називає їх сумісними, але в тій самій статті сказано, що автентифікація обмежує адаптер консолями DS і Wii'],
+      ['Комп’ютер', 'Windows XP; пізніше вийшли драйвери для Vista. Офіційної підтримки Windows 7 і новіших немає, драйвери можуть працювати в режимі сумісності'],
+      ['Інші ОС', 'У Linux і BSD може працювати як звичайний USB Wi-Fi адаптер із відповідними драйверами'],
+      ['Обмеження', 'Майже немає налаштувань; конфлікт із мережами 192.168.0.x та 192.168.1.x; несумісний з деякими брандмауерами (ZoneAlarm, Windows Live OneCare)']],
+    market: { loose: 21.21, range: [18, 24.99], date: '2023-12-20', src: PC + 'wifi-usb-connector', what: 'Wi-Fi USB Connector (лише 2 продажі, дані застарілі)' },
+    src: [['Wikipedia: Nintendo Wi-Fi USB Connector', 'https://en.wikipedia.org/wiki/Nintendo_Wi-Fi_USB_Connector']] }
 };
