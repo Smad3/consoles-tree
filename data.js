@@ -618,6 +618,11 @@ const VARDATA = {
     src: [['ConsoleMods: відмінності моделей NDS', 'https://consolemods.org/wiki/NDS:Model_Differences'], ['Kotaku: DSi LL проти DSi та DS Lite', 'https://kotaku.com/how-does-the-dsi-ll-compare-to-the-dsi-and-ds-lite-5392444']] },
   'ds|Wi-Fi USB Connector': {
     desc: 'USB-адаптер, який вмикається в комп’ютер із широкосмуговим інтернетом і дає змогу DS виходити в мережу через ПК (Nintendo Wi-Fi Connection). Нині знятий з виробництва.',
+    fits: [
+      ['Nintendo DS', 'yes', 'Nintendo називає адаптер сумісним з DS'],
+      ['DS Lite', 'yes', ''],
+      ['DSi', 'partial', 'Wikipedia згадує DSi, але в тій самій статті обмеження стосується лише DS і Wii'],
+      ['DSi XL', 'partial', 'те саме, що для DSi']],
     compat: [
       ['Консолі', 'Nintendo DS і DS Lite; Wii. Джерела розходяться щодо DSi і 3DS: Wikipedia називає їх сумісними, але в тій самій статті сказано, що автентифікація обмежує адаптер консолями DS і Wii'],
       ['Комп’ютер', 'Windows XP; пізніше вийшли драйвери для Vista. Офіційної підтримки Windows 7 і новіших немає, драйвери можуть працювати в режимі сумісності'],
@@ -626,3 +631,17 @@ const VARDATA = {
     market: { loose: 21.21, range: [18, 24.99], date: '2023-12-20', src: PC + 'wifi-usb-connector', what: 'Wi-Fi USB Connector (лише 2 продажі, дані застарілі)' },
     src: [['Wikipedia: Nintendo Wi-Fi USB Connector', 'https://en.wikipedia.org/wiki/Nintendo_Wi-Fi_USB_Connector']] }
 };
+
+Object.assign(VARDATA, {
+  'ps2|Network Adaptor': {
+    desc: 'Мережевий адаптер для PS2: Ethernet і порт ATA/IDE для жорсткого диска (в одній з версій SCPH-10281 є ще й модем 56k). Вставляється в слот розширення на задній панелі моделей «Fat».',
+    fits: [
+      ['Original («Fat»)', 'yes', 'у моделей зі слотом розширення; найраніші японські SCPH-10000/15000 мають замість нього PCMCIA і потребують іншого адаптера SCPH-10190'],
+      ['Slimline', 'no', 'слота розширення немає, мережа вбудована в материнську плату'],
+      ['PS2 Slim (SCPH-90000)', 'no', 'слота розширення немає; жорсткий диск не підключається']],
+    compat: [
+      ['Версії', 'SCPH-10190 (Японія, PCMCIA), SCPH-10250 (Японія), SCPH-10281 (Північна Америка, з модемом 56k), SCPH-10350 (весь світ, лише Ethernet)'],
+      ['Моделі «Slim»', 'Slim-консолі не мають слота розширення. У SCPH-700XX мережу забезпечує вбудований чип SPEED, у SCPH-750XX і новіших його прибрано разом із підтримкою жорсткого диска'],
+      ['Жорсткий диск', 'Адаптер дає порт ATA/IDE для жорсткого диска PS2 (на «Fat» із слотом розширення)']],
+    src: [['PSDevWiki: Network Adaptor', 'https://www.psdevwiki.com/ps2/Network_Adaptor'], ['ConsoleMods: PS2 Model Differences', 'https://consolemods.org/wiki/PS2:Model_Differences']] }
+});

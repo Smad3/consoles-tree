@@ -570,7 +570,15 @@
   const kidLi = k => `${link(k.id)} <span class="vy">· ${esc(k.year)}</span>${k.note ? ' — ' + esc(k.note) : ''}`;
 
   const prosCons = v => (v.pros || v.cons) ? `<div class="pc"><ul class="pro">${(v.pros || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul><ul class="con">${(v.cons || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : '';
-  const compatHtml = v => v.compat ? `<h3>Compatibility</h3><dl class="compat">${v.compat.map(([k, t]) => `<dt>${esc(k)}</dt><dd>${esc(t)}</dd>`).join('')}</dl>` : '';
+  const FIT = { yes: ['✓', 'fit-y', 'підходить'], no: ['✕', 'fit-n', 'не підходить'], partial: ['≈', 'fit-p', 'частково'] };
+  const fitsHtml = v => v.fits ? `<ul class="fits">${v.fits.map(([m, st, n]) => { const f = FIT[st] || FIT.partial; return `<li class="${f[1]}"><b title="${f[2]}">${f[0]}</b> <span>${esc(m)}</span>${n ? `<small>${esc(n)}</small>` : ''}</li>`; }).join('')}</ul>` : '';
+  const compatHtml = v => (v.compat || v.fits) ? `<h3>Compatibility</h3>${fitsHtml(v)}${v.compat ? `<dl class="compat">${v.compat.map(([k, t]) => `<dt>${esc(k)}</dt><dd>${esc(t)}</dd>`).join('')}</dl>` : ''}` : '';
+  // для моделі: які аксесуари її консолі підходять / не підходять саме до неї
+  function fitsOfModel(c, name) {
+    const rows = [];
+    KIDS[c.id].filter(k => k.kind === 'a').forEach(a => { const v = VARDATA[c.id + '|' + a.name]; const f = v && v.fits && v.fits.find(x => x[0] === name); if (f) rows.push([a, f]); });
+    return rows.length ? `<h3>Сумісні аксесуари</h3><ul class="fits">${rows.map(([a, f]) => { const t = FIT[f[1]] || FIT.partial; return `<li class="${t[1]}"><b title="${t[2]}">${t[0]}</b> <span>${link(a.id)}</span>${f[2] ? `<small>${esc(f[2])}</small>` : ''}</li>`; }).join('')}</ul>` : '';
+  }
   const srcHtml = v => v.src ? `<p class="srcs"><small>Джерела: ${v.src.map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join(' · ')}</small></p>` : '';
   // порівняння моделей основної консолі: плюси/мінуси та ціна кожної версії
   // таблиця порівняння: моделі в колонках; рядки — рік, характеристики (якщо відомі), ціна
@@ -623,7 +631,7 @@
       const vd = VARDATA[c.id + '|' + it.name];
       if (vd) $('#panel-desc').textContent = vd.desc;
       $('#panel-body').innerHTML = (vd && vd.spec ? `<div class="price"><b>Характеристики:</b> ${esc(vd.spec)}</div>` : '') +
-        (vd ? prosCons(vd) + compatHtml(vd) : '') +
+        (vd ? prosCons(vd) + compatHtml(vd) : '') + (it.kind === 'v' ? fitsOfModel(c, it.name) : '') +
         priceHtml({ ebay: c.name + ' ' + it.name, name: it.name }, id, vd && vd.market) +
         (vd ? srcHtml(vd) : '') +
         section('Належить', [link(c.id)]) + section(it.kind === 'a' ? 'Інші аксесуари' : 'Інші варіації', sibs);

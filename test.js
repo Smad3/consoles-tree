@@ -55,6 +55,8 @@ Object.keys(D.VARDATA).forEach(k => {
   if (!known.includes(nm)) err('VARDATA: немає такої моделі/аксесуара', k);
   const v = D.VARDATA[k], m = v.market;
   if (!v.desc) err('VARDATA: немає опису', k);
+  const own = (c.variants || []).map(x => x[0]);
+  (v.fits || []).forEach(f => { if (!own.includes(f[0]) || !['yes', 'no', 'partial'].includes(f[1])) err('VARDATA: поганий fits', k, f[0]); });
   if (m && !(m.loose > 0 && m.range[0] <= m.range[1] && /^\d{4}-\d\d-\d\d$/.test(m.date) && /^https:/.test(m.src))) err('VARDATA: поганий market', k);
 });
 
