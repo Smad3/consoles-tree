@@ -224,11 +224,11 @@
     if (ph) {
       const im = el('img'); im.alt = c.name; im.loading = 'lazy';
       // спершу з CORS (щоб прибрати білий фон через canvas); якщо не вдалося — показуємо як є
-      im.crossOrigin = 'anonymous';
+      if (!/^img\//.test(ph.src)) im.crossOrigin = 'anonymous';
       if (ph.plate) w.classList.add('plate');
-      im.onload = () => { im.onload = null; if (!ph.plate) cutout(im, ph.src); };
+      im.onload = () => { im.onload = null; w.classList.add('photo'); if (!ph.plate && !/^img\//.test(ph.src)) cutout(im, ph.src); };
       im.onerror = () => {
-        if (im.crossOrigin) { im.crossOrigin = null; im.removeAttribute('crossorigin'); im.onload = null; im.onerror = gen; im.src = ph.src; } else gen();
+        if (im.crossOrigin) { im.crossOrigin = null; im.removeAttribute('crossorigin'); im.onload = () => w.classList.add('photo'); im.onerror = gen; im.src = ph.src; } else gen();
       };
       im.src = cutCache[ph.src] || ph.src; w.append(im);
     } else if (c.icon && ICONS[c.icon]) w.append(iconSvg(c.icon, colorOf(c)));
@@ -535,7 +535,7 @@
     if (collection[id] === val || !val) delete collection[id]; else collection[id] = val;
     saveCollection();
     if (state.coll !== 'all') refresh(); else applyState();
-    if (state.sel === id) renderPanel(id);
+    if (state.sel === id) { const st = panel.scrollTop; renderPanel(id); panel.scrollTop = st; }
   }
 
   // ---------- панель деталей ----------
@@ -665,9 +665,11 @@
     viewport.scrollTo({ left: Math.max(0, p.x - visW / 2), top: Math.max(0, p.y + headH - targetY), behavior: smooth ? 'smooth' : 'auto' });
   }
 
+  const panelScroll = {}; // позиція прокручування панелі для кожної консолі (в межах сесії)
   function select(id, scroll) {
+    if (state.sel && !panel.hidden) panelScroll[state.sel] = panel.scrollTop;
     state.sel = id;
-    if (id) { renderPanel(id); panel.hidden = false; } else panel.hidden = true;
+    if (id) { renderPanel(id); panel.hidden = false; panel.scrollTop = panelScroll[id] || 0; } else panel.hidden = true;
     try { history.replaceState(null, '', id ? '#' + id : location.pathname + location.search); } catch (e) { /* ignore */ }
     applyState();
     if (id && scroll) {

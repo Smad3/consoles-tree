@@ -645,3 +645,12 @@ Object.assign(VARDATA, {
       ['Жорсткий диск', 'Адаптер дає порт ATA/IDE для жорсткого диска PS2 (на «Fat» із слотом розширення)']],
     src: [['PSDevWiki: Network Adaptor', 'https://www.psdevwiki.com/ps2/Network_Adaptor'], ['ConsoleMods: PS2 Model Differences', 'https://consolemods.org/wiki/PS2:Model_Differences']] }
 });
+
+// Локальні зображення (вже з прозорістю, з папки користувача «Console ICO») — не потребують вирізання фону
+Object.assign(IMAGES, {
+  gg: 'img/ico/gg.png',
+  'wii|Wii Remote': 'img/ico/wii.png',
+  'wiiu|Wii U GamePad': 'img/ico/wiiu.png',
+  'a2600|Joystick CX40': 'img/ico/a2600.png',
+  'ps3|DualShock 3': 'img/ico/ps3.png',
+});
