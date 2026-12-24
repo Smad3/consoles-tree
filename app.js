@@ -658,7 +658,7 @@
     });
     const works = (c.works || []).map(w => link(w));
     const standalone = EDGES.filter(e => e.type === 'with' && e.b === id).map(e => link(e.a));
-    $('#panel-body').innerHTML = priceHtml(c, id, null, KIDS[id].some(k => VARDATA[id + '|' + k.name] && VARDATA[id + '|' + k.name].market)) + compareHtml(c) +
+    $('#panel-body').innerHTML = priceHtml(c, id, null, KIDS[id].some(k => VARDATA[id + '|' + k.name] && VARDATA[id + '|' + k.name].market)) + compareHtml(c) + (c.variants || []).map(v => galHtml('Кольори: ' + v[0], GALLERY[c.id + '|' + v[0]])).join('') + (ACC[c.id] || []).map(v => galHtml('Кольори: ' + v[0], GALLERY[c.id + '|' + v[0]])).join('') +
       section('Варіації', KIDS[id].filter(k => k.kind === 'v').map(kidLi)) + section('Аксесуари', KIDS[id].filter(k => k.kind === 'a').map(kidLi)) +
       section('Окремі аксесуари', standalone) + section('Працює з', works) + section('Попередник', prev) + section('Наступник', next) +
       section('Спільне походження', orig) + section('Конкуренти покоління', comp) + section('Зворотна сумісність', compat);
