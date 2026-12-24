@@ -706,3 +706,50 @@ Object.assign(IMAGES, {
   "xsx|Elite Series 2": 'img/p/xsx-elite-series-2.webp',
   "a2600|Paddle-контролери": 'img/p/a2600-paddle.webp',
 });
+
+// Логотипи: Dan Patrick, «Platform Logos Professionally Redrawn» v2.1 (Light - Color), зменшені
+const _dp = { credit: 'Dan Patrick / LaunchBox', url: 'https://forums.launchbox-app.com/files/file/3402-platform-logos-professionally-redrawn-official-versions-new-bigbox-defaults/' };
+LOGOS["odyssey"] = Object.assign({ src: 'img/l/odyssey.webp' }, _dp);
+LOGOS["fairchild"] = Object.assign({ src: 'img/l/fairchild.webp' }, _dp);
+LOGOS["a2600"] = Object.assign({ src: 'img/l/a2600.webp' }, _dp);
+LOGOS["intv"] = Object.assign({ src: 'img/l/intv.webp' }, _dp);
+LOGOS["gw"] = Object.assign({ src: 'img/l/gw.webp' }, _dp);
+LOGOS["colecovision"] = Object.assign({ src: 'img/l/colecovision.webp' }, _dp);
+LOGOS["a5200"] = Object.assign({ src: 'img/l/a5200.webp' }, _dp);
+LOGOS["famicom"] = Object.assign({ src: 'img/l/famicom.webp' }, _dp);
+LOGOS["sg1000"] = Object.assign({ src: 'img/l/sg1000.webp' }, _dp);
+LOGOS["sms"] = Object.assign({ src: 'img/l/sms.webp' }, _dp);
+LOGOS["a7800"] = Object.assign({ src: 'img/l/a7800.webp' }, _dp);
+LOGOS["tg16"] = Object.assign({ src: 'img/l/tg16.webp' }, _dp);
+LOGOS["genesis"] = Object.assign({ src: 'img/l/genesis.webp' }, _dp);
+LOGOS["gb"] = Object.assign({ src: 'img/l/gb.webp' }, _dp);
+LOGOS["lynx"] = Object.assign({ src: 'img/l/lynx.webp' }, _dp);
+LOGOS["neogeo"] = Object.assign({ src: 'img/l/neogeo.webp' }, _dp);
+LOGOS["gg"] = Object.assign({ src: 'img/l/gg.webp' }, _dp);
+LOGOS["snes"] = Object.assign({ src: 'img/l/snes.webp' }, _dp);
+LOGOS["3do"] = Object.assign({ src: 'img/l/3do.webp' }, _dp);
+LOGOS["jaguar"] = Object.assign({ src: 'img/l/jaguar.webp' }, _dp);
+LOGOS["saturn"] = Object.assign({ src: 'img/l/saturn.webp' }, _dp);
+LOGOS["ps1"] = Object.assign({ src: 'img/l/ps1.webp' }, _dp);
+LOGOS["vb"] = Object.assign({ src: 'img/l/vb.webp' }, _dp);
+LOGOS["n64"] = Object.assign({ src: 'img/l/n64.webp' }, _dp);
+LOGOS["gbc"] = Object.assign({ src: 'img/l/gbc.webp' }, _dp);
+LOGOS["dc"] = Object.assign({ src: 'img/l/dc.webp' }, _dp);
+LOGOS["ps2"] = Object.assign({ src: 'img/l/ps2.webp' }, _dp);
+LOGOS["gba"] = Object.assign({ src: 'img/l/gba.webp' }, _dp);
+LOGOS["gc"] = Object.assign({ src: 'img/l/gc.webp' }, _dp);
+LOGOS["xbox"] = Object.assign({ src: 'img/l/xbox.webp' }, _dp);
+LOGOS["ds"] = Object.assign({ src: 'img/l/ds.webp' }, _dp);
+LOGOS["psp"] = Object.assign({ src: 'img/l/psp.webp' }, _dp);
+LOGOS["x360"] = Object.assign({ src: 'img/l/x360.webp' }, _dp);
+LOGOS["ps3"] = Object.assign({ src: 'img/l/ps3.webp' }, _dp);
+LOGOS["wii"] = Object.assign({ src: 'img/l/wii.webp' }, _dp);
+LOGOS["3ds"] = Object.assign({ src: 'img/l/3ds.webp' }, _dp);
+LOGOS["vita"] = Object.assign({ src: 'img/l/vita.webp' }, _dp);
+LOGOS["wiiu"] = Object.assign({ src: 'img/l/wiiu.webp' }, _dp);
+LOGOS["ps4"] = Object.assign({ src: 'img/l/ps4.webp' }, _dp);
+LOGOS["xone"] = Object.assign({ src: 'img/l/xone.webp' }, _dp);
+LOGOS["switch"] = Object.assign({ src: 'img/l/switch.webp' }, _dp);
+LOGOS["xsx"] = Object.assign({ src: 'img/l/xsx.webp' }, _dp);
+LOGOS["ps5"] = Object.assign({ src: 'img/l/ps5.webp' }, _dp);
+LOGOS["psvr"] = Object.assign({ src: 'img/l/psvr.webp' }, _dp);

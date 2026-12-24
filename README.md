@@ -82,3 +82,8 @@ Settings → Pages → Deploy from a branch → `main` → `/ (root)`.
 - **Ціни**: `price` — оригінальна, `MARKET` у `data.js` — ринок зараз (PriceCharting, продані лоти eBay, USD) і шкала Дуже вигідно / Вигідно / Нормально / Задорого (60 / 85 / 125 % від типової ціни). Поки для 10 консолей.
 - **Фото**: білий фон прибирається в браузері через canvas (якщо сервер фото дозволяє CORS; інакше показується оригінал).
 - **Логотипи**: `LOGOS` у `data.js` (Wikimedia Commons) + іконки simple-icons / MDI.
+
+## Логотипи платформ і знімки
+
+- Логотипи консолей — [Platform Logos, Professionally Redrawn v2.1](https://forums.launchbox-app.com/files/file/3402-platform-logos-professionally-redrawn-official-versions-new-bigbox-defaults/) від Dan Patrick (LaunchBox), версія «Light - Color», зменшені до 320 px (`img/l/`). Автор просить вказувати авторство й не продавати; права на самі логотипи належать їхнім власникам.
+- Знімки моделей і аксесуарів з прозорим фоном — пак «Full Color Controllers and Handhelds» (`img/p/`). Решта фото — Wikimedia Commons.
