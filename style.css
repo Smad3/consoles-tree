@@ -253,3 +253,6 @@ body {
 .frame .chiphit { pointer-events: all; cursor: pointer; }
 .frame .chip-bg.chiphit:hover { fill: #1a2344; }
 #panel-body a[data-frame] { cursor: pointer; }
+
+.plogo.dk { background: none; padding: 0; }
+.plogo.dk img { height: 36px; }

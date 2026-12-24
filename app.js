@@ -619,7 +619,7 @@
     const ph = imgOf(id);
     if (ph && ph.credit) { const cr = el('small', 'credit'); cr.append(document.createTextNode('Фото: ')); if (ph.url) { const a = el('a', null, ph.credit); a.href = ph.url; a.target = '_blank'; a.rel = 'noopener'; cr.append(a); } else cr.append(document.createTextNode(ph.credit)); pi.append(cr); }
     $('#panel-title').textContent = it ? it.name : c.name;
-    const lg = $('#panel-logo'); lg.innerHTML = '';
+    const lg = $('#panel-logo'); lg.innerHTML = ''; lg.classList.toggle('dk', !it && !!(LOGOS[id] && LOGOS[id].dark));
     if (!it && !LOGOS[id] && c.icon) { try { lg.append(iconSvg(c.icon, '#1f2937', 26, true)); } catch (e) { /* без логотипа */ } }
     if (!it && LOGOS[id]) { const im = el('img'); im.src = LOGOS[id].src; im.alt = 'Логотип ' + c.name; im.onerror = () => { lg.innerHTML = ''; }; lg.append(im); }
     $('#panel-meta').textContent = it
