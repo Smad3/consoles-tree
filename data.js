@@ -779,16 +779,6 @@ ACC["xone"] = (ACC["xone"] || []).concat([["Xbox One Controller", '2013', "бе�
 ACC["xsx"] = (ACC["xsx"] || []).concat([["Xbox Wireless Controller", '2020', "з кнопкою Share"]]);
 ACC["ps5"] = (ACC["ps5"] || []).concat([["Access Controller", '2023', "для гравців з обмеженою рухливістю"]]);
 Object.assign(IMAGES, {
-  "famicom": 'img/p/famicom-main.webp',
-  "n64": 'img/p/n64-main.webp',
-  "gc": 'img/p/gc-main.webp',
-  "ps1": 'img/p/ps1-main.webp',
-  "ps2": 'img/p/ps2-main.webp',
-  "ps3": 'img/p/ps3-main.webp',
-  "ps4": 'img/p/ps4-main.webp',
-  "xbox": 'img/p/xbox-main.webp',
-  "x360": 'img/p/x360-main.webp',
-  "xsx": 'img/p/xsx-main.webp',
   "gb": 'img/p/gb-main.webp',
   "gbc": 'img/p/gbc-main.webp',
   "gba": 'img/p/gba-main.webp',
