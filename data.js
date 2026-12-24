@@ -753,3 +753,123 @@ LOGOS["switch"] = Object.assign({ src: 'img/l/switch.webp' }, _dp);
 LOGOS["xsx"] = Object.assign({ src: 'img/l/xsx.webp' }, _dp);
 LOGOS["ps5"] = Object.assign({ src: 'img/l/ps5.webp' }, _dp);
 LOGOS["psvr"] = Object.assign({ src: 'img/l/psvr.webp' }, _dp);
+
+/* --- Заміна головних фото, нові контролери, галереї кольорів, зображення носіїв (пак Full Color Controllers and Handhelds / PNGs / Carts_Discs_Cards) --- */
+ACC["a2600"] = (ACC["a2600"] || []).concat([["Driving Controller", '1977', "контролер-«кермо» (Indy 500)"]]);
+ACC["a5200"] = (ACC["a5200"] || []).concat([["Контролер 5200", '1982', "аналоговий джойстик із клавіатурою"]]);
+ACC["a7800"] = (ACC["a7800"] || []).concat([["Joystick 7800", '1986', "джойстик із двома кнопками"]]);
+ACC["jaguar"] = (ACC["jaguar"] || []).concat([["Jaguar Controller", '1993', "три кнопки й цифрова клавіатура"]]);
+ACC["famicom"] = (ACC["famicom"] || []).concat([["NES Controller", '1985', "хрестовина й дві кнопки"]]);
+ACC["snes"] = (ACC["snes"] || []).concat([["Super Nintendo Controller", '1990', "чотири кнопки й два плечові"]]);
+ACC["n64"] = (ACC["n64"] || []).concat([["Controller", '1996', "три «зубці», аналоговий стік"]]);
+ACC["gc"] = (ACC["gc"] || []).concat([["Controller", '2001', "аналоговий стік і велика кнопка A"]]);
+ACC["vb"] = (ACC["vb"] || []).concat([["Controller", '1995', "дві хрестовини"]]);
+ACC["genesis"] = (ACC["genesis"] || []).concat([["3-Button Controller", '1988', "три кнопки"]]);
+ACC["genesis"] = (ACC["genesis"] || []).concat([["6-Button Controller", '1993', "шість кнопок для файтингів"]]);
+ACC["sms"] = (ACC["sms"] || []).concat([["Controller", '1985', "хрестовина й дві кнопки"]]);
+ACC["saturn"] = (ACC["saturn"] || []).concat([["Control Pad", '1994', "шість кнопок і два плечові"]]);
+ACC["dc"] = (ACC["dc"] || []).concat([["Controller", '1998', "аналоговий стік, слот під VMU"]]);
+ACC["tg16"] = (ACC["tg16"] || []).concat([["Controller", '1987', "дві кнопки, Run і Select"]]);
+ACC["neogeo"] = (ACC["neogeo"] || []).concat([["Arcade Stick", '1990', "аркадний стік із чотирма кнопками"]]);
+ACC["colecovision"] = (ACC["colecovision"] || []).concat([["Controller", '1982', "джойстик із клавіатурою"]]);
+ACC["intv"] = (ACC["intv"] || []).concat([["Controller", '1980', "диск-контролер із клавіатурою"]]);
+ACC["3do"] = (ACC["3do"] || []).concat([["Controller", '1993', "з гніздом для другого контролера"]]);
+ACC["ps1"] = (ACC["ps1"] || []).concat([["Digital Controller", '1994', "оригінальний цифровий геймпад"]]);
+ACC["xone"] = (ACC["xone"] || []).concat([["Xbox One Controller", '2013', "бездротовий геймпад"]]);
+ACC["xsx"] = (ACC["xsx"] || []).concat([["Xbox Wireless Controller", '2020', "з кнопкою Share"]]);
+ACC["ps5"] = (ACC["ps5"] || []).concat([["Access Controller", '2023', "для гравців з обмеженою рухливістю"]]);
+Object.assign(IMAGES, {
+  "famicom": 'img/p/famicom-main.webp',
+  "n64": 'img/p/n64-main.webp',
+  "gc": 'img/p/gc-main.webp',
+  "ps1": 'img/p/ps1-main.webp',
+  "ps2": 'img/p/ps2-main.webp',
+  "ps3": 'img/p/ps3-main.webp',
+  "ps4": 'img/p/ps4-main.webp',
+  "xbox": 'img/p/xbox-main.webp',
+  "x360": 'img/p/x360-main.webp',
+  "xsx": 'img/p/xsx-main.webp',
+  "gb": 'img/p/gb-main.webp',
+  "gbc": 'img/p/gbc-main.webp',
+  "gba": 'img/p/gba-main.webp',
+  "ds": 'img/p/ds-main.webp',
+  "3ds": 'img/p/3ds-main.webp',
+  "vita": 'img/p/vita-main.webp',
+  "psp": 'img/p/psp-main.webp',
+  "switch": 'img/p/switch-main.webp',
+  "switch2": 'img/p/switch2-main.webp',
+  "steamdeck": 'img/p/steamdeck-main.webp',
+  "steamcontroller": 'img/p/steamcontroller-main.webp',
+  "xbox|Xbox": 'img/p/xbox-xbox.webp',
+  "x360|Core / Premium": 'img/p/x360-core-premium.webp',
+  "xsx|Series X": 'img/p/xsx-series-x.webp',
+  "ps2|Original («Fat»)": 'img/p/ps2-original-fat.webp',
+  "ps2|PSX (DVR)": 'img/p/ps2-psx-dvr.webp',
+  "ps3|«Fat» 20/60 ГБ": 'img/p/ps3-fat-20-60.webp',
+  "ps4|Original": 'img/p/ps4-original.webp',
+  "n64|Nintendo 64": 'img/p/n64-nintendo-64.webp',
+  "famicom|NES (front-loader)": 'img/p/famicom-nes-front-loader.webp',
+  "gc|GameCube": 'img/p/gc-gamecube.webp',
+  "ps1|SCPH-1000": 'img/p/ps1-scph-1000.webp',
+  "a2600|Driving Controller": 'img/p/a2600-driving-controller.webp',
+  "a5200|Контролер 5200": 'img/p/a5200-5200.webp',
+  "a7800|Joystick 7800": 'img/p/a7800-joystick-7800.webp',
+  "jaguar|Jaguar Controller": 'img/p/jaguar-jaguar-controller.webp',
+  "famicom|NES Controller": 'img/p/famicom-nes-controller.webp',
+  "snes|Super Nintendo Controller": 'img/p/snes-super-nintendo-controller.webp',
+  "n64|Controller": 'img/p/n64-controller.webp',
+  "gc|Controller": 'img/p/gc-controller.webp',
+  "vb|Controller": 'img/p/vb-controller.webp',
+  "genesis|3-Button Controller": 'img/p/genesis-3-button-controller.webp',
+  "genesis|6-Button Controller": 'img/p/genesis-6-button-controller.webp',
+  "sms|Controller": 'img/p/sms-controller.webp',
+  "saturn|Control Pad": 'img/p/saturn-control-pad.webp',
+  "dc|Controller": 'img/p/dc-controller.webp',
+  "tg16|Controller": 'img/p/tg16-controller.webp',
+  "neogeo|Arcade Stick": 'img/p/neogeo-arcade-stick.webp',
+  "colecovision|Controller": 'img/p/colecovision-controller.webp',
+  "intv|Controller": 'img/p/intv-controller.webp',
+  "3do|Controller": 'img/p/3do-controller.webp',
+  "ps1|Digital Controller": 'img/p/ps1-digital-controller.webp',
+  "xone|Xbox One Controller": 'img/p/xone-xbox-one-controller.webp',
+  "xsx|Xbox Wireless Controller": 'img/p/xsx-xbox-wireless-controller.webp',
+  "ps5|Access Controller": 'img/p/ps5-access-controller.webp',
+});
+const GALLERY = {
+  "gbc|Звичайні кольори": [["Atomic Purple", "img/p/gbc-atomic-purple.webp"], ["Blue", "img/p/gbc-blue.webp"], ["Clear", "img/p/gbc-clear.webp"], ["Clear Black", "img/p/gbc-clear-black.webp"], ["Clear Green", "img/p/gbc-clear-green.webp"], ["Green", "img/p/gbc-green.webp"], ["Midnight Blue", "img/p/gbc-midnight-blue.webp"], ["Pink", "img/p/gbc-pink.webp"], ["Purple", "img/p/gbc-purple.webp"], ["Yellow", "img/p/gbc-yellow.webp"]],
+  "gbc|Спеціальні видання": [["Pokemon Pichu", "img/p/gbc-pokemon-pichu.webp"], ["Pokemon yellow", "img/p/gbc-pokemon-yellow.webp"], ["Pokemon Center 3rd Anniversary", "img/p/gbc-pokemon-center-3rd-anniversary.webp"]],
+  "gba|Game Boy Advance": [["Arctic", "img/p/gba-game-boy-advan-arctic.webp"], ["Black", "img/p/gba-game-boy-advan-black.webp"], ["Fuchsia", "img/p/gba-game-boy-advan-fuchsia.webp"], ["Glacier", "img/p/gba-game-boy-advan-glacier.webp"], ["Indigo", "img/p/gba-game-boy-advan-indigo.webp"], ["Spice", "img/p/gba-game-boy-advan-spice.webp"]],
+  "gba|Game Boy Advance SP": [["Blue", "img/p/gba-game-boy-advan-blue.webp"], ["Red", "img/p/gba-game-boy-advan-red.webp"], ["Silver", "img/p/gba-game-boy-advan-silver.webp"]],
+  "ds|DSi": [["Black", "img/p/ds-dsi-black.webp"], ["Light blue", "img/p/ds-dsi-light-blue.webp"], ["White", "img/p/ds-dsi-white.webp"]],
+  "ds|DSi XL": [["Black", "img/p/ds-dsi-xl-black.webp"], ["Midnight Blue", "img/p/ds-dsi-xl-midnight-blue.webp"], ["Wine Red", "img/p/ds-dsi-xl-wine-red.webp"]],
+  "3ds|New 3DS / New 3DS XL": [["Metallic Black", "img/p/3ds-new-3ds-new-new-3ds-xl-metallic-black.webp"], ["Metallic Blue", "img/p/3ds-new-3ds-new-new-3ds-xl-metallic-blue.webp"], ["Metallic Red", "img/p/3ds-new-3ds-new-new-3ds-xl-metallic-red.webp"], ["Pearl White", "img/p/3ds-new-3ds-new-new-3ds-xl-pearl-white.webp"], ["Black", "img/p/3ds-new-3ds-new-new-3ds-black.webp"], ["White", "img/p/3ds-new-3ds-new-new-3ds-white.webp"]],
+  "3ds|New 2DS XL": [["Black and Turquoise", "img/p/3ds-new-2ds-xl-black-and-turquoise.webp"], ["White and Orange", "img/p/3ds-new-2ds-xl-white-and-orange.webp"], ["Hylian Shield closed", "img/p/3ds-new-2ds-xl-hylian-shield-closed.webp"], ["Hylian Shield open", "img/p/3ds-new-2ds-xl-hylian-shield-open.webp"]],
+  "switch|Switch Lite": [["Gray", "img/p/switch-switch-lite-gray.webp"], ["Green", "img/p/switch-switch-lite-green.webp"], ["Pink", "img/p/switch-switch-lite-pink.webp"], ["Purple", "img/p/switch-switch-lite-purple.webp"], ["Yellow", "img/p/switch-switch-lite-yellow.webp"]],
+  "xsx|Series X": [["Disc", "img/p/xsx-series-x-disc.webp"], ["Digital", "img/p/xsx-series-x-digital.webp"], ["25th", "img/p/xsx-series-x-25th.webp"], ["Halo", "img/p/xsx-series-x-halo.webp"]],
+  "x360|Core / Premium": [["White", "img/p/x360-core-premium-white.webp"], ["Black", "img/p/x360-core-premium-black.webp"]],
+  "gc|GameCube": [["Indigo Purple", "img/p/gc-gamecube-indigo-purple.webp"], ["Jet Black", "img/p/gc-gamecube-jet-black.webp"], ["Platinum Silver", "img/p/gc-gamecube-platinum-silver.webp"], ["Spice Orange", "img/p/gc-gamecube-spice-orange.webp"]],
+  "n64|Controller": [["Atomic Purple", "img/p/n64-controller-atomic-purple.webp"], ["Extreme Green", "img/p/n64-controller-estreme-green.webp"], ["Fire Orange", "img/p/n64-controller-funtastic-fire-orange.webp"], ["Grape Purple", "img/p/n64-controller-funtastic-grape-purple.webp"], ["Ice Blue", "img/p/n64-controller-funtastic-ice-blue.webp"], ["Jungle Green", "img/p/n64-controller-funtastic-jungle-green.webp"], ["Smoke Black", "img/p/n64-controller-funtastic-smoke-black.webp"], ["Watermelon Red", "img/p/n64-controller-funtastic-watermelon-red.webp"]],
+  "gc|Controller": [["Indigo Purple", "img/p/gc-controller-indigo-purple.webp"], ["Jet Black", "img/p/gc-controller-jet-black.webp"], ["Platinum Silver", "img/p/gc-controller-platinum-silver.webp"], ["Spice Orange", "img/p/gc-controller-spice-orange.webp"]],
+  "psp|PSP-2000 Slim & Lite": [["Bright Yellow", "img/p/psp-psp-2000-slim-psp-bright-yellow.webp"], ["Bright pink", "img/p/psp-psp-2000-slim-psp-bright-pink.webp"], ["Mystic Silver", "img/p/psp-psp-2000-slim-psp-mystic-silver.webp"], ["Radiant Red", "img/p/psp-psp-2000-slim-psp-radiant-red.webp"]],
+};
+const MEDIA_IMG = {
+  atari: [["Atari 2600", "img/p/media-atari-atari-2600.webp"], ["Atari 5200", "img/p/media-atari-atari-5200.webp"]],
+  gb: [["Game Boy", "img/p/media-gb-game-boy.webp"]],
+  gbc: [["Game Boy Color", "img/p/media-gbc-game-boy-color.webp"]],
+  gba: [["Game Boy Advance", "img/p/media-gba-game-boy-advance.webp"]],
+  ds: [["DS", "img/p/media-ds-ds.webp"], ["3DS", "img/p/media-ds-3ds.webp"]],
+  gc: [["GameCube", "img/p/media-gc-gamecube.webp"]],
+  wii: [["Wii", "img/p/media-wii-wii.webp"], ["Wii U", "img/p/media-wii-wii-u.webp"]],
+  switch: [["Switch", "img/p/media-switch-switch.webp"]],
+};
+
+const MEDIA_DESC = {
+  cd: 'Оптичний диск CD-ROM, близько 650–700 МБ. Дав змогу робити великі ігри з відео й музикою, але читається повільніше за картридж.',
+  dvd: 'Диск DVD: 4,7 ГБ (один шар) або 8,5 ГБ (два шари). Єдиний формат для PS2, Xbox, Xbox 360 і Wii (на Wii — диски власного формату з тим же розміром).',
+  bluray: 'Диск Blu-ray: 25 ГБ на шар (до 50 ГБ на двошаровому). Носій PS4 і Xbox One.',
+  umd: 'Universal Media Disc — міні-диск діаметром 60 мм у пластиковій касеті, до 1,8 ГБ. Лише для PSP.',
+  minidisc: 'Міні-диск діаметром 8 см (приблизно 1,5 ГБ). Носій GameCube; Wii читає його лише в ранніх моделях із сумісністю.',
+  cart: 'Картридж із мікросхемами ПЗП: ігри завантажуються миттєво, але обсяг обмежений, а картриджі дорожчі за диски. Деякі несуть додаткові чипи, що розширюють можливості консолі.',
+  gbcart: 'Картридж для портативних консолей Game Boy: форма й контакти різні для оригінального GB, GBC і GBA, тому не всі версії сумісні назад і вперед.',
+  card: 'Мініатюрна ігрова картка (Game Card на DS і 3DS, на Switch — картка у власному форматі). Невеликий розмір, швидке читання, захист від зношування.'
+};

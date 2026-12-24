@@ -330,6 +330,7 @@
         g.append(svgEl('rect', { x: r.x + 7, y: r.y + 1, width: cw, height: 14, rx: 7, stroke: f.color, class: 'chip-bg' }));
         const ic = mediaIcon(f.media, f.color, 11, true); ic.setAttribute('x', r.x + 12); ic.setAttribute('y', r.y + 2.5); ic.setAttribute('class', 'mic'); g.append(ic);
         const t = svgEl('text', { x: r.x + 26, y: r.y + 11.5, fill: f.color }); t.textContent = f.label; g.append(t);
+        hitChip(g, f);
         svg.append(g); frameEls.push({ f, g });
       });
     }
@@ -409,6 +410,7 @@
       g.append(svgEl('rect', { x, y: ch.y, width: ch.w, height: ch.h, rx: 7, stroke: f.color, class: 'chip-bg' }));
       const ic = mediaIcon(f.media, f.color, 11, true); ic.setAttribute('x', x + 5); ic.setAttribute('y', ch.y + 1.5); ic.setAttribute('class', 'mic'); g.append(ic);
       const t = svgEl('text', { x: x + 19, y: ch.y + 10.5, fill: f.color }); t.textContent = f.label; g.append(t);
+      hitChip(g, f);
       svg.append(g); frameEls.push({ f, g });
     });
     canvas.append(svg);
@@ -604,6 +606,11 @@
     }).join('') + '<p class="srcs"><small>Ціни по кожній моделі: PriceCharting (продані лоти eBay, USD); деталі й джерела фактів — у картці моделі.</small></p>';
   }
 
+
+  function hitChip(g, f) {
+    g.querySelectorAll('.chip-bg, .mic, text').forEach(n => { n.classList.add('chiphit'); n.addEventListener('click', ev => { ev.stopPropagation(); showFrame(f.id); }); });
+  }
+
   function renderPanel(id) {
     const it = ITEMS[id], c = it ? byId[it.parent] : byId[id];
     const pi = $('#panel-img'); pi.innerHTML = '';
@@ -631,7 +638,7 @@
       const vd = VARDATA[c.id + '|' + it.name];
       if (vd) $('#panel-desc').textContent = vd.desc;
       $('#panel-body').innerHTML = (vd && vd.spec ? `<div class="price"><b>Характеристики:</b> ${esc(vd.spec)}</div>` : '') +
-        (vd ? prosCons(vd) + compatHtml(vd) : '') + (it.kind === 'v' ? fitsOfModel(c, it.name) : '') +
+        colorsHtml(c.id + '|' + it.name) + (vd ? prosCons(vd) + compatHtml(vd) : '') + (it.kind === 'v' ? fitsOfModel(c, it.name) : '') +
         priceHtml({ ebay: c.name + ' ' + it.name, name: it.name }, id, vd && vd.market) +
         (vd ? srcHtml(vd) : '') +
         section('Належить', [link(c.id)]) + section(it.kind === 'a' ? 'Інші аксесуари' : 'Інші варіації', sibs);
@@ -644,9 +651,10 @@
     const compat = FRAMES.filter(f => f.members.includes(id)).map(f => {
       const src = f.members[0], rest = f.members.slice(1);
       const note = m => f.notes && f.notes[m] ? ` (${esc(f.notes[m])})` : '';
-      return id === src
+      const fl = ` · <a data-frame="${f.id}">профіль «${esc(f.label)}»</a>`;
+      return fl && (id === src
         ? `Її ігри запускають: ${rest.map(m => link(m) + note(m)).join(', ')}`
-        : `Запускає ігри ${link(src)}${note(id) ? ' —' + note(id).replace(/[()]/g, '') : ''}`;
+        : `Запускає ігри ${link(src)}${note(id) ? ' —' + note(id).replace(/[()]/g, '') : ''}`) + fl;
     });
     const works = (c.works || []).map(w => link(w));
     const standalone = EDGES.filter(e => e.type === 'with' && e.b === id).map(e => link(e.a));
@@ -654,6 +662,32 @@
       section('Варіації', KIDS[id].filter(k => k.kind === 'v').map(kidLi)) + section('Аксесуари', KIDS[id].filter(k => k.kind === 'a').map(kidLi)) +
       section('Окремі аксесуари', standalone) + section('Працює з', works) + section('Попередник', prev) + section('Наступник', next) +
       section('Спільне походження', orig) + section('Конкуренти покоління', comp) + section('Зворотна сумісність', compat);
+  }
+
+
+  // галерея кольорів / носіїв
+  const galHtml = (title, arr) => arr && arr.length ? `<h3>${title}</h3><div class="gal">${arr.map(([lab, src]) => `<figure><img src="${esc(src)}" alt="${esc(lab)}" loading="lazy"><figcaption>${esc(lab)}</figcaption></figure>`).join('')}</div>` : '';
+  const colorsHtml = key => galHtml('Кольори й версії', GALLERY[key]);
+
+  // профіль рамки (носій + які консолі запускають ці ігри)
+  function showFrame(fid) {
+    const f = FRAMES.find(x => x.id === fid); if (!f) return;
+    if (state.sel && !panel.hidden) panelScroll[state.sel] = panel.scrollTop;
+    select(null);
+    const pi = $('#panel-img'); pi.innerHTML = '';
+    const car = MEDIA_IMG[f.id];
+    if (car && car[0]) { const im = el('img'); im.src = car[0][1]; im.alt = car[0][0]; im.style.cssText = 'max-width:100%;max-height:100%;object-fit:contain'; pi.append(im); }
+    else { const w = el('div'); w.style.cssText = 'display:flex;align-items:center;justify-content:center;width:100%;height:100%'; w.append(mediaIcon(f.media, f.color, 64)); pi.append(w); }
+    $('#panel-logo').innerHTML = '';
+    $('#panel-title').textContent = f.title || f.label;
+    $('#panel-meta').textContent = 'Носій: ' + (MEDIA_NAMES[f.media] || f.media);
+    $('#panel-own').innerHTML = '';
+    $('#panel-desc').textContent = (MEDIA_DESC[f.media] || '');
+    const src = f.members[0];
+    const mem = f.members.map((m, i) => link(m) + (i === 0 ? ' — рідна консоль' : (f.notes && f.notes[m] ? ' — ' + esc(f.notes[m]) : ' — запускає ці ігри')));
+    const same = FRAMES.filter(x => x.media === f.media && x.id !== f.id).map(x => `<a data-frame="${x.id}">${esc(x.title || x.label)}</a>`);
+    $('#panel-body').innerHTML = section('Консолі, що запускають ці ігри', mem) + galHtml('Як виглядає носій', car) + section('Інші ігри на такому ж носії', same);
+    panel.hidden = false; panel.scrollTop = 0; state.sel = null;
   }
 
   function scrollToNode(id, smooth) {
@@ -680,6 +714,8 @@
   panel.addEventListener('click', e => {
     const g = e.target.dataset && e.target.dataset.go;
     if (g) goTo(g);
+    const fr = e.target.dataset && e.target.dataset.frame;
+    if (fr) showFrame(fr);
   });
   // перехід до консолі; якщо її сховали фільтри — скидаємо фільтри
   function goTo(id) {
@@ -847,7 +883,7 @@
   function buildLegend() {
     lg.innerHTML = '';
     const sec = (t) => { const h = el('h4', null, t); lg.append(h); };
-    sec('Іконки носіїв у рамках');
+    sec('Іконки носіїв у рамках (натисніть овал у дереві, щоб відкрити профіль)');
     Object.keys(MEDIA_NAMES).forEach(k => {
       const used = FRAMES.filter(f => f.media === k).map(f => f.label);
       const row = el('div', 'lg-row');
