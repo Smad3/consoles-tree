@@ -147,7 +147,6 @@ const IMAGES = {
   'xbox|Controller S': wp('Xbox-Controller-S-BR.jpg', '66'),
   'x360|Wireless Controller': wp('Xbox-360-Controller-Black.png', '60'),
   'x360|HD DVD Drive': wp('Microsoft-Xbox-360-HD-DVD-Drive-Front.jpg', 'ed'),
-  'ps4|DualShock 4': wp('Sony-PlayStation-4-PS4-DualShock-4.png', 'a8'),
   'switch|Pro Controller': wp('Nintendo-Switch-Pro-Controller-FL.jpg', 'd5'),
   'switch|Joy-Con': wp('Nintendo-Switch-JoyCon-Grip-FL.jpg', '9c'),
   'wiiu|Wii U Pro Controller': wp('Nintendo-Wii-U-Pro-Controller-Black.jpg', '74'),
@@ -864,5 +863,13 @@ const MEDIA_DESC = {
   card: 'Мініатюрна ігрова картка (Game Card на DS і 3DS, на Switch — картка у власному форматі). Невеликий розмір, швидке читання, захист від зношування.'
 };
 
-// версії логотипів для темного фону (без підкладки)
-["odyssey", "fairchild", "a2600", "intv", "gw", "colecovision", "a5200", "famicom", "sg1000", "sms", "a7800", "tg16", "genesis", "gb", "lynx", "neogeo", "gg", "snes", "3do", "jaguar", "saturn", "ps1", "vb", "n64", "gbc", "dc", "ps2", "gba", "gc", "xbox", "ds", "psp", "x360", "ps3", "wii", "3ds", "vita", "wiiu", "ps4", "xone", "switch", "xsx", "ps5"].forEach(k => { LOGOS[k].dark = true; });
+// світлі версії логотипів (для темного сайту; у світлій темі інвертуються) — без підкладки
+["odyssey", "fairchild", "a2600", "intv", "gw", "colecovision", "a5200", "famicom", "sg1000", "sms", "a7800", "tg16", "genesis", "gb", "lynx", "neogeo", "gg", "snes", "3do", "jaguar", "saturn", "ps1", "vb", "n64", "gbc", "dc", "ps2", "gba", "gc", "xbox", "ds", "psp", "x360", "ps3", "wii", "3ds", "vita", "wiiu", "ps4", "xone", "switch", "xsx", "ps5", "psvr"].forEach(k => { LOGOS[k].dark = true; });
+
+// Оригінальні моделі у піддереві беруть те саме фото, що й головна консоль
+[['ps2', 'Original («Fat»)'], ['ps3', '«Fat» 20/60 ГБ'], ['ps4', 'Original'], ['xbox', 'Xbox'], ['x360', 'Core / Premium'], ['xsx', 'Series X'], ['n64', 'Nintendo 64'], ['famicom', 'NES (front-loader)'], ['gc', 'GameCube'], ['ps1', 'SCPH-1000']].forEach(([c, n]) => { if (IMAGES[c]) IMAGES[c + '|' + n] = IMAGES[c]; });
+
+Object.assign(IMAGES, {
+  'ps4|DualShock 4': 'img/p/ps4-dualshock4.webp',
+  'ps2|DualShock 2': 'img/p/ps2-dualshock2.webp',
+});

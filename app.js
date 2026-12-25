@@ -727,7 +727,7 @@
     select(id, true);
   }
   $('#panel-close').onclick = () => select(null);
-  stage.addEventListener('click', () => { if (state.sel) select(null); });
+  stage.addEventListener('click', () => { if (state.sel || !panel.hidden) select(null); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && state.sel && document.activeElement !== $('#q')) select(null); });
 
   // ---------- пошук з підказками ----------
@@ -946,4 +946,13 @@
   if (byId[h] || ITEMS[h]) setTimeout(() => goTo(h), 0);
   window.addEventListener('hashchange', () => { const x = location.hash.slice(1); if ((byId[x] || ITEMS[x]) && x !== state.sel) goTo(x); });
   if (!storageOk) console.warn('localStorage недоступний: колекція не зберігатиметься між сеансами.');
+
+  // світла / темна тема (світла — інверсія кольорів; фото повертаються до оригіналу)
+  (function () {
+    const root = document.documentElement, btn = $('#theme-btn');
+    const set = t => { root.dataset.theme = t; try { localStorage.setItem('theme', t); } catch (e) {} };
+    let t = 'dark'; try { t = localStorage.getItem('theme') || 'dark'; } catch (e) {}
+    root.dataset.theme = t;
+    btn.onclick = () => set(root.dataset.theme === 'light' ? 'dark' : 'light');
+  })();
 })();

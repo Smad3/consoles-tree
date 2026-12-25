@@ -256,3 +256,8 @@ body {
 
 .plogo.dk { background: none; padding: 0; }
 .plogo.dk img { height: 36px; }
+
+/* світла тема: інверсія всього сайту, фото й знімки — назад */
+html[data-theme="light"] { background: #f4f5f7; }
+html[data-theme="light"] body { filter: invert(1) hue-rotate(180deg); }
+html[data-theme="light"] .thumb img, html[data-theme="light"] .pthumb img, html[data-theme="light"] #panel-img img, html[data-theme="light"] .gal img { filter: invert(1) hue-rotate(180deg); }
