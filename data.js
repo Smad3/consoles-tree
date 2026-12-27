@@ -5851,3 +5851,958 @@ Object.assign(VARDATA, {
   ]
  }
 });
+
+Object.assign(VARDATA, {
+ "xbox|Xbox": {
+  "desc": "Перша консоль Microsoft (2001) на базі ПК-архітектури: процесор Intel Pentium III і графіка Nvidia NV2A, споріднена з GeForce 3. Саме на ній з'явилися Xbox Live і Halo.",
+  "spec": "Pentium III 733 МГц · Nvidia NV2A 233 МГц",
+  "specs": {
+   "Процесор": "Pentium III 733 МГц (32-біт)",
+   "Графіка": "NV2A 233 МГц (варіант GeForce 3)",
+   "Рік": "2001"
+  },
+  "pros": [
+   "Архітектура, близька до ПК, зручна для розробників",
+   "Потужна графіка для свого часу"
+  ],
+  "cons": [
+   "Об'ємний корпус і важкий оригінальний контролер",
+   "Витрати на жорсткий диск і зношення приводу з роками"
+  ],
+  "market": {
+   "loose": 90.0,
+   "range": [
+    50,
+    159.99
+   ],
+   "date": "2026-10-09",
+   "src": "https://www.pricecharting.com/game/xbox/xbox-system",
+   "what": "Xbox System (лише консоль; без комплектів з контролером/грою та з несправним лотком)"
+  },
+  "src": [
+   [
+    "Wikipedia: Xbox technical specifications",
+    "https://en.wikipedia.org/wiki/Xbox_technical_specifications"
+   ],
+   [
+    "PriceCharting: Xbox System",
+    "https://www.pricecharting.com/game/xbox/xbox-system"
+   ]
+  ]
+ },
+ "xbox|Лімітовані видання": {
+  "desc": "Колекційні корпуси оригінальної Xbox (близько 2004 року, зокрема до Halo 2) з іншим забарвленням чи оформленням. Технічно це та сама консоль, відрізняється лише зовнішній вигляд і комплект."
+ },
+ "xbox|Controller S": {
+  "desc": "Менший контролер для оригінальної Xbox (2002) з компактнішим корпусом порівняно з першим контролером консолі. Дротовий, підключається до порту контролера консолі.",
+  "compat": [
+   [
+    "Консолі",
+    "Оригінальна Xbox (дротовий)"
+   ],
+   [
+    "Обмеження",
+    "Дротове підключення через роз'єм консолі"
+   ]
+  ],
+  "market": {
+   "loose": 19.07,
+   "range": [
+    11.25,
+    27.95
+   ],
+   "date": "2026-09-19",
+   "src": "https://www.pricecharting.com/game/6093",
+   "what": "Black S Type Controller (чорний, Controller S, 12 останніх продажів)"
+  },
+  "src": [
+   [
+    "PriceCharting: Black S Type Controller",
+    "https://www.pricecharting.com/game/6093"
+   ]
+  ]
+ },
+ "xbox|DVD Movie Playback Kit": {
+  "desc": "Набір із ІЧ-пульта й донгла, що підключається до порту контролера Xbox і дає змогу відтворювати DVD-фільми. Без нього оригінальна консоль не має програвача фільмів.",
+  "fits": [
+   [
+    "Xbox",
+    "yes",
+    "донгл виглядає для консолі як USB-пристрій"
+   ],
+   [
+    "Лімітовані видання",
+    "yes",
+    "це та сама консоль із іншим корпусом"
+   ]
+  ],
+  "compat": [
+   [
+    "Консолі",
+    "Оригінальна Xbox"
+   ],
+   [
+    "Обмеження",
+    "Версії донгла відрізняються апаратно та регіоном DVD (регіони 1-4); ІЧ-приймач фільтрує 56 кГц, тож чужі пульти, ймовірно, не працюватимуть"
+   ]
+  ],
+  "src": [
+   [
+    "Xbox Dev Wiki: Xbox DVD Movie Playback Kit",
+    "https://xboxdevwiki.net/Xbox_DVD_Movie_Playback_Kit"
+   ]
+  ]
+ },
+ "x360|Core / Premium": {
+  "desc": "Перші версії Xbox 360 (2005). Core зовсім без жорсткого диска й з дротовим контролером, Premium (Pro) має диск 20, а згодом 60 ГБ; HDMI з'явився лише на пізніших моделях. Вбудованого Wi-Fi немає.",
+  "spec": "2005 · Core без HDD, Premium 20/60 ГБ · без вбудованого Wi-Fi",
+  "specs": {
+   "Рік": "2005",
+   "Накопичувач": "Core без диска; Premium 20 → 60 ГБ",
+   "HDMI": "лише пізні моделі",
+   "Вбудований Wi-Fi": "немає"
+  },
+  "pros": [
+   "Доступніші за пізніші ревізії на вторинному ринку",
+   "Premium має знімний жорсткий диск"
+  ],
+  "cons": [
+   "Core без жорсткого диска",
+   "Без вбудованого Wi-Fi",
+   "Core без HDMI"
+  ],
+  "src": [
+   [
+    "Wikipedia: List of Xbox 360 retail configurations",
+    "https://en.wikipedia.org/wiki/List_of_Xbox_360_retail_configurations"
+   ]
+  ],
+  "market": null
+ },
+ "x360|Elite": {
+  "desc": "Модель 2007 року з матовим чорним корпусом, жорстким диском 120 ГБ та виходом HDMI. Вбудованого Wi-Fi, як і в попередніх, немає.",
+  "spec": "2007 · 120 ГБ · HDMI · без вбудованого Wi-Fi",
+  "specs": {
+   "Рік": "2007 (США)",
+   "Накопичувач": "120 ГБ",
+   "HDMI": "є",
+   "Вбудований Wi-Fi": "немає"
+  },
+  "pros": [
+   "HDMI з коробки",
+   "Диск 120 ГБ"
+  ],
+  "cons": [
+   "Без вбудованого Wi-Fi",
+   "Лише 120 ГБ у стандартній комплектації"
+  ],
+  "src": [
+   [
+    "Wikipedia: List of Xbox 360 retail configurations",
+    "https://en.wikipedia.org/wiki/List_of_Xbox_360_retail_configurations"
+   ]
+  ],
+  "market": null
+ },
+ "x360|Xbox 360 S": {
+  "desc": "Компактніша переробка 2010 року: 250 ГБ або 4 ГБ вбудованої пам'яті, вбудований Wi-Fi 802.11b/g/n, порт для Kinect та внутрішній відсік для диска. Споживає приблизно вдвічі менше енергії, ніж оригінал.",
+  "spec": "2010 · 250 ГБ / 4 ГБ · HDMI · вбудований Wi-Fi",
+  "specs": {
+   "Рік": "2010",
+   "Накопичувач": "250 ГБ або 4 ГБ",
+   "HDMI": "є",
+   "Вбудований Wi-Fi": "є (802.11b/g/n)"
+  },
+  "pros": [
+   "Вбудований Wi-Fi",
+   "Порт Kinect і більше USB",
+   "Приблизно вдвічі менше енергоспоживання"
+  ],
+  "cons": [
+   "Версія на 4 ГБ має мало вбудованої пам'яті",
+   "Продажі на вторинному ринку часто йдуть із комплектами"
+  ],
+  "src": [
+   [
+    "Wikipedia: List of Xbox 360 retail configurations",
+    "https://en.wikipedia.org/wiki/List_of_Xbox_360_retail_configurations"
+   ],
+   [
+    "PriceCharting",
+    "https://www.pricecharting.com/game/31403"
+   ]
+  ],
+  "market": {
+   "loose": 99.95,
+   "range": [
+    72.91,
+    129.99
+   ],
+   "date": "2026-12-18",
+   "src": "https://www.pricecharting.com/game/31403",
+   "what": "Xbox 360 Slim Console 250GB (серед 12 останніх продажів є лоти з контролером/грою)"
+  }
+ },
+ "x360|Xbox 360 E": {
+  "desc": "Остаточний редизайн 2013 року з новим корпусом: 250 ГБ або 4 ГБ, менше USB-портів, прибрано S/PDIF і компонентне/S-video підключення. Вживана ціна окремо в PriceCharting не знайдена.",
+  "spec": "2013 · 250 ГБ / 4 ГБ · HDMI · без S/PDIF",
+  "specs": {
+   "Рік": "2013",
+   "Накопичувач": "250 ГБ або 4 ГБ (500 ГБ у бандлі)",
+   "HDMI": "є",
+   "Вбудований Wi-Fi": "немає даних"
+  },
+  "pros": [
+   "Найновіший корпус серії",
+   "HDMI й сучасні накопичувачі"
+  ],
+  "cons": [
+   "Менше USB-портів",
+   "Немає S/PDIF і компонентного виходу"
+  ],
+  "src": [
+   [
+    "Wikipedia: List of Xbox 360 retail configurations",
+    "https://en.wikipedia.org/wiki/List_of_Xbox_360_retail_configurations"
+   ]
+  ],
+  "market": null
+ },
+ "x360|Wireless Controller": {
+  "desc": "Бездротовий геймпад Xbox 360 (2005), основний контролер покоління. Окремо від консолі продається в різних кольорах.",
+  "compat": [
+   [
+    "Консолі",
+    "Xbox 360"
+   ]
+  ],
+  "market": {
+   "loose": 19.95,
+   "range": [
+    7.0,
+    34.79
+   ],
+   "date": "2026-08-20",
+   "src": "https://www.pricecharting.com/game/xbox-360/black-xbox-360-wireless-controller",
+   "what": "Black Xbox 360 Wireless Controller (без лота з кермом)"
+  },
+  "src": [
+   [
+    "PriceCharting: Black Xbox 360 Wireless Controller",
+    "https://www.pricecharting.com/game/xbox-360/black-xbox-360-wireless-controller"
+   ]
+  ]
+ },
+ "x360|HD DVD Drive": {
+  "desc": "Зовнішній HD DVD-привід для Xbox 360 (листопад 2006, $199 на старті). Підключається міні-USB, усю обробку відео й звуку виконує консоль. Знятий з виробництва у лютому 2008.",
+  "fits": [
+   [
+    "Core / Premium",
+    "yes",
+    "випущений для оригінальних моделей"
+   ],
+   [
+    "Elite",
+    "yes",
+    "випущений у ту ж епоху; сумісність зберігалася"
+   ],
+   [
+    "Xbox 360 S",
+    "partial",
+    "джерело не називає S поіменно, лише що пізніші консолі та прошивки зберегли сумісність"
+   ],
+   [
+    "Xbox 360 E",
+    "partial",
+    "джерело не називає E поіменно, лише що пізніші консолі та прошивки зберегли сумісність"
+   ]
+  ],
+  "compat": [
+   [
+    "Підключення",
+    "міні-USB; працює також як USB-хаб із двома портами"
+   ],
+   [
+    "Статус",
+    "знятий з виробництва 23 лютого 2008; після цього ціна впала до $49,99"
+   ]
+  ],
+  "src": [
+   [
+    "Wikipedia: Xbox 360 HD DVD Player",
+    "https://en.wikipedia.org/wiki/Xbox_360_HD_DVD_Player"
+   ]
+  ]
+ },
+ "xone|Xbox One": {
+  "desc": "Оригінальна Xbox One (2013), яка продавалася разом із сенсором Kinect. Детальні характеристики в перевіреному джерелі не знайдені, тож тут лише базові відомості.",
+  "market": null,
+  "src": [
+   [
+    "PriceCharting: список Xbox One (Xbox One 500 GB Black Console, Loose $97.48 на момент перегляду; таблиці продажів не відкрито)",
+    "https://www.pricecharting.com/console/xbox-one?view=table"
+   ]
+  ]
+ },
+ "xone|Xbox One S": {
+  "desc": "Компактніша Xbox One (2016) з підтримкою HDR і 4K UHD Blu-ray. Відеоігри лишаються на рівні базового Xbox One, але процесор і графіка трохи швидші.",
+  "spec": "8 ядер 1,75 ГГц · 1,23 TFLOPS · 8 ГБ DDR3",
+  "specs": {
+   "Процесор": "8 ядер AMD, 1,75 ГГц",
+   "Графіка": "Radeon, 1,23 TFLOPS",
+   "Пам'ять": "8 ГБ DDR3",
+   "Накопичувач": "500 ГБ, 1 або 2 ТБ",
+   "Дисковод": "4K UHD Blu-ray"
+  },
+  "pros": [
+   "Підтримка HDR і 4K UHD Blu-ray",
+   "Компактніший корпус"
+  ],
+  "cons": [
+   "Ігри не в нативному 4K, лише відео",
+   "Слабша за One X"
+  ],
+  "market": null,
+  "src": [
+   [
+    "Windows Central: Xbox One X vs One S",
+    "https://www.windowscentral.com/xbox-one-x-vs-xbox-one-s"
+   ],
+   [
+    "PriceCharting: список Xbox One (Xbox One S 500 GB White Console, Loose $99.99; без таблиці продажів)",
+    "https://www.pricecharting.com/console/xbox-one?view=table"
+   ]
+  ]
+ },
+ "xone|Xbox One X": {
+  "desc": "Найпотужніша Xbox One (2017) з GPU на 6 TFLOPS, 12 ГБ GDDR5 і 1 ТБ. Орієнтована на нативний 4K і детальніші текстури, має 4K UHD Blu-ray.",
+  "spec": "8 ядер 2,3 ГГц · 6 TFLOPS · 12 ГБ GDDR5",
+  "specs": {
+   "Процесор": "8 ядер, 2,3 ГГц",
+   "Графіка": "6 TFLOPS, 1172 МГц, 40 CU",
+   "Пам'ять": "12 ГБ GDDR5",
+   "Накопичувач": "1 ТБ",
+   "Дисковод": "4K UHD Blu-ray"
+  },
+  "pros": [
+   "Нативний 4K",
+   "Найпотужніша в поколінні"
+  ],
+  "cons": [
+   "Дорожча за One S (на старті $499)"
+  ],
+  "market": null,
+  "src": [
+   [
+    "Windows Central: Xbox One X vs One S",
+    "https://www.windowscentral.com/xbox-one-x-vs-xbox-one-s"
+   ],
+   [
+    "PriceCharting: список Xbox One (Xbox One X 1 TB Black Console, Loose $169.74; без таблиці продажів)",
+    "https://www.pricecharting.com/console/xbox-one?view=table"
+   ]
+  ]
+ },
+ "xone|Elite Controller": {
+  "desc": "Преміальний контролер (серія 1, 2015): сталева конструкція, змінні стіки й D-pad, задні пелюстки, блокування тригерів, два слоти профілів. Не має Bluetooth, на ПК бездротово потребує Xbox Wireless Adapter.",
+  "fits": [
+   [
+    "Xbox One",
+    "yes",
+    "працює з усіма консолями Xbox One"
+   ],
+   [
+    "Xbox One S",
+    "yes",
+    "працює з усіма консолями Xbox One"
+   ],
+   [
+    "Xbox One X",
+    "yes",
+    "працює з усіма консолями Xbox One"
+   ]
+  ],
+  "compat": [
+   [
+    "Консолі",
+    "Xbox One, One S, One X і Series X|S"
+   ],
+   [
+    "ПК",
+    "Windows 10/11; бездротово лише через Xbox Wireless Adapter (Bluetooth немає)"
+   ],
+   [
+    "Підключення",
+    "Micro-USB або Xbox Wireless"
+   ]
+  ],
+  "market": {
+   "loose": 55.0,
+   "range": [
+    29.99,
+    99.99
+   ],
+   "date": "2026-10-09",
+   "src": "https://www.pricecharting.com/game/xbox-one/xbox-one-elite-wireless-controller",
+   "what": "Xbox One Elite Wireless Controller (серія 1; без лота лише запчастин)"
+  },
+  "src": [
+   [
+    "Wikipedia: Xbox Wireless Controller",
+    "https://en.wikipedia.org/wiki/Xbox_Wireless_Controller"
+   ],
+   [
+    "PriceCharting: Xbox One Elite Wireless Controller",
+    "https://www.pricecharting.com/game/xbox-one/xbox-one-elite-wireless-controller"
+   ]
+  ]
+ },
+ "xone|Adaptive Controller": {
+  "desc": "Контролер для гравців з обмеженою рухливістю (вийшов 4 вересня 2018, $99,99): великі куполоподібні кнопки та 19 роз'ємів 3,5 мм для зовнішніх перемикачів. Підтримує три збережені профілі, має акумулятор і працює з Windows 10, Xbox One та Series X|S.",
+  "compat": [
+   [
+    "Консолі",
+    "Xbox One, Xbox Series X|S, Windows 10"
+   ],
+   [
+    "Порти",
+    "19 роз'ємів 3,5 мм, 2 USB-A для стіків, аудіо 3,5 мм"
+   ],
+   [
+    "Підключення",
+    "Xbox Wireless, Bluetooth, кабель USB"
+   ]
+  ],
+  "src": [
+   [
+    "Wikipedia: Xbox Adaptive Controller",
+    "https://en.wikipedia.org/wiki/Xbox_Adaptive_Controller"
+   ]
+  ],
+  "fits": [
+   [
+    "Xbox One",
+    "yes",
+    "сумісний з Xbox One на рівні системи"
+   ],
+   [
+    "Xbox One S",
+    "yes",
+    "сумісний з Xbox One на рівні системи"
+   ],
+   [
+    "Xbox One X",
+    "yes",
+    "сумісний з Xbox One на рівні системи"
+   ]
+  ]
+ },
+ "xone|Xbox One Controller": {
+  "desc": "Бездротовий геймпад Xbox One (2013). Пізніші ревізії додали роз'єм 3,5 мм (1697) та Bluetooth (1708); кнопки Share у цієї версії немає.",
+  "fits": [
+   [
+    "Xbox One",
+    "yes",
+    "сумісний з усіма консолями Xbox One"
+   ],
+   [
+    "Xbox One S",
+    "yes",
+    "сумісний з усіма консолями Xbox One"
+   ],
+   [
+    "Xbox One X",
+    "yes",
+    "сумісний з усіма консолями Xbox One"
+   ]
+  ],
+  "compat": [
+   [
+    "Консолі",
+    "Xbox One, One S, One X; також Series X|S"
+   ],
+   [
+    "Підключення",
+    "Micro-USB або Xbox Wireless; Bluetooth лише в ревізії 1708 (2016+)"
+   ]
+  ],
+  "market": null,
+  "src": [
+   [
+    "Wikipedia: Xbox Wireless Controller",
+    "https://en.wikipedia.org/wiki/Xbox_Wireless_Controller"
+   ]
+  ]
+ },
+ "xsx|Series X": {
+  "desc": "Старша консоль покоління з дисководом: 1 ТБ (Carbon Black), цифрова версія 1 ТБ (Robot White) або 2 ТБ (Galaxy Black). Важча й суттєво більша за Series S.",
+  "spec": "15,1×15,1×30,1 см · 9,8 фунта (≈4,4 кг) · 1 ТБ",
+  "specs": {
+   "Розміри": "15,1×15,1×30,1 см",
+   "Вага": "9,8 фунта (≈4,4 кг)",
+   "Накопичувач": "1 ТБ (є версія 2 ТБ)",
+   "Дисковод": "є (є й цифрова версія)",
+   "Wi-Fi": "двосмуговий 802.11ac"
+  },
+  "pros": [
+   "Підтримує 4K до 120 к/с у сумісних іграх",
+   "Слот розширення сховища"
+  ],
+  "cons": [
+   "Велика й важка",
+   "Дорога на вторинному ринку"
+  ],
+  "market": null,
+  "src": [
+   [
+    "Xbox: порівняння консолей",
+    "https://www.xbox.com/en-us/consoles/compare"
+   ],
+   [
+    "PriceCharting: список Series X (Xbox Series X 1TB Console, Loose $716.39; без таблиці продажів)",
+    "https://www.pricecharting.com/console/xbox-series-x?view=table"
+   ]
+  ]
+ },
+ "xsx|Series S": {
+  "desc": "Менша цифрова консоль без дисковода: 512 ГБ (Robot White) або 1 ТБ (Carbon Black / Robot White). Значно легша й компактніша, ніж Series X.",
+  "spec": "6,5×15,1×27,5 см · 4,25 фунта (≈1,9 кг) · 512 ГБ",
+  "specs": {
+   "Розміри": "6,5×15,1×27,5 см",
+   "Вага": "4,25 фунта (≈1,9 кг)",
+   "Накопичувач": "512 ГБ або 1 ТБ",
+   "Дисковод": "немає (цифрова)",
+   "Wi-Fi": "двосмуговий 802.11ac"
+  },
+  "pros": [
+   "Компактна й легка",
+   "Дешевша за Series X"
+  ],
+  "cons": [
+   "Без дисковода",
+   "Менше сховища у базовій версії"
+  ],
+  "market": null,
+  "src": [
+   [
+    "Xbox: порівняння консолей",
+    "https://www.xbox.com/en-us/consoles/compare"
+   ],
+   [
+    "PriceCharting: Xbox Series S (PAL-сторінка)",
+    "https://www.pricecharting.com/game/1227838"
+   ]
+  ]
+ },
+ "xsx|Elite Series 2": {
+  "desc": "Преміальний контролер 2019: три положення блокування тригерів, регульований опір стіків, подовжений хват, внутрішній акумулятор і кейс із док-станцією. Профільна кнопка замінює Share; аксесуари не взаємозамінні з серією 1. Є дешевша версія Core.",
+  "fits": [
+   [
+    "Series X",
+    "yes",
+    "працює з усіма Xbox One та Series X|S"
+   ],
+   [
+    "Series S",
+    "yes",
+    "те саме"
+   ]
+  ],
+  "compat": [
+   [
+    "Консолі",
+    "Xbox One, Series X|S, Windows 10/11"
+   ],
+   [
+    "Підключення",
+    "USB-C, Bluetooth"
+   ],
+   [
+    "Обмеження",
+    "Змінні деталі несумісні з Elite Series 1"
+   ]
+  ],
+  "market": null,
+  "src": [
+   [
+    "Wikipedia: Xbox Wireless Controller",
+    "https://en.wikipedia.org/wiki/Xbox_Wireless_Controller"
+   ]
+  ]
+ },
+ "xsx|Adaptive Controller": {
+  "desc": "Контролер для гравців з обмеженою рухливістю (вийшов 4 вересня 2018, $99,99): великі куполоподібні кнопки та 19 роз'ємів 3,5 мм для зовнішніх перемикачів. Підтримує три збережені профілі, має акумулятор і працює з Windows 10, Xbox One та Series X|S.",
+  "compat": [
+   [
+    "Консолі",
+    "Xbox One, Xbox Series X|S, Windows 10"
+   ],
+   [
+    "Порти",
+    "19 роз'ємів 3,5 мм, 2 USB-A для стіків, аудіо 3,5 мм"
+   ],
+   [
+    "Підключення",
+    "Xbox Wireless, Bluetooth, кабель USB"
+   ]
+  ],
+  "src": [
+   [
+    "Wikipedia: Xbox Adaptive Controller",
+    "https://en.wikipedia.org/wiki/Xbox_Adaptive_Controller"
+   ]
+  ],
+  "fits": [
+   [
+    "Series X",
+    "yes",
+    "Wikipedia: Xbox One та Series X|S"
+   ],
+   [
+    "Series S",
+    "yes",
+    "те саме"
+   ]
+  ]
+ },
+ "xsx|Xbox Wireless Controller": {
+  "desc": "Контролер 2020 (модель 1914) з кнопкою Share, USB-C, дещо меншим корпусом і увігнутою хрестовиною. Працює по Bluetooth LE одночасно з Xbox та ще одним пристроєм.",
+  "fits": [
+   [
+    "Series X",
+    "yes",
+    "рідна модель"
+   ],
+   [
+    "Series S",
+    "yes",
+    "рідна модель"
+   ]
+  ],
+  "compat": [
+   [
+    "Консолі",
+    "Xbox Series X|S, Xbox One, Windows 10/11"
+   ],
+   [
+    "Підключення",
+    "USB-C, Bluetooth LE"
+   ]
+  ],
+  "market": {
+   "loose": 26.99,
+   "range": [
+    8.22,
+    50.0
+   ],
+   "date": "2026-09-28",
+   "src": "https://www.pricecharting.com/game/214278",
+   "what": "Carbon Black Controller (змішано 1697/1914, 12 останніх продажів)"
+  },
+  "src": [
+   [
+    "Wikipedia: Xbox Wireless Controller",
+    "https://en.wikipedia.org/wiki/Xbox_Wireless_Controller"
+   ],
+   [
+    "PriceCharting: Carbon Black Controller",
+    "https://www.pricecharting.com/game/214278"
+   ]
+  ]
+ },
+ "steamdeck|Steam Deck (LCD)": {
+  "desc": "Перша Steam Deck (2022): 7-дюймовий IPS-екран 1280×800 до 60 Гц, батарея 40 Вт·год та APU AMD Zen 2 на 7 нм. Продавалася з сховищем 64, 256 або 512 ГБ.",
+  "spec": "7″ IPS 60 Гц · 40 Вт·год · Wi-Fi 5",
+  "specs": {
+   "Екран": "7″ IPS, 1280×800, до 60 Гц",
+   "Батарея": "40 Вт·год",
+   "Вага": "≈649–669 г (джерело дає обидва значення)",
+   "Сховище": "64, 256 або 512 ГБ",
+   "APU": "7 нм AMD Zen 2, 4 ядра/8 потоків",
+   "Wi-Fi / Bluetooth": "Wi-Fi 5, Bluetooth 5.0"
+  },
+  "pros": [
+   "Дешевша за OLED",
+   "Той самий рівень продуктивності, що й в OLED"
+  ],
+  "cons": [
+   "Менша батарея та екран, ніж в OLED",
+   "Wi-Fi 5 замість Wi-Fi 6E"
+  ],
+  "market": null,
+  "src": [
+   [
+    "Windows Central: Steam Deck OLED vs LCD",
+    "https://www.windowscentral.com/gaming/steam-deck-oled-vs-steam-deck-lcd-what-are-the-differences"
+   ]
+  ]
+ },
+ "steamdeck|Steam Deck OLED": {
+  "desc": "Оновлення 2023 року: 7,4-дюймовий HDR OLED до 90 Гц, батарея 50 Вт·год, APU на 6 нм і Wi-Fi 6E. Продуктивність така сама, як у LCD-моделі; сховище 512 ГБ або 1 ТБ.",
+  "spec": "7,4″ OLED 90 Гц · 50 Вт·год · Wi-Fi 6E",
+  "specs": {
+   "Екран": "7,4″ HDR OLED, 1280×800, до 90 Гц",
+   "Батарея": "50 Вт·год",
+   "Вага": "≈640–669 г (джерело дає обидва значення)",
+   "Сховище": "512 ГБ або 1 ТБ",
+   "APU": "6 нм AMD, ті самі характеристики",
+   "Wi-Fi / Bluetooth": "Wi-Fi 6E, Bluetooth 5.3"
+  },
+  "pros": [
+   "Яскравіший HDR OLED з 90 Гц",
+   "Більша батарея й Wi-Fi 6E"
+  ],
+  "cons": [
+   "Дорожча за LCD",
+   "Продуктивність APU не змінилася"
+  ],
+  "market": {
+   "loose": 643.73,
+   "range": [
+    599.0,
+    719.99
+   ],
+   "date": "2026-10-04",
+   "src": "https://www.pricecharting.com/game/6076393",
+   "what": "Steam Deck OLED 512 ГБ (12 останніх продажів; багато з кейсом/зарядкою; лот із відкритою коробкою $719,99)"
+  },
+  "src": [
+   [
+    "Windows Central: Steam Deck OLED vs LCD",
+    "https://www.windowscentral.com/gaming/steam-deck-oled-vs-steam-deck-lcd-what-are-the-differences"
+   ],
+   [
+    "PriceCharting: Steam Deck 512GB OLED",
+    "https://www.pricecharting.com/game/6076393"
+   ]
+  ]
+ },
+ "steamdeck|Docking Station": {
+  "desc": "Офіційний док Valve ($89): 3 USB 3.1 Gen 1 Type-A, гігабітний Ethernet, DisplayPort 1.4, HDMI 2.0 та живлення. Підключається до Deck несніманим кабелем USB-C; у комплекті зарядка 45 Вт.",
+  "fits": [
+   [
+    "Steam Deck (LCD)",
+    "partial",
+    "джерело прямо не називає LCD, лише згадує синю OLED-версію"
+   ],
+   [
+    "Steam Deck OLED",
+    "yes",
+    "огляд стосується синього OLED-дока"
+   ]
+  ],
+  "compat": [
+   [
+    "Відео",
+    "HDMI 2.0 до 4K/60 Гц або 1440p/120 Гц; FreeSync тоді не підтримувався"
+   ],
+   [
+    "Обмеження",
+    "Док не додає графічної потужності й не вмикає зарядку/зображення автоматично"
+   ]
+  ],
+  "market": null,
+  "src": [
+   [
+    "Tom's Hardware: Steam Deck Docking Station",
+    "https://www.tomshardware.com/uk/reviews/steam-deck-docking-station"
+   ]
+  ]
+ },
+ "steammachine|Alienware Steam Machine": {
+  "desc": "Версія Steam Machine від Alienware (листопад 2015). За GameSpot була базова модель за $450 (Core i3, 4 ГБ, GeForce GTX 2 ГБ) та преміальна за $750 (Core i7, 8 ГБ, GeForce GTX 2 ГБ). Перше покоління Steam Machines Valve визнала комерційно невдалим.",
+  "spec": "Core i3/i7 · 4/8 ГБ · GeForce GTX 2 ГБ · $450/$750",
+  "specs": {
+   "Процесор": "Core i3 (базова) / Core i7 (преміум)",
+   "ОЗП": "4 ГБ / 8 ГБ",
+   "Графіка": "GeForce GTX, 2 ГБ GDDR5",
+   "Ціна на старті": "$450 / $750"
+  },
+  "pros": [
+   "Готовий ПК у форматі приставки",
+   "SteamOS з бібліотекою Steam"
+  ],
+  "cons": [
+   "Мало ігор для Linux на 2015 рік",
+   "Комерційно невдала"
+  ],
+  "market": null,
+  "src": [
+   [
+    "GameSpot: First Three Steam Machines Released",
+    "https://www.gamespot.com/articles/first-three-steam-machines-released-prices-and-spe/1100-6432187/"
+   ],
+   [
+    "Valve Developer Community: Steam Machine",
+    "https://developer.valvesoftware.com/wiki/Steam_Machine"
+   ]
+  ]
+ },
+ "rog|ROG Ally (Z1 Extreme)": {
+  "desc": "Оригінальна ROG Ally (2023) на AMD Ryzen Z1 Extreme, Windows 11 і ціною $699,99 (США). Ally X пізніше отримала більшу батарею й більше пам'яті на тому ж процесорі.",
+  "spec": "Ryzen Z1 Extreme",
+  "specs": {
+   "Процесор": "Ryzen Z1 Extreme",
+   "Батарея": "менша, ніж в Ally X (80 Вт·год)",
+   "ОЗП": "немає даних",
+   "Сховище": "немає даних",
+   "Вага": "легша за Ally X приблизно на 11,5%"
+  },
+  "pros": [
+   "Легша за Ally X",
+   "Топовий Z1 Extreme"
+  ],
+  "cons": [
+   "Менша батарея, ніж в Ally X"
+  ],
+  "market": null,
+  "src": [
+   [
+    "ASUS ROG: ROG Ally vs ROG Ally X",
+    "https://rog.asus.com/us/articles/rog-ally/rog-ally-vs-rog-ally-x-all-the-improvements-in-the-new-rog-handheld/"
+   ]
+  ]
+ },
+ "rog|ROG Ally (Z1)": {
+  "desc": "Бюджетна версія 2024 року з AMD Ryzen Z1 замість Z1 Extreme. Докладних характеристик у відкритих джерелах не знайдено.",
+  "market": null,
+  "src": []
+ },
+ "rog|ROG Ally X": {
+  "desc": "Покращена версія 2024 року ($799,99): батарея 80 Вт·год, 24 ГБ LPDDR5X-7500 і 1 ТБ SSD, процесор той самий Z1 Extreme. Має другий порт USB-C (USB4/Thunderbolt), приблизно на 11,5% важча й на 4,5 мм товща за оригінал.",
+  "spec": "Z1 Extreme · 24 ГБ · 1 ТБ · 80 Вт·год",
+  "specs": {
+   "Процесор": "Ryzen Z1 Extreme",
+   "Батарея": "80 Вт·год",
+   "ОЗП": "24 ГБ LPDDR5X-7500",
+   "Сховище": "1 ТБ",
+   "Вага": "приблизно на 11,5% важча за оригінал"
+  },
+  "pros": [
+   "Значно більша батарея",
+   "24 ГБ пам'яті та 1 ТБ",
+   "Другий порт USB4"
+  ],
+  "cons": [
+   "Важча й товща за оригінал",
+   "Дорожча"
+  ],
+  "market": null,
+  "src": [
+   [
+    "ASUS ROG: ROG Ally vs ROG Ally X",
+    "https://rog.asus.com/us/articles/rog-ally/rog-ally-vs-rog-ally-x-all-the-improvements-in-the-new-rog-handheld/"
+   ]
+  ]
+ },
+ "legion|Legion Go": {
+  "desc": "Оригінальна Legion Go (2023): великий 8,8-дюймовий екран 2560×1600 до 144 Гц і знімні контролери зі стіками. Лише з Windows 11.",
+  "spec": "8,8″ 2560×1600 144 Гц · Z1 Extreme · 49,2 Вт·год · 854 г",
+  "specs": {
+   "Екран": "8,8″, 2560×1600, 144 Гц",
+   "Процесор": "Ryzen Z1 Extreme",
+   "ОЗП": "16 ГБ",
+   "Батарея": "49,2 Вт·год",
+   "Вага": "854 г",
+   "ОС": "Windows 11"
+  },
+  "pros": [
+   "Чіткіший і швидший екран",
+   "Знімні контролери"
+  ],
+  "cons": [
+   "Важча за Go S",
+   "Менша батарея, ніж в Go S"
+  ],
+  "market": null,
+  "src": [
+   [
+    "TechRadar: Legion Go vs Legion Go S",
+    "https://www.techradar.com/computing/gaming-computers/lenovo-legion-go-vs-lenovo-legion-go-s-both-handhelds-compared"
+   ]
+  ]
+ },
+ "legion|Legion Go S": {
+  "desc": "Компактніша й легша (2025) версія без знімних контролерів: екран 8,8″ 1920×1200 до 120 Гц, батарея 55,5 Вт·год. Продається з Windows 11 або SteamOS; SteamOS-модель стартує від $499.",
+  "spec": "8,8″ 1920×1200 120 Гц · 55,5 Вт·год · 740 г",
+  "specs": {
+   "Екран": "8,8″, 1920×1200, 120 Гц",
+   "Процесор": "Z1 Extreme (SteamOS) або Ryzen Z2 Go",
+   "ОЗП": "16 ГБ (одна модель 32 ГБ)",
+   "Батарея": "55,5 Вт·год",
+   "Вага": "740 г",
+   "ОС": "Windows 11 або SteamOS"
+  },
+  "pros": [
+   "Легша й дешевша",
+   "Більша батарея",
+   "Варіант із SteamOS"
+  ],
+  "cons": [
+   "Без знімних контролерів",
+   "Екран менш чіткий і швидкий, ніж в Go"
+  ],
+  "market": null,
+  "src": [
+   [
+    "TechRadar: Legion Go vs Legion Go S",
+    "https://www.techradar.com/computing/gaming-computers/lenovo-legion-go-vs-lenovo-legion-go-s-both-handhelds-compared"
+   ]
+  ]
+ },
+ "claw|Claw A1M": {
+  "desc": "Перша MSI Claw (2024) на Intel Core Ultra (Meteor Lake) з 7-дюймовим екраном 1080p 120 Гц і Windows 11. Notebookcheck наводить для моделі A1M-036 Core Ultra 5 135H.",
+  "spec": "7″ 1080p 120 Гц · Core Ultra 5 135H · 53 Вт·год · 675 г",
+  "specs": {
+   "Екран": "7″, 1920×1080, 120 Гц",
+   "Процесор": "Core Ultra 5 135H",
+   "ОЗП": "16 ГБ LPDDR5",
+   "Сховище": "512 ГБ",
+   "Батарея": "53 Вт·год",
+   "Вага": "675 г"
+  },
+  "pros": [
+   "Легша за Claw 8 AI+",
+   "Wi-Fi 7"
+  ],
+  "cons": [
+   "Менша батарея й слабша ефективність, ніж у Lunar Lake"
+  ],
+  "market": null,
+  "src": [
+   [
+    "Notebookcheck: MSI Claw A1M-036",
+    "https://www.notebookcheck.net/MSI-Claw-A1M-036-Reviews-and-Specs.1329244.0.html"
+   ]
+  ]
+ },
+ "claw|Claw 8 AI+": {
+  "desc": "Модель 2025 року на Intel Lunar Lake (Core Ultra 7 258V) з 8-дюймовим екраном 1920×1200 120 Гц, батареєю 80 Вт·год і 32 ГБ ОЗП. Кращий за A1M в ефективності й часі роботи, але вища ціна: $899,99 у США.",
+  "spec": "8″ 1200p 120 Гц · Core Ultra 7 258V · 80 Вт·год · 793 г",
+  "specs": {
+   "Екран": "8″ IPS, 1920×1200, 120 Гц",
+   "Процесор": "Core Ultra 7 258V",
+   "ОЗП": "32 ГБ LPDDR5x-8533",
+   "Сховище": "512 ГБ–1 ТБ",
+   "Батарея": "80 Вт·год",
+   "Вага": "793 г"
+  },
+  "pros": [
+   "Більша батарея й екран",
+   "Краща ефективність і продуктивність",
+   "Два порти USB4/Thunderbolt 4"
+  ],
+  "cons": [
+   "Дорога ($899,99)",
+   "Важча за A1M",
+   "Нижча багатоядерна продуктивність, ніж у A1M"
+  ],
+  "market": null,
+  "src": [
+   [
+    "Notebookcheck: MSI Claw 8 AI+ review",
+    "https://www.notebookcheck.net/MSI-Claw-8-AI-review-The-best-gaming-handheld-thanks-to-Intel-Lunar-Lake.974004.0.html"
+   ]
+  ]
+ }
+});
