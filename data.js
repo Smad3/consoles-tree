@@ -4450,3 +4450,1404 @@ Object.assign(VARDATA, {
   ]
  }
 });
+
+Object.assign(VARDATA, {
+ "famicom|Famicom (HVC-001)": {
+  "desc": "Оригінальна японська консоль 1983 року з червоно-білим корпусом. Контролери в неї припаяні до корпусу з короткими кабелями, а другий має мікрофон; справа є порт розширення.",
+  "spec": "Японія, 1983 · лише RF-відео · 60-контактні картриджі",
+  "specs": {
+   "Рік": "1983 (15 липня, Японія)",
+   "Відео": "лише RF",
+   "Контролери": "дротові, незнімні",
+   "Картриджі": "60 контактів",
+   "Особливість": "порт розширення збоку"
+  },
+  "pros": [
+   "Порт розширення (Disk System та ін.)",
+   "Незнімні контролери не губляться"
+  ],
+  "cons": [
+   "Лише RF-вихід",
+   "Короткі кабелі контролерів",
+   "Картриджі не підходять до NES без адаптера"
+  ],
+  "market": null,
+  "src": [
+   [
+    "Wikipedia: NES models",
+    "https://en.wikipedia.org/wiki/Nintendo_Entertainment_System_models"
+   ],
+   [
+    "Wikipedia: NES",
+    "https://en.wikipedia.org/wiki/NES"
+   ]
+  ]
+ },
+ "famicom|NES (front-loader)": {
+  "desc": "Північноамериканська версія Famicom, вперше показана в Нью-Йорку 18 жовтня 1985 року. Має завантаження картриджа спереду, як у відеомагнітофона («lunch box»), щоб не асоціюватися з кризою 1983 року. Використовує 72-контактні картриджі та чип захисту 10NES.",
+  "spec": "США, 1985 · фронтальне завантаження · 72-контактні картриджі",
+  "specs": {
+   "Рік": "1985 (Нью-Йорк), 1986 (вся Пн. Америка)",
+   "Відео": "RF (на сторінці композит не уточнено)",
+   "Контролери": "знімні, зі Start і Select",
+   "Картриджі": "72 контакти",
+   "Особливість": "чип блокування 10NES"
+  },
+  "pros": [
+   "Знімні контролери",
+   "Фірмовий дизайн-«відеомагнітофон»"
+  ],
+  "cons": [
+   "Регіональний чип 10NES блокує чужі ігри",
+   "Пружинний механізм слота ненадійний"
+  ],
+  "market": null,
+  "src": [
+   [
+    "Wikipedia: NES models",
+    "https://en.wikipedia.org/wiki/Nintendo_Entertainment_System_models"
+   ],
+   [
+    "Wikipedia: NES",
+    "https://en.wikipedia.org/wiki/NES"
+   ]
+  ]
+ },
+ "famicom|NES-101 (top-loader)": {
+  "desc": "Компактна «New-Style NES» 1993 року з завантаженням згори, що уникає проблем пружинного слота. Чип 10NES прибрано, тож працюють і ліцензійні, і нелюбительські ігри. Контролер новий, «кістка».",
+  "spec": "1993 · верхнє завантаження · без 10NES · $49,95",
+  "specs": {
+   "Рік": "1993 (США $49,95; Японія 1 груд., ¥6 800)",
+   "Відео": "RF (рідкісна версія з AV)",
+   "Контролери": "«кістка», у комплекті",
+   "Картриджі": "верхнє завантаження",
+   "Особливість": "без чипа 10NES"
+  },
+  "pros": [
+   "Надійніший слот",
+   "Без блокування 10NES",
+   "Контролер у комплекті"
+  ],
+  "cons": [
+   "Лише RF у стандартній версії, композит прибрано",
+   "У Європі не продавалася"
+  ],
+  "market": null,
+  "src": [
+   [
+    "Wikipedia: NES models",
+    "https://en.wikipedia.org/wiki/Nintendo_Entertainment_System_models"
+   ]
+  ]
+ },
+ "famicom|Classic Edition": {
+  "desc": "Міні-консоль NES Classic Edition, анонсована 14 липня 2016 року, на ринку з листопада 2016. Вбудовані 30 ігор, картриджів немає.",
+  "spec": "2016 · міні-консоль · 30 ігор",
+  "specs": {
+   "Рік": "2016 (листопад)",
+   "Відео": "HDMI",
+   "Контролери": "в стилі NES",
+   "Картриджі": "немає, ігри вбудовані",
+   "Особливість": "30 вбудованих ігор"
+  },
+  "pros": [
+   "Не потрібні картриджі",
+   "Готова до сучасного ТВ"
+  ],
+  "cons": [
+   "Закритий набір ігор",
+   "Короткі кабелі контролерів"
+  ],
+  "market": null,
+  "src": [
+   [
+    "Wikipedia: NES",
+    "https://en.wikipedia.org/wiki/NES"
+   ]
+  ]
+ },
+ "famicom|Famicom Disk System": {
+  "desc": "Дисковод до Famicom, випущений в Японії 21 лютого 1986 року за ¥15 000. Працює з 3-дюймовими дисками.",
+  "compat": [
+   [
+    "Консолі",
+    "Famicom (Японія)"
+   ],
+   [
+    "Носій",
+    "3-дюймові диски"
+   ]
+  ],
+  "fits": [
+   [
+    "Famicom (HVC-001)",
+    "yes",
+    "Японія, 1986"
+   ]
+  ],
+  "market": null,
+  "src": [
+   [
+    "Wikipedia: NES",
+    "https://en.wikipedia.org/wiki/NES"
+   ]
+  ]
+ },
+ "famicom|Zapper": {
+  "desc": "Світловий пістолет для NES (1985).",
+  "market": null,
+  "src": [
+   [
+    "Wikipedia: NES",
+    "https://en.wikipedia.org/wiki/NES"
+   ]
+  ]
+ },
+ "famicom|R.O.B.": {
+  "desc": "Робот-помічник 1985 року для NES; ігрова іграшка, що реагує на сигнали з екрана.",
+  "market": null,
+  "src": [
+   [
+    "Wikipedia: NES",
+    "https://en.wikipedia.org/wiki/NES"
+   ]
+  ]
+ },
+ "famicom|Power Glove": {
+  "desc": "Рукавичка-контролер для NES 1989 року від Mattel.",
+  "market": null
+ },
+ "famicom|NES Controller": {
+  "desc": "Знімний контролер NES з хрестовиною, двома кнопками, Start і Select (1985). Новіша «кістка» йде в комплекті з NES-101.",
+  "fits": [
+   [
+    "NES (front-loader)",
+    "yes",
+    "знімний"
+   ],
+   [
+    "NES-101 (top-loader)",
+    "yes",
+    "версія «кістка» в комплекті"
+   ],
+   [
+    "Famicom (HVC-001)",
+    "no",
+    "контролери незнімні"
+   ]
+  ],
+  "market": null,
+  "src": [
+   [
+    "Wikipedia: NES models",
+    "https://en.wikipedia.org/wiki/Nintendo_Entertainment_System_models"
+   ],
+   [
+    "Wikipedia: NES",
+    "https://en.wikipedia.org/wiki/NES"
+   ]
+  ]
+ },
+ "gc|GameCube": {
+  "desc": "Оригінальна консоль Nintendo на міні-DVD. Має чотири порти контролерів, два слоти карт пам'яті та паралельний швидкісний порт для Game Boy Player. Цифровий AV-вихід був лише в ранніх моделях DOL-001.",
+  "spec": "IBM Gekko 486 МГц · ATI Flipper 162 МГц · 24 МБ 1T-SRAM · міні-DVD",
+  "specs": {
+   "Процесор": "IBM Gekko, 486 МГц",
+   "Пам'ять": "24 МБ 1T-SRAM (43 МБ разом)",
+   "Носій": "міні-DVD 8 см, ~1,5 ГБ",
+   "Розміри / вага": "150×161×110 мм, 1,4 кг",
+   "Випуск": "2001 (Японія 14 вер., США 18 лис.), Європа 2002"
+  },
+  "pros": [
+   "Компактний, з ручкою",
+   "Чотири порти контролерів",
+   "Рання DOL-001 має цифровий AV"
+  ],
+  "cons": [
+   "Диски малого формату, без DVD-фільмів",
+   "Продано ~21,74 млн, менше за конкурентів"
+  ],
+  "market": null,
+  "src": [
+   [
+    "Wikipedia: GameCube",
+    "https://en.wikipedia.org/wiki/GameCube"
+   ]
+  ]
+ },
+ "gc|Panasonic Q": {
+  "desc": "Гібрид GameCube з DVD-програвачем, лише для Японії. Вийшов 14 грудня 2001 року за ¥39 800 і знятий у грудні 2003. Запускає диски GameCube та звичайні DVD.",
+  "spec": "Японія · 14.12.2001 · ¥39 800 · з DVD-програвачем",
+  "specs": {
+   "Процесор": "не підтверджено джерелами",
+   "Пам'ять": "не підтверджено джерелами",
+   "Носій": "міні-DVD + повнорозмірні DVD",
+   "Розміри / вага": "не підтверджено джерелами",
+   "Випуск": "2001 (14 грудня, лише Японія)"
+  },
+  "pros": [
+   "Програє DVD-фільми",
+   "Грає ігри GameCube"
+  ],
+  "cons": [
+   "Лише в Японії",
+   "Висока ціна ¥39 800",
+   "Знятий у 2003"
+  ],
+  "market": null,
+  "src": [
+   [
+    "Wikipedia: GameCube",
+    "https://en.wikipedia.org/wiki/GameCube"
+   ]
+  ]
+ },
+ "gc|WaveBird": {
+  "desc": "Бездротовий RF-контролер 2002 року. Дизайн як у стандартного, працює через приймач у порту контролера від двох батарейок AA, без вібрації для економії енергії. Колір: сірий або платиновий.",
+  "compat": [
+   [
+    "Підключення",
+    "приймач у порт контролера GameCube"
+   ],
+   [
+    "Живлення",
+    "2×AA"
+   ],
+   [
+    "Вібрація",
+    "немає"
+   ]
+  ],
+  "fits": [
+   [
+    "GameCube",
+    "yes",
+    ""
+   ],
+   [
+    "Panasonic Q",
+    "yes",
+    "порти контролерів GameCube; джерело явно не згадує"
+   ]
+  ],
+  "market": null,
+  "src": [
+   [
+    "Wikipedia: GameCube controller",
+    "https://en.wikipedia.org/wiki/GameCube_controller"
+   ]
+  ]
+ },
+ "gc|Game Boy Player": {
+  "desc": "Приставка, що запускає ігри Game Boy, Game Boy Color і GBA на телевізорі через GameCube. Підключається до паралельного швидкісного порту знизу консолі.",
+  "compat": [
+   [
+    "Підключення",
+    "швидкісний паралельний порт GameCube"
+   ],
+   [
+    "Ігри",
+    "Game Boy, Game Boy Color, Game Boy Advance"
+   ]
+  ],
+  "fits": [
+   [
+    "GameCube",
+    "yes",
+    ""
+   ],
+   [
+    "Panasonic Q",
+    "partial",
+    "сумісність не підтверджена джерелами"
+   ]
+  ],
+  "market": null,
+  "src": [
+   [
+    "Wikipedia: GameCube",
+    "https://en.wikipedia.org/wiki/GameCube"
+   ]
+  ]
+ },
+ "gc|Controller": {
+  "desc": "Контролер GameCube 2001 року: шість цифрових кнопок (A, B, X, Y, Z, Start), два аналогові стіки (другий — C-стік), D-pad і два гібридні тригери L та R, вбудована вібрація, кабель 2 м.",
+  "compat": [
+   [
+    "Wii",
+    "оригінальна Wii підтримує всі офіційні контролери; Wii Family Edition і Wii Mini не підтримують"
+   ]
+  ],
+  "market": null,
+  "src": [
+   [
+    "Wikipedia: GameCube controller",
+    "https://en.wikipedia.org/wiki/GameCube_controller"
+   ]
+  ]
+ },
+ "n64|Nintendo 64": {
+  "desc": "Оригінальна консоль 1996 року. Стандартна комплектація має Jumper Pak у порту пам'яті, який можна замінити на Expansion Pak, а геймпад має три «зубці» та аналоговий стік.",
+  "spec": "1996 · картриджі · 4 МБ RAM (до 8 МБ з Expansion Pak)",
+  "specs": {
+   "Рік": "1996",
+   "Носій": "картридж",
+   "Пам'ять": "4 МБ (до 8 МБ з Expansion Pak)",
+   "Порти контролерів": "4",
+   "Розширення": "порт пам'яті (Jumper Pak / Expansion Pak)"
+  },
+  "pros": [
+   "4 порти контролерів",
+   "Розширення пам'яті Expansion Pak"
+  ],
+  "cons": [
+   "Картриджі мають малий обсяг",
+   "Без Expansion Pak деякі ігри не запустяться"
+  ],
+  "market": null,
+  "src": [
+   [
+    "Wikipedia: Nintendo 64 accessories",
+    "https://en.wikipedia.org/wiki/Nintendo_64_accessories"
+   ]
+  ]
+ },
+ "n64|Funtastic Series": {
+  "desc": "Кольорові напівпрозорі корпуси N64, випущені 1999 року. Технічно ідентичні стандартній консолі, відрізняються лише кольором.",
+  "specs": {
+   "Рік": "1999",
+   "Носій": "картридж",
+   "Пам'ять": "4 МБ (до 8 МБ з Expansion Pak)",
+   "Порти контролерів": "4",
+   "Розширення": "порт пам'яті (Jumper Pak / Expansion Pak)"
+  },
+  "market": null
+ },
+ "n64|Controller Pak": {
+  "desc": "Карта пам'яті NUS-004 на 256 кбіт (32 КБ) SRAM з живленням від батареї, розділена на 123 сторінки. Вставляється в нижній порт контролера. Mario Kart 64 використовує 121 сторінку з 123.",
+  "compat": [
+   [
+    "Підключення",
+    "нижній порт контролера N64"
+   ],
+   [
+    "Ємність",
+    "32 КБ, 123 сторінки; сторонні версії мають кілька банків"
+   ],
+   [
+    "Ціна",
+    "початково 19,99 $ (за Next Generation, 1996)"
+   ]
+  ],
+  "fits": [
+   [
+    "Nintendo 64",
+    "yes",
+    "в контролері"
+   ],
+   [
+    "Funtastic Series",
+    "yes",
+    "той самий контролер"
+   ]
+  ],
+  "market": null,
+  "src": [
+   [
+    "Wikipedia: Nintendo 64 accessories",
+    "https://en.wikipedia.org/wiki/Nintendo_64_accessories"
+   ]
+  ]
+ },
+ "n64|Rumble Pak": {
+  "desc": "Модуль вібрації NUS-013, що вставляється в нижній порт контролера. Вийшов 1997 року разом зі Star Fox 64, спершу в комплекті, потім окремо.",
+  "compat": [
+   [
+    "Підключення",
+    "нижній порт контролера N64"
+   ],
+   [
+    "Ігри",
+    "Star Fox 64 і наступні ігри з підтримкою вібрації"
+   ]
+  ],
+  "fits": [
+   [
+    "Nintendo 64",
+    "yes",
+    ""
+   ],
+   [
+    "Funtastic Series",
+    "yes",
+    ""
+   ]
+  ],
+  "market": null,
+  "src": [
+   [
+    "Wikipedia: Nintendo 64 accessories",
+    "https://en.wikipedia.org/wiki/Nintendo_64_accessories"
+   ]
+  ]
+ },
+ "n64|Expansion Pak": {
+  "desc": "Модуль NUS-007 додає 4 МБ RDRAM, збільшуючи пам'ять з 4 до 8 МБ. Ставиться в порт пам'яті замість Jumper Pak; окремо вийшов наприкінці 1998 року.",
+  "compat": [
+   [
+    "Обов'язковий для",
+    "Donkey Kong 64, Majora's Mask, усе ПЗ 64DD, режими StarCraft 64"
+   ],
+   [
+    "Необов'язковий",
+    "багато ігор, переважно для режимів високої роздільності"
+   ],
+   [
+    "Увага",
+    "може спричиняти збої в деяких іграх, наприклад Space Station Silicon Valley"
+   ]
+  ],
+  "fits": [
+   [
+    "Nintendo 64",
+    "yes",
+    "замість Jumper Pak"
+   ],
+   [
+    "Funtastic Series",
+    "yes",
+    "той самий порт пам'яті"
+   ]
+  ],
+  "market": null,
+  "src": [
+   [
+    "Wikipedia: Nintendo 64 accessories",
+    "https://en.wikipedia.org/wiki/Nintendo_64_accessories"
+   ]
+  ]
+ },
+ "n64|64DD": {
+  "desc": "Дисковод NUS-010 на 64 МБ із годинником реального часу, випущений лише в Японії в грудні 1999 року (анонс 1995, відкладений з 1997). Запускався з онлайн-сервісом Randnet; вийшло дев'ять ігор, комерційно провалився.",
+  "compat": [
+   [
+    "Регіон",
+    "лише Японія"
+   ],
+   [
+    "Вимоги",
+    "усе ПЗ потребує Expansion Pak; при японському запуску він ішов у комплекті"
+   ]
+  ],
+  "fits": [
+   [
+    "Nintendo 64",
+    "yes",
+    "з Expansion Pak"
+   ],
+   [
+    "Funtastic Series",
+    "yes",
+    "з Expansion Pak; кольорові корпуси мають той самий порт"
+   ]
+  ],
+  "market": null,
+  "src": [
+   [
+    "Wikipedia: Nintendo 64 accessories",
+    "https://en.wikipedia.org/wiki/Nintendo_64_accessories"
+   ]
+  ]
+ },
+ "n64|Controller": {
+  "desc": "Контролер NUS-005 1996 року: D-pad, десять кнопок (A, B, Start, чотири C, L, R і Z ззаду) та аналоговий стік. Знизу порт для Controller Pak, Rumble Pak або Transfer Pak.",
+  "compat": [
+   [
+    "Порт знизу",
+    "Controller Pak, Rumble Pak, Transfer Pak"
+   ]
+  ],
+  "market": null,
+  "src": [
+   [
+    "Wikipedia: Nintendo 64 accessories",
+    "https://en.wikipedia.org/wiki/Nintendo_64_accessories"
+   ]
+  ]
+ },
+ "snes|Super Famicom": {
+  "desc": "Японський оригінал 1990 року (21 листопада) з кольоровими кнопками. Має композит, S-Video та RGB на 12-контактному мультивиході. Ранні плати SHVC-CPU-01 схильні до відмови мікросхем і витоку конденсаторів.",
+  "spec": "Японія · 21.11.1990 · Ricoh 5A22 3,58 МГц",
+  "specs": {
+   "Рік": "1990 (21 листопада)",
+   "Процесор": "Ricoh 5A22, 3,58 МГц",
+   "Відео": "композит, S-Video, RGB",
+   "Розширення": "порт розширення знизу",
+   "Особливість": "ранні плати ненадійні"
+  },
+  "pros": [
+   "RGB та S-Video на виході",
+   "Сумісний із Satellaview"
+  ],
+  "cons": [
+   "Ранні плати схильні до поломок",
+   "Старий пластик жовтіє й тріскається"
+  ],
+  "market": null,
+  "src": [
+   [
+    "ConsoleMods: SNES Buying Guide",
+    "https://consolemods.org/wiki/SNES:Buying_Guide"
+   ],
+   [
+    "Nintendo Wiki: SNES",
+    "https://nintendo.miraheze.org/wiki/Super_Nintendo_Entertainment_System"
+   ]
+  ]
+ },
+ "snes|SNES": {
+  "desc": "Американська версія, у продажу з 23 серпня 1991 року, з іншим корпусом і кольорами кнопок, ніж у Super Famicom. Картриджі не взаємозамінні без адаптерів. Відеовихід такий самий: композит, S-Video та RGB.",
+  "spec": "США · 23.08.1991 · Ricoh 5A22 3,58 МГц",
+  "specs": {
+   "Рік": "1991 (23 серпня, США)",
+   "Процесор": "Ricoh 5A22, 3,58 МГц",
+   "Відео": "композит, S-Video, RGB",
+   "Розширення": "порт розширення знизу",
+   "Особливість": "інша форма картриджа, ніж у Super Famicom"
+  },
+  "pros": [
+   "RGB та S-Video на виході",
+   "Широка бібліотека ігор"
+  ],
+  "cons": [
+   "Ранні плати ненадійні",
+   "Жовтіючий пластик",
+   "Блок живлення іншого типу, ніж у Super Famicom"
+  ],
+  "market": null,
+  "src": [
+   [
+    "ConsoleMods: SNES Buying Guide",
+    "https://consolemods.org/wiki/SNES:Buying_Guide"
+   ],
+   [
+    "Nintendo Wiki: SNES",
+    "https://nintendo.miraheze.org/wiki/Super_Nintendo_Entertainment_System"
+   ]
+  ]
+ },
+ "snes|SNES Jr. / SFC Jr.": {
+  "desc": "Компактна редизайн-версія: у США з жовтня 1997 року, в Японії з січня 1998. Без кнопки виймання та без порту розширення; відео лише композит через мультивихід (S-Video і RGB прибрано). Зображення чітке, як у 1CHIP-моделей.",
+  "spec": "1997–98 · менший корпус · лише композит · без порту розширення",
+  "specs": {
+   "Рік": "1997 (США), 1998 (Японія)",
+   "Процесор": "Ricoh 5A22, 3,58 МГц",
+   "Відео": "лише композит",
+   "Розширення": "немає",
+   "Особливість": "без кнопки виймання"
+  },
+  "pros": [
+   "Компактний",
+   "Чітке зображення (1CHIP)"
+  ],
+  "cons": [
+   "Немає S-Video та RGB без модифікації",
+   "Немає порту розширення",
+   "Super Famicom Jr. приймає лише японські картриджі"
+  ],
+  "market": null,
+  "src": [
+   [
+    "ConsoleMods: SNES Buying Guide",
+    "https://consolemods.org/wiki/SNES:Buying_Guide"
+   ],
+   [
+    "Nintendo Wiki: SNES",
+    "https://nintendo.miraheze.org/wiki/Super_Nintendo_Entertainment_System"
+   ]
+  ]
+ },
+ "snes|SNES Classic Edition": {
+  "desc": "Міні-консоль 2017 року із 21 попередньо встановленою грою, серед яких Star Fox 2, що раніше офіційно не виходила.",
+  "spec": "2017 · міні-консоль · 21 гра",
+  "specs": {
+   "Рік": "2017",
+   "Процесор": "не підтверджено джерелами",
+   "Відео": "не підтверджено джерелами",
+   "Розширення": "немає",
+   "Особливість": "21 гра, зокрема Star Fox 2"
+  },
+  "pros": [
+   "Star Fox 2 вперше офіційно",
+   "Не потрібні картриджі"
+  ],
+  "cons": [
+   "Фіксований набір ігор"
+  ],
+  "market": null,
+  "src": [
+   [
+    "Nintendo Wiki: SNES",
+    "https://nintendo.miraheze.org/wiki/Super_Nintendo_Entertainment_System"
+   ]
+  ]
+ },
+ "snes|Super Scope": {
+  "desc": "Бездротовий світловий бластер із кнопками вогню, курсору та паузи. Його підтримує невелика кількість ігор.",
+  "market": null,
+  "src": [
+   [
+    "Nintendo Wiki: SNES",
+    "https://nintendo.miraheze.org/wiki/Super_Nintendo_Entertainment_System"
+   ]
+  ]
+ },
+ "snes|SNES Mouse": {
+  "desc": "Миша для окремих ігор. Початково йшла в комплекті з Mario Paint за $59,95.",
+  "market": null,
+  "src": [
+   [
+    "Nintendo Wiki: SNES",
+    "https://nintendo.miraheze.org/wiki/Super_Nintendo_Entertainment_System"
+   ]
+  ]
+ },
+ "snes|Super Game Boy": {
+  "desc": "Картриджний адаптер, що запускає ігри Game Boy і Game Boy Color на SNES.",
+  "market": null,
+  "src": [
+   [
+    "Nintendo Wiki: SNES",
+    "https://nintendo.miraheze.org/wiki/Super_Nintendo_Entertainment_System"
+   ]
+  ]
+ },
+ "snes|Satellaview": {
+  "desc": "Додатковий модуль лише для Японії до Super Famicom; один з перших ліцензованих способів завантажувати ігри. Не працює із Super Famicom Jr.",
+  "compat": [
+   [
+    "Регіон",
+    "лише Японія"
+   ],
+   [
+    "Консолі",
+    "Super Famicom; не працює з Super Famicom Jr."
+   ]
+  ],
+  "fits": [
+   [
+    "Super Famicom",
+    "yes",
+    "Японія"
+   ],
+   [
+    "SNES",
+    "no",
+    "модуль лише для Японії, джерело прямо не підтверджує"
+   ],
+   [
+    "SNES Jr. / SFC Jr.",
+    "no",
+    "немає порту розширення; джерело прямо називає Super Famicom Jr."
+   ]
+  ],
+  "market": null,
+  "src": [
+   [
+    "Nintendo Wiki: SNES",
+    "https://nintendo.miraheze.org/wiki/Super_Nintendo_Entertainment_System"
+   ],
+   [
+    "ConsoleMods: SNES Buying Guide",
+    "https://consolemods.org/wiki/SNES:Buying_Guide"
+   ]
+  ]
+ },
+ "snes|Super Nintendo Controller": {
+  "desc": "Контролер, що додав до розкладки NES чотири кнопки та плечові L/R, із закругленішою формою. У американської версії інші кольори кнопок.",
+  "market": null,
+  "src": [
+   [
+    "Nintendo Wiki: SNES",
+    "https://nintendo.miraheze.org/wiki/Super_Nintendo_Entertainment_System"
+   ]
+  ]
+ },
+ "switch|Nintendo Switch": {
+  "desc": "Оригінальна гібридна консоль 3 березня 2017 року на Nvidia Tegra X1. Екран 6,2″ LCD 720p, 32 ГБ, автономність 2,5–6,5 години за довідкою Wikipedia; на сайті Nintendo зазначено 4,5–9 год для актуальної HAC-001.",
+  "spec": "6,2″ LCD 720p · 32 ГБ · 297 г",
+  "specs": {
+   "Екран": "6,2″ LCD, 720p",
+   "Пам'ять": "32 ГБ",
+   "Батарея": "2,5–6,5 год",
+   "Вага": "297 г",
+   "Док / ТВ": "так"
+  },
+  "pros": [
+   "Режим TV і портативний",
+   "Слот microSD до 2 ТБ"
+  ],
+  "cons": [
+   "Коротша батарея, ніж у нової ревізії"
+  ],
+  "market": null,
+  "src": [
+   [
+    "Wikipedia: Nintendo Switch",
+    "https://en.wikipedia.org/wiki/Nintendo_Switch"
+   ]
+  ]
+ },
+ "switch|Switch (нова батарея)": {
+  "desc": "Ревізія HAC-001(-01), оголошена 17 липня 2019. Тегра X1+ підвищила автономність до 4,5–9 годин; інших змін компонентів немає. Екран трохи яскравіший і тепліший, а антена Joy-Con перенесена; на коробці червоний фон.",
+  "spec": "HAC-001(-01) · 4,5–9 год · Tegra X1+",
+  "specs": {
+   "Екран": "6,2″ LCD, 720p",
+   "Пам'ять": "32 ГБ",
+   "Батарея": "4,5–9 год",
+   "Вага": "297 г",
+   "Док / ТВ": "так"
+  },
+  "pros": [
+   "Значно довша автономність, ніж в оригіналу"
+  ],
+  "cons": [
+   "Дрейф стіків Joy-Con трапляється й тут"
+  ],
+  "market": null,
+  "src": [
+   [
+    "Wikipedia: Nintendo Switch",
+    "https://en.wikipedia.org/wiki/Nintendo_Switch"
+   ],
+   [
+    "iMore: Switch V2 vs original",
+    "https://www.imore.com/how-new-nintendo-switch-compares-original-model"
+   ]
+  ]
+ },
+ "switch|Switch Lite": {
+  "desc": "Суто портативна модель з вбудованими контролерами, 20 вересня 2019 за $199,99. Екран 5,5″ LCD 720p, без док-станції та виходу на ТВ.",
+  "spec": "5,5″ LCD 720p · 32 ГБ · 277 г · без ТВ",
+  "specs": {
+   "Екран": "5,5″ LCD, 720p",
+   "Пам'ять": "32 ГБ",
+   "Батарея": "3–7 год",
+   "Вага": "277 г",
+   "Док / ТВ": "ні"
+  },
+  "pros": [
+   "Найдешевша та найлегша",
+   "Вбудовані контролери"
+  ],
+  "cons": [
+   "Немає виходу на ТВ",
+   "Менший екран"
+  ],
+  "market": null,
+  "src": [
+   [
+    "Wikipedia: Nintendo Switch",
+    "https://en.wikipedia.org/wiki/Nintendo_Switch"
+   ],
+   [
+    "Nintendo: tech specs",
+    "https://www.nintendo.com/us/switch/tech-specs/"
+   ]
+  ]
+ },
+ "switch|Switch OLED": {
+  "desc": "Модель 8 жовтня 2021 за $349,99 із 7-дюймовим OLED 720p, 64 ГБ, магнієвим корпусом, ширшою підставкою та док-станцією з портом LAN. Покращене аудіо.",
+  "spec": "7″ OLED 720p · 64 ГБ · 319 г",
+  "specs": {
+   "Екран": "7″ OLED, 720p",
+   "Пам'ять": "64 ГБ",
+   "Батарея": "4,5–9 год (сайт Nintendo)",
+   "Вага": "319 г",
+   "Док / ТВ": "так, 1080p"
+  },
+  "pros": [
+   "Яскравий OLED",
+   "Ширша підставка",
+   "Док із портом LAN"
+  ],
+  "cons": [
+   "Дорожча за інші моделі"
+  ],
+  "market": null,
+  "src": [
+   [
+    "Wikipedia: Nintendo Switch",
+    "https://en.wikipedia.org/wiki/Nintendo_Switch"
+   ],
+   [
+    "Nintendo: tech specs",
+    "https://www.nintendo.com/us/switch/tech-specs/"
+   ]
+  ]
+ },
+ "switch|Joy-Con": {
+  "desc": "Знімні контролери Switch з акселерометром, гіроскопом, HD Rumble та Bluetooth; у правому — ІЧ-датчик і NFC. Батарея 525 мАг, не знімна. Дрейф стіків трапляється, Nintendo ремонтує за гарантією.",
+  "compat": [
+   [
+    "Запуск",
+    "3 березня 2017 разом із Switch"
+   ],
+   [
+    "До одного пристрою",
+    "до восьми Joy-Con"
+   ],
+   [
+    "Switch Lite",
+    "Lite має вбудовані контролери; сторонні підключаються бездротово"
+   ]
+  ],
+  "fits": [
+   [
+    "Nintendo Switch",
+    "yes",
+    ""
+   ],
+   [
+    "Switch (нова батарея)",
+    "yes",
+    ""
+   ],
+   [
+    "Switch Lite",
+    "partial",
+    "не кріпляться, лише бездротово"
+   ],
+   [
+    "Switch OLED",
+    "yes",
+    ""
+   ]
+  ],
+  "market": null,
+  "src": [
+   [
+    "Wikipedia: Joy-Con",
+    "https://en.wikipedia.org/wiki/Joy-Con"
+   ],
+   [
+    "Wikipedia: Nintendo Switch",
+    "https://en.wikipedia.org/wiki/Nintendo_Switch"
+   ]
+  ]
+ },
+ "switch|Pro Controller": {
+  "desc": "Окремий бездротовий контролер Switch: Bluetooth, зарядка через USB-C.",
+  "compat": [
+   [
+    "Підключення",
+    "Bluetooth, зарядка USB-C"
+   ]
+  ],
+  "market": null,
+  "src": [
+   [
+    "Wikipedia: Nintendo Switch",
+    "https://en.wikipedia.org/wiki/Nintendo_Switch"
+   ]
+  ]
+ },
+ "switch|Nintendo Labo": {
+  "desc": "Картонні конструктори Toy-Con, що кріпляться до консолі та Joy-Con. Анонсовано в січні 2018. Не повністю підходять до Switch OLED.",
+  "compat": [
+   [
+    "OLED",
+    "не вписується в деякі конструкції Labo"
+   ]
+  ],
+  "fits": [
+   [
+    "Nintendo Switch",
+    "yes",
+    ""
+   ],
+   [
+    "Switch (нова батарея)",
+    "yes",
+    ""
+   ],
+   [
+    "Switch Lite",
+    "no",
+    "Lite має вбудовані контролери; Labo потребує знімних Joy-Con"
+   ],
+   [
+    "Switch OLED",
+    "partial",
+    "не підходить для частини конструкцій"
+   ]
+  ],
+  "market": null,
+  "src": [
+   [
+    "Wikipedia: Nintendo Switch",
+    "https://en.wikipedia.org/wiki/Nintendo_Switch"
+   ],
+   [
+    "Nintendo: Switch compare",
+    "https://nintendo.com/switch/compare"
+   ]
+  ]
+ },
+ "switch|Ring-Con": {
+  "desc": "Гнучке пластикове кільце для Ring Fit Adventure (жовтень 2019), у яке вставляється Joy-Con; у грі є ремінь для ноги.",
+  "compat": [
+   [
+    "Гра",
+    "Ring Fit Adventure"
+   ],
+   [
+    "Joy-Con",
+    "потрібні знімні Joy-Con"
+   ]
+  ],
+  "market": null,
+  "src": [
+   [
+    "Wikipedia: Nintendo Switch",
+    "https://en.wikipedia.org/wiki/Nintendo_Switch"
+   ]
+  ]
+ },
+ "switch2|Standard": {
+  "desc": "Сама консоль Switch 2, випуск 5 червня 2025. Має 7,9-дюймовий LCD 1080p до 120 кадр/с з HDR, 256 ГБ пам'яті; у режимі ТВ док дає до 4K у сумісних іграх.",
+  "spec": "7,9″ LCD 1080p · 256 ГБ · до 4K у док-станції",
+  "specs": {
+   "Екран": "7,9″ LCD, 1080p, до 120 кадр/с",
+   "Пам'ять": "256 ГБ",
+   "TV-режим": "до 4K",
+   "Випуск": "2025-06-05",
+   "Вага": "не підтверджено джерелами"
+  },
+  "pros": [
+   "Великий екран 7,9″ з HDR",
+   "256 ГБ пам'яті"
+  ],
+  "cons": [
+   "Нова екосистема контролерів"
+  ],
+  "market": null,
+  "src": [
+   [
+    "Mario Wiki: Nintendo Switch 2",
+    "https://mariowiki.com/Nintendo_Switch_2"
+   ]
+  ]
+ },
+ "switch2|Mario Kart World Bundle": {
+  "desc": "Консоль Switch 2 у комплекті з грою Mario Kart World за $499,99 (за приміткою сайту). Апаратно збігається зі Standard.",
+  "specs": {
+   "Екран": "7,9″ LCD, 1080p, до 120 кадр/с",
+   "Пам'ять": "256 ГБ",
+   "TV-режим": "до 4K",
+   "Випуск": "2025",
+   "Вага": "не підтверджено джерелами"
+  },
+  "market": null,
+  "src": [
+   [
+    "Mario Wiki: Nintendo Switch 2",
+    "https://mariowiki.com/Nintendo_Switch_2"
+   ]
+  ]
+ },
+ "switch2|Joy-Con 2": {
+  "desc": "Магнітні контролери, що від'єднуються кнопкою. Більші за оригінальні Joy-Con, мають оптичні сенсори збоку для керування як мишею; на правому нова кнопка C для GameChat, а ІЧ-сенсора немає.",
+  "compat": [
+   [
+    "Кріплення",
+    "магнітне, від'єднання кнопкою"
+   ],
+   [
+    "Особливості",
+    "оптичні сенсори (режим миші), кнопка C"
+   ]
+  ],
+  "fits": [
+   [
+    "Standard",
+    "yes",
+    ""
+   ],
+   [
+    "Mario Kart World Bundle",
+    "yes",
+    ""
+   ]
+  ],
+  "market": null,
+  "src": [
+   [
+    "Mario Wiki: Nintendo Switch 2",
+    "https://mariowiki.com/Nintendo_Switch_2"
+   ]
+  ]
+ },
+ "switch2|Pro Controller": {
+  "desc": "Схожий на Pro Controller для Switch, але додає кнопку C, програмовані GL і GR та аудіороз'єм. Акумулятор більше не замінюється користувачем.",
+  "compat": [
+   [
+    "Нове",
+    "кнопка C, GL/GR, аудіороз'єм"
+   ]
+  ],
+  "fits": [
+   [
+    "Standard",
+    "yes",
+    ""
+   ],
+   [
+    "Mario Kart World Bundle",
+    "yes",
+    ""
+   ]
+  ],
+  "market": null,
+  "src": [
+   [
+    "Mario Wiki: Nintendo Switch 2",
+    "https://mariowiki.com/Nintendo_Switch_2"
+   ]
+  ]
+ },
+ "switch2|Camera": {
+  "desc": "USB-C камера 1080p з ширококутним об'єктивом і шторкою конфіденційності для GameChat та сумісних ігор. HORI випустила в день запуску версію Piranha Plant, що підтримує лише 480p.",
+  "compat": [
+   [
+    "Підключення",
+    "USB-C"
+   ],
+   [
+    "Якість",
+    "1080p; версія HORI Piranha Plant лише 480p"
+   ]
+  ],
+  "fits": [
+   [
+    "Standard",
+    "yes",
+    ""
+   ],
+   [
+    "Mario Kart World Bundle",
+    "yes",
+    ""
+   ]
+  ],
+  "market": null,
+  "src": [
+   [
+    "Mario Wiki: Nintendo Switch 2",
+    "https://mariowiki.com/Nintendo_Switch_2"
+   ]
+  ]
+ },
+ "wii|Wii": {
+  "desc": "Оригінальна Wii (RVL-001, листопад 2006) має чотири порти контролерів GameCube та два слоти карт пам'яті під верхніми кришками, а отже, нативно грає GameCube. Є два USB, слот SD і щілинний дисковод.",
+  "spec": "RVL-001 · 4 порти GC, 2 слоти карт · 2×USB · SD",
+  "specs": {
+   "Модель": "RVL-001",
+   "Порти GameCube": "4 + 2 слоти карт",
+   "USB": "2",
+   "Слот SD": "так",
+   "Онлайн": "так"
+  },
+  "pros": [
+   "Сумісність з іграми й аксесуарами GameCube",
+   "Два USB та слот SD"
+  ],
+  "cons": [
+   "Положення вертикальне (за офіційним описом)"
+  ],
+  "market": null,
+  "src": [
+   [
+    "Nintendo: Wii models",
+    "https://en-americas-support.nintendo.com/app/answers/detail/a_id/2650/~/what-is-the-difference-between-the-models-of-wii-consoles"
+   ],
+   [
+    "ConsoleMods: Wii Buying Guide",
+    "https://consolemods.org/wiki/Wii:Buying_Guide"
+   ]
+  ]
+ },
+ "wii|Wii Family Edition": {
+  "desc": "Модель RVL-101 (жовтень 2011) стоїть горизонтально. Без портів GameCube та слотів карт пам'яті, не запускає диски GameCube; деякі ігри Wii, що потребують цих портів, не працюють.",
+  "spec": "RVL-101 · горизонтально · без GC · USB ×2, SD",
+  "specs": {
+   "Модель": "RVL-101",
+   "Порти GameCube": "немає",
+   "USB": "2",
+   "Слот SD": "так",
+   "Онлайн": "так"
+  },
+  "pros": [
+   "Компактніша для горизонтального положення",
+   "Зберігає два USB та SD"
+  ],
+  "cons": [
+   "Немає сумісності з GameCube",
+   "Частина ігор Wii з портами GC працює частково або не працює"
+  ],
+  "market": null,
+  "src": [
+   [
+    "Nintendo: Wii models",
+    "https://en-americas-support.nintendo.com/app/answers/detail/a_id/2650/~/what-is-the-difference-between-the-models-of-wii-consoles"
+   ],
+   [
+    "ConsoleMods: Wii Buying Guide",
+    "https://consolemods.org/wiki/Wii:Buying_Guide"
+   ]
+  ]
+ },
+ "wii|Wii Mini": {
+  "desc": "Модель RVL-201 (кінець 2012) із завантаженням зверху. Немає GameCube, лише один USB, немає слота SD і кнопки скидання, а також Wi-Fi, тож в інтернет не вийти й оновлення не отримати. Відео лише композитне, до 480i.",
+  "spec": "RVL-201 · без Wi-Fi · 1×USB · композит",
+  "specs": {
+   "Модель": "RVL-201",
+   "Порти GameCube": "немає",
+   "USB": "1",
+   "Слот SD": "ні",
+   "Онлайн": "ні"
+  },
+  "pros": [
+   "Найкомпактніша модель"
+  ],
+  "cons": [
+   "Без Wi-Fi й онлайну",
+   "Лише композитне відео",
+   "Немає слота SD",
+   "Немає сумісності з GameCube"
+  ],
+  "market": null,
+  "src": [
+   [
+    "Nintendo: Wii models",
+    "https://en-americas-support.nintendo.com/app/answers/detail/a_id/2650/~/what-is-the-difference-between-the-models-of-wii-consoles"
+   ],
+   [
+    "ConsoleMods: Wii Buying Guide",
+    "https://consolemods.org/wiki/Wii:Buying_Guide"
+   ]
+  ]
+ },
+ "wii|Wii Remote": {
+  "desc": "Рухомий контролер Wii (листопад 2006) з акселерометром і оптичним датчиком, спрямованим на Sensor Bar (до ~5 м). З'єднання по Bluetooth, до чотирьох контролерів на ~10 м; має динамік. Гіроскоп з'являється лише з MotionPlus або Wii Remote Plus.",
+  "compat": [
+   [
+    "Живлення",
+    "2×AA, ~60 год без вказування і ~25 год із ним"
+   ],
+   [
+    "Wii U",
+    "підтримується в іграх без GamePad; Wii Remote Plus перевипущено для Wii U у листопаді 2012"
+   ]
+  ],
+  "market": null,
+  "src": [
+   [
+    "Wikipedia: Wii Remote",
+    "https://en.wikipedia.org/wiki/Wii_Remote"
+   ],
+   [
+    "Nintendo: Wii accessories on Wii U",
+    "https://en-americas-support.nintendo.com/app/answers/detail/a_id/1441/~/compatible-wii-accessories"
+   ]
+  ]
+ },
+ "wii|Nunchuk": {
+  "desc": "Додатковий контролер з аналоговим стіком, кнопками C і Z та власним акселерометром. Без вібрації, з'єднується шнуром довжиною близько 1–1,2 м, йшов у комплекті з Wii.",
+  "compat": [
+   [
+    "Підключення",
+    "до Wii Remote"
+   ],
+   [
+    "Wii U",
+    "підтримується (за довідкою Nintendo)"
+   ]
+  ],
+  "market": null,
+  "src": [
+   [
+    "Wikipedia: Wii Remote",
+    "https://en.wikipedia.org/wiki/Wii_Remote"
+   ],
+   [
+    "Nintendo: Wii accessories on Wii U",
+    "https://en-americas-support.nintendo.com/app/answers/detail/a_id/1441/~/compatible-wii-accessories"
+   ]
+  ]
+ },
+ "wii|Balance Board": {
+  "desc": "Платформа-вага 2007 року для ігор на баланс. Дані про сенсори тут не підтверджено джерелами.",
+  "compat": [
+   [
+    "Wii U",
+    "підтримується (довідка Nintendo)"
+   ]
+  ],
+  "market": null,
+  "src": [
+   [
+    "Nintendo: Wii accessories on Wii U",
+    "https://en-americas-support.nintendo.com/app/answers/detail/a_id/1441/~/compatible-wii-accessories"
+   ]
+  ]
+ },
+ "wii|MotionPlus": {
+  "desc": "Насадка на Wii Remote (червень 2009) з двоосьовим камертонним та одноосьовим гіроскопами для точнішого руху; додає близько 4 см довжини. Wii Remote Plus із вбудованим MotionPlus вийшов у листопаді 2010.",
+  "compat": [
+   [
+    "Підключення",
+    "насадка на Wii Remote; потрібен довший чохол з комплекту"
+   ],
+   [
+    "Обмеження",
+    "не підходить до тісних аксесуарів (Wii Wheel, Zapper, гітари)"
+   ],
+   [
+    "Wii U",
+    "підтримується в іграх"
+   ]
+  ],
+  "market": null,
+  "src": [
+   [
+    "Wikipedia: Wii MotionPlus",
+    "https://en.wikipedia.org/wiki/Wii_MotionPlus"
+   ]
+  ]
+ },
+ "wiiu|Basic": {
+  "desc": "Базовий набір Wii U з 8 ГБ внутрішньої пам'яті. Вийшов 18 листопада 2012 в США й Канаді, 30 листопада в Європі та Австралії, 8 грудня в Японії.",
+  "spec": "8 ГБ · стартовий набір",
+  "specs": {
+   "Пам'ять": "8 ГБ",
+   "Випуск": "2012",
+   "GamePad": "у комплекті",
+   "Колір": "білий (за примітками сайту)",
+   "Набір": "Basic"
+  },
+  "pros": [
+   "Дешевший за Deluxe"
+  ],
+  "cons": [
+   "Лише 8 ГБ пам'яті"
+  ],
+  "market": null,
+  "src": [
+   [
+    "Mario Wiki: Wii U",
+    "https://mariowiki.com/Wii_U"
+   ]
+  ]
+ },
+ "wiiu|Deluxe / Premium": {
+  "desc": "Набір Wii U із 32 ГБ внутрішньої пам'яті (чорна, за примітками сайту). Датами випуску збігається з Basic.",
+  "spec": "32 ГБ · розширений набір",
+  "specs": {
+   "Пам'ять": "32 ГБ",
+   "Випуск": "2012",
+   "GamePad": "у комплекті",
+   "Колір": "чорний (за примітками сайту)",
+   "Набір": "Deluxe / Premium"
+  },
+  "pros": [
+   "Вчетверо більше пам'яті, ніж у Basic"
+  ],
+  "cons": [
+   "Дорожчий за Basic"
+  ],
+  "market": null,
+  "src": [
+   [
+    "Mario Wiki: Wii U",
+    "https://mariowiki.com/Wii_U"
+   ]
+  ]
+ },
+ "wiiu|Wii U GamePad": {
+  "desc": "Стандартний контролер Wii U з 6,2-дюймовим резистивним сенсорним екраном 854×480, фронтальною камерою 1,3 Мп та NFC для amiibo. З консоллю зв'язується через модифікований Wi-Fi.",
+  "compat": [
+   [
+    "Екран",
+    "6,2″, 854×480, резистивний"
+   ],
+   [
+    "Батарея",
+    "1500 мАг, ~3–5 год; у Японії була акумулятор 2550 мАг (понад 8 год)"
+   ],
+   [
+    "Камера",
+    "1,3 Мп, фронтальна"
+   ],
+   [
+    "Кількість",
+    "один на консоль; окремо продавався з 24 листопада 2015"
+   ]
+  ],
+  "fits": [
+   [
+    "Basic",
+    "yes",
+    ""
+   ],
+   [
+    "Deluxe / Premium",
+    "yes",
+    ""
+   ]
+  ],
+  "market": null,
+  "src": [
+   [
+    "Wikipedia: Wii U GamePad",
+    "https://en.wikipedia.org/wiki/Wii_U_GamePad"
+   ]
+  ]
+ },
+ "wiiu|Wii U Pro Controller": {
+  "desc": "Класичний контролер 18 листопада 2012 з двома клікабельними стіками, D-pad і Bluetooth, акумулятор 1300 мАг до 80 годин. Наступник Wii Classic Controller.",
+  "compat": [
+   [
+    "Батарея",
+    "1300 мАг, до 80 год; заряджається через Mini USB B"
+   ],
+   [
+    "Кількість",
+    "до чотирьох одночасно (7 у Super Smash Bros. for Wii U)"
+   ],
+   [
+    "Wii",
+    "з іграми Wii несумісний"
+   ]
+  ],
+  "fits": [
+   [
+    "Basic",
+    "yes",
+    ""
+   ],
+   [
+    "Deluxe / Premium",
+    "yes",
+    ""
+   ]
+  ],
+  "market": null,
+  "src": [
+   [
+    "Wikipedia: Wii U Pro Controller",
+    "https://en.wikipedia.org/wiki/Wii_U_Pro_Controller"
+   ]
+  ]
+ }
+});
