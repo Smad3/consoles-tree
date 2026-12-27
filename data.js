@@ -6806,3 +6806,1129 @@ Object.assign(VARDATA, {
   ]
  }
 });
+
+Object.assign(VARDATA, {
+ "genesis|Genesis": {
+  "desc": "Північноамериканська назва Mega Drive (1989), у ранніх ревізіях Model 1 є 9-контактний порт EXT, вихід на навушники з регулятором гучності й порт A/V OUT. За оцінкою GameTechWiki, такі консолі мають найкращий звук з усіх Genesis.",
+  "market": {
+   "loose": 71,
+   "range": [
+    37,
+    109.99
+   ],
+   "date": "2026-12-10",
+   "src": "https://www.pricecharting.com/game/sega-genesis/sega-genesis-model-1-console",
+   "what": "Genesis Model 1 (без ігор у лоті; виключено «reads only», комплекти з іграми та з двома джойстиками)"
+  },
+  "src": [
+   [
+    "ConsoleMods: Genesis Buying Guide",
+    "https://consolemods.org/wiki/Genesis:Buying_Guide"
+   ]
+  ],
+  "specs": {
+   "Форм-фактор": "прямокутний (Model 1)",
+   "Навушники": "є, з регулятором гучності",
+   "Порт розширення": "є (Sega CD, 32X, Power Base Converter)",
+   "Звук": "стерео через вихід навушників / A/V"
+  },
+  "spec": "Прямокутний корпус Model 1 · навушники · порт розширення",
+  "pros": [
+   "Найкращий звук серед ревізій (за GameTechWiki)",
+   "Підтримує Sega CD, 32X і Power Base Converter"
+  ],
+  "cons": [
+   "Ревізії плат різняться якістю звуку й відео",
+   "Ранні версії об’ємніші за Model 2"
+  ]
+ },
+ "genesis|Genesis Model 2": {
+  "desc": "Компактніша квадратна ревізія без виходу на навушники, з єдиним мультивиходом для відео й звуку (стерео в Північній Америці). У США та Європі має червоний індикатор живлення, у японської версії індикатора немає, а живлення вмикає повзунок.",
+  "src": [
+   [
+    "ConsoleMods: Genesis Buying Guide",
+    "https://consolemods.org/wiki/Genesis:Buying_Guide"
+   ],
+   [
+    "PriceCharting: Genesis Model 2",
+    "https://www.pricecharting.com/nl/game/sega-genesis/sega-genesis-model-2-console"
+   ]
+  ],
+  "specs": {
+   "Форм-фактор": "квадратний, компактніший",
+   "Навушники": "немає",
+   "Порт розширення": "є (Sega CD, 32X)",
+   "Звук": "стерео через мультивихід (залежить від плати)"
+  },
+  "spec": "Квадратний корпус · без навушників · один мультивихід",
+  "pros": [
+   "Компактний і легкий у розміщенні",
+   "Працює з Sega CD (тісно прилягає)"
+  ],
+  "cons": [
+   "Якість звуку залежить від плати (VA0–VA1.8 слабкі)",
+   "Деякі плати мають проблеми з 32X"
+  ],
+  "market": {
+   "loose": 59.51,
+   "range": [
+    34.95,
+    85
+   ],
+   "date": "2026-11-10",
+   "src": "https://www.pricecharting.com/nl/game/sega-genesis/sega-genesis-model-2-console",
+   "what": "Genesis Model 2 (бувають з джойстиком і шнурами; виключено нетестовані, мод-версії та без кабелів)"
+  }
+ },
+ "genesis|Power Base Converter": {
+  "desc": "Перехідник для запуску картриджів Master System на Mega Drive/Genesis. Працює з контролерами Master System і Genesis.",
+  "fits": [
+   [
+    "Mega Drive",
+    "partial",
+    "японська й північноамериканська версії підходять лише до Model 1; для Model 2 була окрема європейська версія"
+   ],
+   [
+    "Genesis",
+    "partial",
+    "північноамериканська версія підходить лише до Model 1"
+   ],
+   [
+    "Genesis Model 2",
+    "no",
+    "північноамериканська й японська версії не підходять; для Європи випускали версію для Model 2"
+   ]
+  ],
+  "src": [
+   [
+    "GameTechWiki: Sega Mega Drive/Genesis",
+    "https://www.gametechwiki.com/w/index.php/Sega_Mega_Drive/Genesis"
+   ],
+   [
+    "ConsoleMods: Genesis Buying Guide",
+    "https://consolemods.org/wiki/Genesis:Buying_Guide"
+   ],
+   [
+    "PriceCharting: Power Base Converter",
+    "https://www.pricecharting.com/game/46409"
+   ]
+  ],
+  "market": {
+   "loose": 105.76,
+   "range": [
+    50,
+    149.99
+   ],
+   "date": "2026-08-05",
+   "src": "https://www.pricecharting.com/game/46409",
+   "what": "Power Base Converter (модель 1620, лише адаптер; виключено комплекти з консоллю та продажі до 2024 р.)"
+  },
+  "compat": [
+   [
+    "Підтримувані консолі",
+    "Master System і Genesis контролери працюють з адаптером"
+   ],
+   [
+    "Обмеження",
+    "Genesis Model 3, Nomad не мають порту розширення — не підходять"
+   ]
+  ]
+ },
+ "genesis|Mega Drive": {
+  "desc": "Оригінальна японська версія 16-бітної консолі Sega (1988), відома в Америці як Genesis. Для Японії це ревізія типу Model 1; з нею працюють додатки Mega-CD і 32X (залежно від ревізії плати).",
+  "src": [
+   [
+    "ConsoleMods: Genesis Buying Guide",
+    "https://consolemods.org/wiki/Genesis:Buying_Guide"
+   ]
+  ]
+ },
+ "genesis|Genesis Nomad": {
+  "desc": "Портативна версія Genesis (жовтень 1995, лише Північна Америка) з 3,25″ кольоровим LCD з підсвіткою, процесором Motorola 68000 і живленням від шести батарей AA. Грає в картриджі Genesis, але має єдиний окремий порт джойстика, який працює як гравець 2.",
+  "spec": "Екран 3,25″ · шість АА · 2–4 год",
+  "specs": {
+   "Екран": "3,25″ кольоровий LCD",
+   "Живлення": "6 × AA",
+   "Робота від батареї": "2–4 год",
+   "Процесор": "Motorola 68000",
+   "Порт джойстика": "один (як гравець 2)",
+   "Регіон": "лише Північна Америка"
+  },
+  "pros": [
+   "Запускає звичайні картриджі Genesis",
+   "Портативна 16-бітна бібліотека"
+  ],
+  "cons": [
+   "Не підтримує Sega CD, 32X і Power Base Converter",
+   "Висока витрата батарей"
+  ],
+  "market": {
+   "loose": 349.57,
+   "range": [
+    279.99,
+    575
+   ],
+   "date": "2026-12-17",
+   "src": "https://www.pricecharting.com:443/game/sega-genesis/sega-nomad",
+   "what": "Sega Nomad (виключено з несправним екраном, моди IPS, без звуку та комплекти з грою)"
+  },
+  "src": [
+   [
+    "Wikipedia: Genesis Nomad",
+    "https://en.wikipedia.org/wiki/Genesis_Nomad"
+   ],
+   [
+    "PriceCharting: Sega Nomad",
+    "https://www.pricecharting.com:443/game/sega-genesis/sega-nomad"
+   ]
+  ]
+ },
+ "genesis|Mega Drive Mini": {
+  "desc": "Міні-консоль Sega 2019 року з вбудованим набором ігор Mega Drive (Genesis); окремі картриджі не потрібні.",
+  "src": [],
+  "market": {
+   "loose": 99.81,
+   "range": [
+    64.95,
+    119.98
+   ],
+   "date": "2026-12-18",
+   "src": "https://www.pricecharting.com/game/sega-genesis/sega-genesis-mini",
+   "what": "Genesis Mini 2019 (MK-16000, чорна; виключено 30th Anniversary, відкриті коробки та нестандартні комплекти)"
+  }
+ },
+ "genesis|Sega CD / Mega-CD": {
+  "desc": "CD-приставка 1991 року, що підключається до порту розширення Mega Drive/Genesis і додає ігри на дисках. Модель 1 ставиться під Model 1 консоль, Model 2 також сумісна.",
+  "market": {
+   "loose": 399.99,
+   "range": [
+    299.99,
+    510
+   ],
+   "date": "2026-12-11",
+   "src": "https://www.pricecharting.com/game/sega-cd/sega-cd-model-1-console",
+   "what": "Sega CD Model 1 (лише привід; виключено комплекти з Genesis, несправні та без диска)"
+  },
+  "fits": [
+   [
+    "Mega Drive",
+    "yes",
+    "через порт розширення (залежить від ревізії плати)"
+   ],
+   [
+    "Genesis",
+    "yes",
+    "Model 1 та Model 2 працюють з Sega CD"
+   ],
+   [
+    "Genesis Model 2",
+    "yes",
+    "Model 1 CD прилягає тісно"
+   ],
+   [
+    "Genesis Nomad",
+    "no",
+    "не сумісна"
+   ]
+  ],
+  "compat": [
+   [
+    "Genesis 3",
+    "не підтримує Sega CD (немає порту розширення)"
+   ]
+  ],
+  "src": [
+   [
+    "ConsoleMods: Genesis Buying Guide",
+    "https://consolemods.org/wiki/Genesis:Buying_Guide"
+   ],
+   [
+    "PriceCharting: Sega CD Model 1",
+    "https://www.pricecharting.com/game/sega-cd/sega-cd-model-1-console"
+   ]
+  ]
+ },
+ "genesis|Menacer": {
+  "desc": "Бездротовий інфрачервоний світловий пістолет (1992) із трьох знімних частин: пістолет, подвійний приціл і плечовий упор. Сенсор підключається до другого порту джойстика і вмикається на верхівці телевізора; працює на шести AAA на відстані приблизно 4–12 футів.",
+  "compat": [
+   [
+    "Ігри",
+    "шестиігровий картридж у комплекті й близько 7 інших ігор (T2: The Arcade Game, Mad Dog McCree, Body Count)"
+   ],
+   [
+    "Екран",
+    "працює з ЕПТ, бо рахує рядки розгортки"
+   ]
+  ],
+  "fits": [
+   [
+    "Mega Drive",
+    "yes",
+    "порт джойстика 2"
+   ],
+   [
+    "Genesis",
+    "yes",
+    "порт джойстика 2"
+   ],
+   [
+    "Genesis Model 2",
+    "yes",
+    "порт джойстика 2"
+   ]
+  ],
+  "src": [
+   [
+    "Wikipedia: Menacer",
+    "https://en.wikipedia.org/wiki/Menacer"
+   ]
+  ]
+ },
+ "genesis|32X": {
+  "desc": "Розширення (1994), що додає 32-бітну графіку для Genesis. Підключається через порт розширення, тому не працює з Genesis 3 і Nomad.",
+  "fits": [
+   [
+    "Mega Drive",
+    "partial",
+    "залежить від ревізії плати; деякі плати Model 1 потребують сервісного виправлення"
+   ],
+   [
+    "Genesis",
+    "partial",
+    "VA4–VA6.8 потребують виправлення"
+   ],
+   [
+    "Genesis Model 2",
+    "partial",
+    "VA2.3 і VA4 мають проблеми, VA4 глючить на оригінальних картриджах"
+   ],
+   [
+    "Genesis Nomad",
+    "no",
+    "не сумісний"
+   ]
+  ],
+  "src": [
+   [
+    "ConsoleMods: Genesis Buying Guide",
+    "https://consolemods.org/wiki/Genesis:Buying_Guide"
+   ]
+  ]
+ },
+ "genesis|3-Button Controller": {
+  "desc": "Стандартний контролер Mega Drive/Genesis (1988) із трьома кнопками дії.",
+  "src": []
+ },
+ "genesis|6-Button Controller": {
+  "desc": "Шестикнопковий контролер (1993) для файтингів. Японські Model 2 поставлялися з шестикнопковим контролером.",
+  "market": {
+   "loose": 26.7,
+   "range": [
+    16.4,
+    30
+   ],
+   "date": "2026-09-27",
+   "src": "https://www.pricecharting.com/game/sega-genesis/sega-genesis-6-button-controller",
+   "what": "оригінальний MK-1653 (виключено Saturn, сторонні та MK-1470 з турбо)"
+  },
+  "src": [
+   [
+    "GameTechWiki: Sega Mega Drive/Genesis",
+    "https://www.gametechwiki.com/w/index.php/Sega_Mega_Drive/Genesis"
+   ],
+   [
+    "PriceCharting: 6 Button Controller",
+    "https://www.pricecharting.com/game/sega-genesis/sega-genesis-6-button-controller"
+   ]
+  ]
+ },
+ "saturn|Saturn (Model 1)": {
+  "desc": "Оригінальна 32-бітна консоль Sega (Японія 22.11.1994, США 11.05.1995, Європа 08.07.1995). Має два процесори Hitachi SH-2, швидкісний CD-привід і слот для картриджів розширення. Має овальні кнопки живлення й скидання з глянцевою рамкою та індикатор «Access» диска.",
+  "spec": "2 × SH-2 28,6 МГц · 16 Мбіт RAM · 2× CD-ROM",
+  "specs": {
+   "Процесори": "2 × Hitachi SH-2 28,6 МГц",
+   "Розміри": "260 × 230 × 83 мм",
+   "Кнопки живлення": "овальні, глянцева рамка",
+   "Індикатор диска": "є («Access»)",
+   "Колір": "чорний (Японія й Азія — коричнево-сірий із синіми кнопками)"
+  },
+  "pros": [
+   "Два процесори й слот розширення для картриджів",
+   "Індикатор доступу до диска"
+  ],
+  "cons": [
+   "Складна двопроцесорна архітектура",
+   "Початкова ціна $399 була вищою за конкурентів"
+  ],
+  "market": null,
+  "src": [
+   [
+    "ConsoleMods: Saturn Model Differences",
+    "https://consolemods.org/wiki/Saturn:Saturn_Model_Differences"
+   ],
+   [
+    "Wikipedia: Sega Saturn",
+    "https://en.wikipedia.org/wiki/Sega_Saturn"
+   ]
+  ]
+ },
+ "saturn|Hi-Saturn / V-Saturn": {
+  "desc": "Сторонні версії Saturn: Hitachi Hi-Saturn (менший корпус із функцією автомобільної навігації) та JVC V-Saturn. Існують для обох ревізій; Model 1 Hi-Saturn має номер MMP-1, V-Saturn — RG-JX1, V-Saturn має матову рамку кнопок. Model 2 Hi-Saturn зустрічається лише на платі VA9.",
+  "spec": "Японія · Hitachi / JVC",
+  "specs": {
+   "Процесори": "2 × Hitachi SH-2 28,6 МГц",
+   "Розміри": "Hi-Saturn — менший корпус",
+   "Кнопки живлення": "V-Saturn: матова рамка",
+   "Індикатор диска": "залежить від ревізії (Model 1/2)",
+   "Колір": "залежить від ревізії"
+  },
+  "market": null,
+  "src": [
+   [
+    "ConsoleMods: Saturn Model Differences",
+    "https://consolemods.org/wiki/Saturn:Saturn_Model_Differences"
+   ],
+   [
+    "Wikipedia: Sega Saturn",
+    "https://en.wikipedia.org/wiki/Sega_Saturn"
+   ]
+  ]
+ },
+ "saturn|Saturn Model 2": {
+  "desc": "Здешевлена ревізія (1996) із тими самими розмірами й портами. Має кругле кнопки живлення без рамки, не має індикатора «Access». У Японії випускалась світло-сірою (офіційно білою) за ¥20 000, у США й Європі — чорною.",
+  "spec": "Дешевша ревізія · круглі кнопки",
+  "specs": {
+   "Процесори": "2 × Hitachi SH-2 28,6 МГц",
+   "Розміри": "260 × 230 × 83 мм (як Model 1)",
+   "Кнопки живлення": "круглі, без рамки",
+   "Індикатор диска": "немає",
+   "Колір": "Японія — світло-сірий; США, Європа, Корея — чорний"
+  },
+  "pros": [
+   "Дешевша",
+   "Єдиний контролер у всьому світі"
+  ],
+  "cons": [
+   "Немає індикатора Access",
+   "Спрощена конструкція"
+  ],
+  "market": null,
+  "src": [
+   [
+    "ConsoleMods: Saturn Model Differences",
+    "https://consolemods.org/wiki/Saturn:Saturn_Model_Differences"
+   ],
+   [
+    "Wikipedia: Sega Saturn",
+    "https://en.wikipedia.org/wiki/Sega_Saturn"
+   ]
+  ]
+ },
+ "saturn|3D Control Pad": {
+  "desc": "Контролер (1996), створений для Nights into Dreams: звичайний пад із аналоговим стіком для напрямків.",
+  "market": {
+   "loose": 85.28,
+   "range": [
+    64.99,
+    94.99
+   ],
+   "date": "2026-09-13",
+   "src": "https://www.pricecharting.com/game/40398",
+   "what": "Saturn 3D Controller MK-80117 (виключено нерозпаковані/в коробці та продажі «read description»)"
+  },
+  "compat": [
+   [
+    "Ігри",
+    "Nights into Dreams та інші ігри з аналоговою підтримкою"
+   ]
+  ],
+  "fits": [
+   [
+    "Saturn (Model 1)",
+    "yes",
+    "порт контролера Saturn"
+   ],
+   [
+    "Hi-Saturn / V-Saturn",
+    "yes",
+    "порт контролера Saturn"
+   ],
+   [
+    "Saturn Model 2",
+    "yes",
+    "порт контролера Saturn"
+   ]
+  ],
+  "src": [
+   [
+    "Wikipedia: Sega Saturn",
+    "https://en.wikipedia.org/wiki/Sega_Saturn"
+   ],
+   [
+    "PriceCharting: Saturn 3D Controller",
+    "https://www.pricecharting.com/game/40398"
+   ]
+  ]
+ },
+ "saturn|NetLink": {
+  "desc": "Модем 28,8 кбіт/с, що вставляється в слот картриджів Saturn: для прямого дозвону в мультиплеєрі, веб-перегляду й чату. Підтримували Daytona USA, Duke Nukem 3D, Saturn Bomberman, Sega Rally та Virtual On.",
+  "compat": [
+   [
+    "Підключення",
+    "слот для картриджів"
+   ],
+   [
+    "Ігри",
+    "Daytona USA, Duke Nukem 3D, Saturn Bomberman, Sega Rally, Virtual On"
+   ]
+  ],
+  "fits": [
+   [
+    "Saturn (Model 1)",
+    "yes",
+    "слот картриджів"
+   ],
+   [
+    "Hi-Saturn / V-Saturn",
+    "partial",
+    "джерело не уточнює"
+   ],
+   [
+    "Saturn Model 2",
+    "yes",
+    "слот картриджів"
+   ]
+  ],
+  "src": [
+   [
+    "Wikipedia: Sega Saturn",
+    "https://en.wikipedia.org/wiki/Sega_Saturn"
+   ]
+  ]
+ },
+ "saturn|Control Pad": {
+  "desc": "Стандартний контролер Saturn (1994) із шістьма кнопками й двома плечовими. Для Model 1 поза Японією постачався інший дизайн, а у Model 2 по всьому світу пішов японський.",
+  "src": [
+   [
+    "ConsoleMods: Saturn Model Differences",
+    "https://consolemods.org/wiki/Saturn:Saturn_Model_Differences"
+   ]
+  ]
+ },
+ "dc|Dreamcast": {
+  "desc": "Остання консоль Sega (Японія 27.11.1998, США 09.09.1999, Європа 14.10.1999) із процесором Hitachi SH-4 200 МГц і графікою NEC PowerVR2. Диски GD-ROM. Модем у японської моделі та всіх PAL-консолей 33,6 кбіт/с, у США й японських після 09.09.1999 — 56 кбіт/с. Регіональне блокування.",
+  "spec": "SH-4 200 МГц · 16 МБ RAM · GD-ROM 12× · ~1,5 кг",
+  "specs": {
+   "Процесор": "Hitachi SH-4 200 МГц",
+   "Пам’ять": "16 МБ + 8 МБ відео + 2 МБ звук",
+   "Носій": "GD-ROM 12×",
+   "Модем": "33,6 кбіт/с (Японія 1998, PAL) / 56 кбіт/с (США)",
+   "Вага": "≈1,5 кг",
+   "Регіональне блокування": "так"
+  },
+  "pros": [
+   "Вбудований модем",
+   "Потужна на свій час графіка PowerVR2"
+  ],
+  "cons": [
+   "Регіональне блокування",
+   "Короткий життєвий цикл консолі"
+  ],
+  "market": {
+   "loose": 149.97,
+   "range": [
+    100,
+    199.99
+   ],
+   "date": "2026-12-21",
+   "src": "https://www.pricecharting.com/game/13193",
+   "what": "Dreamcast NTSC-U HKT-3020 (виключено комплекти з іграми, 4 контролерами, Sports Edition, нетестовані й без деталей)"
+  },
+  "src": [
+   [
+    "Wikipedia: Dreamcast",
+    "https://www.wikiwand.com/en/articles/Dreamcast"
+   ],
+   [
+    "PriceCharting: Dreamcast",
+    "https://www.pricecharting.com/game/13193"
+   ]
+  ]
+ },
+ "dc|VMU": {
+  "desc": "Карта пам’яті на 128 кБ із маленьким LCD, хрестовиною й чотирма кнопками: зберігає збереження ігор і може працювати як мінімальна портативна гра.",
+  "compat": [
+   [
+    "Слот",
+    "вставляється у слот контролера Dreamcast"
+   ]
+  ],
+  "fits": [
+   [
+    "Dreamcast",
+    "yes",
+    "слоти контролера Dreamcast"
+   ]
+  ],
+  "src": [
+   [
+    "Wikipedia: Dreamcast",
+    "https://www.wikiwand.com/en/articles/Dreamcast"
+   ]
+  ]
+ },
+ "dc|Jump Pack": {
+  "desc": "Офіційний вібромодуль Sega для віддачі; вставляється в слот розширення контролера. Сторонньою альтернативою був Tremor Pack від Performance.",
+  "compat": [
+   [
+    "Слот",
+    "слот розширення контролера (замість VMU)"
+   ]
+  ],
+  "fits": [
+   [
+    "Dreamcast",
+    "yes",
+    "слот розширення контролера"
+   ]
+  ],
+  "src": [
+   [
+    "Wikipedia: Dreamcast",
+    "https://www.wikiwand.com/en/articles/Dreamcast"
+   ]
+  ]
+ },
+ "dc|Controller": {
+  "desc": "Контролер на основі 3D-пада Saturn: аналоговий стік, хрестовина, чотири кнопки дії, Start і два аналогові тригери. Консоль має чотири порти й постачається з одним контролером.",
+  "market": {
+   "loose": 24.89,
+   "range": [
+    15,
+    25
+   ],
+   "date": "2026-11-16",
+   "src": "https://www.pricecharting.com/game/19255",
+   "what": "Dreamcast Controller HKT-7700 (виключено кольорові/прозорі, light gun, пакети по два та нетестовані)"
+  },
+  "fits": [
+   [
+    "Dreamcast",
+    "yes",
+    "стандартний комплект консолі"
+   ]
+  ],
+  "src": [
+   [
+    "Wikipedia: Dreamcast",
+    "https://www.wikiwand.com/en/articles/Dreamcast"
+   ],
+   [
+    "PriceCharting: Dreamcast Controller",
+    "https://www.pricecharting.com/game/19255"
+   ]
+  ]
+ },
+ "sg1000|SC-3000": {
+  "desc": "Комп’ютерна версія SG-1000 (15.07.1983) із вбудованою клавіатурою chiclet і 2 КБ ОЗП (в SG-1000 — 1 КБ). Має ті самі Z80A 3,58 МГц; до неї підключали касетний магнітофон, принтер і дисковод. Продано близько 300 000 штук у світі.",
+  "spec": "Z80A 3,58 МГц · 2 КБ ОЗП · клавіатура",
+  "specs": {
+   "Процесор": "Z80A 3,58 МГц",
+   "ОЗП": "2 КБ",
+   "Клавіатура": "вбудована (chiclet)",
+   "Контролери": "джерело не уточнює",
+   "Випуск": "15.07.1983, Японія"
+  },
+  "pros": [
+   "Вбудована клавіатура: можна програмувати",
+   "Підтримка касети, принтера, дисковода"
+  ],
+  "cons": [
+   "Лише 2 КБ ОЗП",
+   "Продавалась переважно в Японії"
+  ],
+  "market": null,
+  "src": [
+   [
+    "Wikipedia: SG-1000",
+    "https://en.wikipedia.org/wiki/SG-1000"
+   ]
+  ]
+ },
+ "sg1000|SG-1000 II": {
+  "desc": "Переробка SG-1000 (31.07.1984, ¥15 000): замість приєднаного джойстика з’явилися два знімні джойпади. Процесор і ОЗП за даними Wikipedia не змінилися. Периферія SK-1100 підключається через слот розширення.",
+  "spec": "Z80A 3,58 МГц · 1 КБ ОЗП · два знімні пади",
+  "specs": {
+   "Процесор": "Z80A 3,58 МГц",
+   "ОЗП": "1 КБ",
+   "Клавіатура": "немає (SK-1100 опційно)",
+   "Контролери": "два знімні джойпади",
+   "Випуск": "31.07.1984, Японія"
+  },
+  "pros": [
+   "Знімні контролери",
+   "Та сама бібліотека SG-1000"
+  ],
+  "cons": [
+   "Лише 1 КБ ОЗП",
+   "Лише RF-вихід на телевізор"
+  ],
+  "market": null,
+  "src": [
+   [
+    "Wikipedia: SG-1000",
+    "https://en.wikipedia.org/wiki/SG-1000"
+   ]
+  ]
+ },
+ "sms|Mark III": {
+  "desc": "Японська версія (жовтень 1985, ¥15 000) з слотом Sega Card, опційним вбудованим FM-чипом і опційним RF-передавачем. Для SegaScope 3-D потрібен додатковий конвертер. Корпус найменший: 318 × 145 × 52 мм.",
+  "spec": "Z80A · слот Sega Card · 318 × 145 × 52 мм",
+  "specs": {
+   "Процесор": "Zilog Z80A",
+   "Слот Sega Card": "є",
+   "3-D окуляри": "через окремий конвертер",
+   "FM-звук": "опційно",
+   "Розміри": "318 × 145 × 52 мм"
+  },
+  "pros": [
+   "Слот для Sega Card",
+   "Опційний FM-звук"
+  ],
+  "cons": [
+   "Для 3-D окулярів потрібен конвертер",
+   "Лише в Японії"
+  ],
+  "market": null,
+  "src": [
+   [
+    "Wikipedia: Master System",
+    "https://en.wikipedia.org/wiki/Master_System"
+   ]
+  ]
+ },
+ "sms|Master System": {
+  "desc": "Mark III, перепаковані для Заходу (Північна Америка 1986, Європа 1987): апаратно майже ідентичні. Корпус більший (365 × 170 × 70 мм). Західні моделі з AV-портом виводили композит або RGB. Японська Master System (жовтень 1987) додала FM-чип, перемикач автострільби й порт для 3-D окулярів.",
+  "spec": "Z80A · Sega Card · 365 × 170 × 70 мм",
+  "specs": {
+   "Процесор": "Zilog Z80A",
+   "Слот Sega Card": "є",
+   "3-D окуляри": "підтримує",
+   "FM-звук": "лише японська Master System",
+   "Розміри": "365 × 170 × 70 мм"
+  },
+  "pros": [
+   "Підтримка 3-D окулярів і Light Phaser",
+   "AV-порт у деяких версіях"
+  ],
+  "cons": [
+   "Громіздкіша за Mark III",
+   "Звичайно без FM-звуку в західних версіях"
+  ],
+  "market": {
+   "loose": 150,
+   "range": [
+    89.99,
+    149.98
+   ],
+   "date": "2026-12-05",
+   "src": "https://www.pricecharting.com/game/19068",
+   "what": "Master System NTSC-U (лише консоль із 1 контролером або без; виключено комплекти з Power Base, Light Phaser, іграми, нетестовані та несправні)"
+  },
+  "src": [
+   [
+    "Wikipedia: Master System",
+    "https://en.wikipedia.org/wiki/Master_System"
+   ]
+  ]
+ },
+ "sms|Master System II": {
+  "desc": "Здешевлений редизайн (1990, Північна Америка, Австралазія, Європа): прибрано слот Sega Card, кнопку скидання, індикатор живлення, порт розширення, стартову заставку. У більшості регіонів лишився лише RF-вихід. Працює лише з картриджами й несумісна з 3-D окулярами.",
+  "spec": "Z80A · лише картриджі · RF",
+  "specs": {
+   "Процесор": "Zilog Z80A",
+   "Слот Sega Card": "немає",
+   "3-D окуляри": "несумісна",
+   "FM-звук": "немає",
+   "Розміри": "джерело не уточнює"
+  },
+  "pros": [
+   "Дешева й проста",
+   "Працює з більшістю картриджів"
+  ],
+  "cons": [
+   "Немає слота Sega Card",
+   "Несумісна з 3-D окулярами",
+   "Лише RF-вихід у більшості регіонів"
+  ],
+  "market": null,
+  "src": [
+   [
+    "Wikipedia: Master System",
+    "https://en.wikipedia.org/wiki/Master_System"
+   ]
+  ]
+ },
+ "sms|Light Phaser": {
+  "desc": "Світловий пістолет Master System (1986), наступником якого став Menacer.",
+  "compat": [
+   [
+    "Консоль",
+    "Master System; Master System II — частково не уточнено"
+   ]
+  ],
+  "fits": [
+   [
+    "Mark III",
+    "partial",
+    "джерело не уточнює"
+   ],
+   [
+    "Master System",
+    "yes",
+    "світловий пістолет для консолі"
+   ],
+   [
+    "Master System II",
+    "partial",
+    "джерело не уточнює"
+   ]
+  ],
+  "src": [
+   [
+    "Wikipedia: Menacer (згадка про Light Phaser як попередника)",
+    "https://en.wikipedia.org/wiki/Menacer"
+   ]
+  ]
+ },
+ "sms|3-D Glasses": {
+  "desc": "Стереоокуляри SegaScope 3-D (1987). Для Mark III потрібен додатковий конвертер, у японської Master System є окремий порт, а Master System II з ними несумісна.",
+  "fits": [
+   [
+    "Mark III",
+    "partial",
+    "потрібен окремий конвертер"
+   ],
+   [
+    "Master System",
+    "yes",
+    "японська Master System має спеціальний порт"
+   ],
+   [
+    "Master System II",
+    "no",
+    "несумісна"
+   ]
+  ],
+  "src": [
+   [
+    "Wikipedia: Master System",
+    "https://en.wikipedia.org/wiki/Master_System"
+   ]
+  ]
+ },
+ "sms|Controller": {
+  "desc": "Стандартний контролер Master System (1985): хрестовина й дві кнопки. Контролери й світловий пістолет — спільні аксесуари для різних моделей.",
+  "fits": [
+   [
+    "Mark III",
+    "yes",
+    "спільні контролери"
+   ],
+   [
+    "Master System",
+    "yes",
+    "стандартний комплект"
+   ],
+   [
+    "Master System II",
+    "yes",
+    "стандартний комплект"
+   ]
+  ],
+  "src": [
+   [
+    "Wikipedia: Master System",
+    "https://en.wikipedia.org/wiki/Master_System"
+   ]
+  ]
+ },
+ "gg|Game Gear Micro": {
+  "desc": "Мініатюрна версія Game Gear (Японія, 2020), випущена до 60-річчя Sega. Це ретро-консоль із вбудованими іграми, а не відтворення портативної консолі 1990 року в оригінальному розмірі.",
+  "src": []
+ },
+ "tg16|PC Engine": {
+  "desc": "Японська PC Engine (1987): мала біла консоль з міні-DIN портом контролера, лише RF-виходом і великим портом розширення. Грає в HuCard, але не сумісна напряму з TG-16 карткам.",
+  "spec": "біла · RF · порт розширення",
+  "specs": {
+   "Відеовихід": "лише RF",
+   "Порт розширення": "великий",
+   "Порт контролера": "міні-DIN",
+   "CD-привід": "через додаток CD-ROM²",
+   "Колір": "білий"
+  },
+  "pros": [
+   "Компактний корпус",
+   "Порт розширення для CD-ROM²"
+  ],
+  "cons": [
+   "Лише RF-вихід",
+   "Картки HuCard не взаємозамінні з TG-16"
+  ],
+  "market": null,
+  "src": [
+   [
+    "ConsoleMods: TG16 Model Differences",
+    "https://consolemods.org/wiki/TG16:TurboGrafx-16_Model_Differences"
+   ]
+  ]
+ },
+ "tg16|PC Engine Duo": {
+  "desc": "Модель із вбудованим CD-приводом (Японія вересень 1991, США жовтень 1992 як TurboDuo): підтримує Super CD-ROM², 256 КБ ОЗП замість 64 КБ, 5-контактний AV-вихід і роз’єм навушників. Порту розширення немає. Типова проблема — витікання конденсаторів.",
+  "spec": "вбудований CD · 256 КБ ОЗП · AV · навушники",
+  "specs": {
+   "Відеовихід": "5-контактний DIN AV",
+   "Порт розширення": "немає",
+   "Порт контролера": "див. джерело",
+   "CD-привід": "вбудований, Super CD-ROM²",
+   "Колір": "залежить від ревізії (TurboDuo чорний)"
+  },
+  "pros": [
+   "Все в одному: HuCard + CD",
+   "AV-вихід і навушники"
+  ],
+  "cons": [
+   "Витікання конденсаторів; часто потрібен ремонт плати",
+   "Немає порту розширення"
+  ],
+  "market": {
+   "loose": 679.45,
+   "range": [
+    400,
+    1099.99
+   ],
+   "date": "2026-11-07",
+   "src": "https://www.pricecharting.com/game/32768",
+   "what": "TurboDuo (США, не японська PC Engine Duo); виключено Analogue Duo, TurboGrafx-CD із докстанцією, комплекти з іграми й без звуку; великий розкид цін"
+  },
+  "src": [
+   [
+    "ConsoleMods: TG16 Model Differences",
+    "https://consolemods.org/wiki/TG16:TurboGrafx-16_Model_Differences"
+   ]
+  ]
+ },
+ "tg16|PC Engine GT / TurboExpress": {
+  "desc": "Портативна версія (1990) із кольоровим екраном, що запускає HuCard. Опційно мала ТВ-тюнер; живлення від шести батарей AA (2–3 години), товщина близько 1,8 дюйма. Часта проблема — витікання конденсаторів.",
+  "spec": "кольоровий екран · 6 × AA · 2–3 год",
+  "specs": {
+   "Екран": "кольоровий",
+   "Живлення": "6 × AA",
+   "Робота від батарей": "2–3 год",
+   "Носій": "HuCard",
+   "Додатково": "ТВ-тюнер"
+  },
+  "pros": [
+   "Портативна з кольоровим екраном",
+   "Опційний ТВ-тюнер"
+  ],
+  "cons": [
+   "Мала автономність",
+   "Витікання конденсаторів"
+  ],
+  "market": null,
+  "src": [
+   [
+    "ConsoleMods: TG16 Model Differences",
+    "https://consolemods.org/wiki/TG16:TurboGrafx-16_Model_Differences"
+   ]
+  ]
+ },
+ "tg16|CD-ROM² / TurboGrafx-CD": {
+  "desc": "CD-приставка: PC Engine CD (Японія, грудень 1988) = інтерфейс IFU-30 + привід CDR-30, дає RCA AV, 64 КБ кеша й збереження. TurboGrafx-CD (США, кінець 1989) має інший корпус. Японські й американські приводи взаємозамінні, ігри не мають регіонального блоку.",
+  "compat": [
+   [
+    "Системні картки",
+    "японські системні картки не працюють на TG-16 і навпаки"
+   ],
+   [
+    "Проблеми",
+    "CDR-30: розбухає центральна шестерня, витікають конденсатори"
+   ]
+  ],
+  "fits": [
+   [
+    "PC Engine",
+    "yes",
+    "через порт розширення"
+   ],
+   [
+    "PC Engine Duo",
+    "no",
+    "привід вбудований, порту розширення немає"
+   ],
+   [
+    "PC Engine GT / TurboExpress",
+    "no",
+    "портативна, без порту розширення"
+   ]
+  ],
+  "src": [
+   [
+    "ConsoleMods: TG16 Model Differences",
+    "https://consolemods.org/wiki/TG16:TurboGrafx-16_Model_Differences"
+   ]
+  ]
+ },
+ "tg16|Controller": {
+  "desc": "Стандартний контролер (1987): дві кнопки дії, Run і Select. У PC Engine міні-DIN порт, у TG-16 — повнорозмірний DIN.",
+  "fits": [
+   [
+    "PC Engine",
+    "yes",
+    "міні-DIN порт"
+   ],
+   [
+    "PC Engine Duo",
+    "partial",
+    "джерело не уточнює"
+   ],
+   [
+    "PC Engine GT / TurboExpress",
+    "no",
+    "портативна консоль без порту"
+   ]
+  ],
+  "src": [
+   [
+    "ConsoleMods: TG16 Model Differences",
+    "https://consolemods.org/wiki/TG16:TurboGrafx-16_Model_Differences"
+   ]
+  ]
+ },
+ "neogeo|MVS": {
+  "desc": "Аркадна система Multi Video System (Японія 16.04.1990, США 22.08.1990) у варіантах на 1, 2, 4 і 6 слотів для картриджів. Апаратно ідентична AES, але картриджі фізично не взаємозамінні. Продано близько мільйона одиниць.",
+  "spec": "1/2/4/6 слотів · апаратно як AES",
+  "specs": {
+   "Слоти": "1, 2, 4 або 6",
+   "Апаратна основа": "як AES",
+   "Картриджі": "не взаємозамінні з AES",
+   "Випуск": "1990",
+   "Продажі": "≈1 млн"
+  },
+  "market": null,
+  "src": [
+   [
+    "Wikipedia: Neo Geo",
+    "https://en.wikipedia.org/wiki/Neo_Geo"
+   ]
+  ]
+ },
+ "neogeo|Neo Geo CD": {
+  "desc": "Дискова версія (Японія 09.09.1994, Європа 03.12.1994, США 15.01.1996, $399) із Motorola 68000 12 МГц і Z80 4 МГц. Моделі: front-loader (лише Японія, ≈25 000), top-loader (найпоширеніша), CDZ (Японія, подвійна швидкість). Довге завантаження 30–60 с. Регіональне блокування немає; приймає контролери AES.",
+  "spec": "68000 12 МГц · 7 МБ ОЗП · завантаження 30–60 с",
+  "specs": {
+   "Процесор": "Motorola 68000 12 МГц + Z80 4 МГц",
+   "ОЗП": "56 Мбіт (7 МБ)",
+   "Носій": "CD",
+   "Час завантаження": "30–60 с",
+   "Регіональне блокування": "ні"
+  },
+  "pros": [
+   "Дешеві CD-ігри порівняно з картриджами",
+   "Відтворює аудіо-CD"
+  ],
+  "cons": [
+   "Довге завантаження",
+   "Одношвидкісний привід у США"
+  ],
+  "market": {
+   "loose": 506,
+   "range": [
+    412,
+    599.99
+   ],
+   "date": "2026-07-13",
+   "src": "https://www.pricecharting.com/game/45812",
+   "what": "Neo Geo CD top-loader (мало продажів: лише 5 за весь час, у діапазоні 2 останні; 599.99 — модифікована плата)"
+  },
+  "src": [
+   [
+    "Wikipedia: Neo Geo CD",
+    "https://en.wikipedia.org/wiki/Neo_Geo_CD"
+   ]
+  ]
+ },
+ "neogeo|Arcade Stick": {
+  "desc": "Оригінальний аркадний джойстик Neo Geo (1990) з тією самою розкладкою з чотирьох кнопок, що й кабінет MVS. Сучасний Neo Geo Arcade Stick Pro (2019) — окремий продукт.",
+  "fits": [
+   [
+    "MVS",
+    "partial",
+    "кабінет має свою розкладку; джерело не уточнює"
+   ],
+   [
+    "Neo Geo CD",
+    "yes",
+    "приймає контролери AES"
+   ]
+  ],
+  "src": [
+   [
+    "Wikipedia: Neo Geo",
+    "https://en.wikipedia.org/wiki/Neo_Geo"
+   ],
+   [
+    "Wikipedia: Neo Geo CD",
+    "https://en.wikipedia.org/wiki/Neo_Geo_CD"
+   ]
+  ]
+ },
+ "3do|Panasonic FZ-1": {
+  "desc": "Перша модель 3DO (1993) від Panasonic: 32-бітний ARM60 12,5 МГц, 2 МБ ОЗП, 1 МБ VRAM, CD-ROM, графіка 320×240 / 384×288. Журнал Time назвав її Product of the Year 1993. Дані порівняння з FZ-10 у джерелі відсутні.",
+  "spec": "ARM60 12,5 МГц · 2 МБ ОЗП + 1 МБ VRAM · CD-ROM",
+  "specs": {
+   "Процесор": "ARM60 12,5 МГц",
+   "Пам’ять": "2 МБ + 1 МБ VRAM",
+   "Носій": "CD-ROM",
+   "Графіка": "320×240 / 384×288",
+   "Звук": "16-біт стерео 44,1 кГц"
+  },
+  "market": {
+   "loose": 269.43,
+   "range": [
+    164.99,
+    271
+   ],
+   "date": "2026-08-08",
+   "src": "https://www.pricecharting.com/game/5040492",
+   "what": "3DO FZ-1 (лише консоль із 1 контролером; виключено комплекти з коробкою, ODE-модами та іграми) (мало продажів)"
+  },
+  "src": [
+   [
+    "Wikipedia: 3DO Interactive Multiplayer",
+    "https://wikiwand.com/en/3DO_Interactive_Multiplayer"
+   ]
+  ]
+ },
+ "3do|Panasonic FZ-10": {
+  "desc": "Компактніша модель 3DO від Panasonic (1994). Джерело в моїй вибірці не містило деталей відмінностей від FZ-1.",
+  "src": []
+ },
+ "3do|Controller": {
+  "desc": "Контролер 3DO (1993) із гніздом для підключення другого контролера.",
+  "fits": [
+   [
+    "Panasonic FZ-1",
+    "yes",
+    "стандартний контролер 3DO"
+   ],
+   [
+    "Panasonic FZ-10",
+    "yes",
+    "стандартний контролер 3DO"
+   ]
+  ],
+  "src": []
+ }
+});
